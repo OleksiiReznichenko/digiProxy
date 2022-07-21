@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <title>Dashboard | Digi Proxy</title>
+
+    <link rel="icon" href="../../assets/favicon.png" />
+
+    <link rel="preload" href="../../assets/fonts/Gilroy-Regular.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="../../assets/fonts/Gilroy-SemiBold.woff" as="font" type="font/woff" crossorigin>
+    
+    <link rel="stylesheet" href="style.css">
+    <script defer src="../../shared/js/script.js"></script>
+    <script defer src="script.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/smoothscroll/1.4.10/SmoothScroll.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-page">
+        <div class="top-navigation">
+            <a href="../../index.html" class="logo-link">
+                <img src="../../assets/svg/logo.svg" alt="Logo" class="logo">
+            </a>
+            <div class="right">
+                <div class="gigabytes-container">
+                    <span class="blue">12 GB </span>
+                    <span class="grey">/ 100 GB</span>
+                </div>
+                <div class="desktop menu-container">
+                    <button class="menu-button" id="menu-opener">
+                        <img src="../../assets/svg/navigationUser.svg" alt="User icon" class="icon not-active">
+                        <img src="../../assets/svg/crossWhite.svg" alt="Cross icon" class="icon active">
+                    </button>
+                    <div class="navigation-menu closed">
+                        <span class="email">mif131213@gmail.com</span>
+                        <div class="gigabytes-container">
+                            <span class="blue">12 GB </span>
+                            <span class="grey">/ 100 GB</span>
+                        </div>
+                        <div class="line"></div>
+                        <a href="../dashboard/index.html" class="add-gigabyte">
+                            <span class="icon">+</span>
+                            <span class="text">Add gigabyte</span>
+                        </a>
+                        <div class="line"></div>
+                        <div class="links">
+                            <a href="../dashboard/index.html" class="link">Your transactions</a>
+                            <a href="../resetPassword/index.html" class="link">Reset password</a>
+                            <a href="../../index.html" class="link">Leave account</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="../navigationMenu/index.html" class="mobile menu-button" id="menu-opener">
+                    <img src="../../assets/svg/navigationUser.svg" alt="User icon" class="icon not-active">
+                    <img src="../../assets/svg/crossWhite.svg" alt="Cross icon" class="icon active">
+                </a>
+            </div>
+        </div>
+
+        <main class="content">
+            <div class="announcement-title-container">
+                <h1 class="page-title">Your account</h1>
+                <div class="announcements">
+                    <div class="announcement">
+                        <div class="announcement-info">
+                            <h3 class="announcement-title">Flash Sale</h3>
+                            <p class="announcement-description">20% discount using code 20OFF</p>
+                        </div>
+                        <img src="../../assets/img/coinsBanner.png" alt="Default coins" class="default-image">
+                    </div>
+                </div>
+            </div>
+            <section class="section-gigabytes">
+                <div class="my-gigabytes-container">
+                    <div class="circle-container">
+                        
+                    </div>
+                </div>
+                <div class="extend-gigabytes-container">
+                    <div class="left">
+                        <div class="content">
+                            <h2 class="title">Extend your gigabytes</h2>
+                            <form action="#" class="coupon-form">
+                                <div class="input-group">
+                                    <input type="text" class="input" id="couponInput" placeholder="Coupon">
+                                    <button class="button-clear">
+                                        <img src="../../assets/svg/crossWhite.svg" alt="Cross" class="icon-cross">
+                                    </button>
+                                </div>
+                            </form>
+                            <strong class="discount-line">
+                                <span class="white">Discount</span>
+                                <span class="red">10%</span>
+                            </strong>
+                        </div>
+                    </div>
+                    <div class="right">
+                        <form action="#" class="payment-form">
+                            <div class="input-range-group" id="paymentRangeGroup">
+                                <div class="value-container">
+                                    <strong class="gb">GB</strong>
+                                    <strong class="value">1</strong>
+                                </div>
+                                <input type="range" id="paymentRangeInput" class="input-range" min="1" max="500" value="1" step="1" required>
+                                <div class="min-max">
+                                    <span class="min">1 GB</span>
+                                    <span class="max">500 GB</span>
+                                </div>
+                            </div>
+                            <div class="button-price-container">
+                                <strong class="price">$ 4.25</strong>
+                                <button class="btn-secondary button-pay">Pay</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+            <section class="section-parameters">
+                <div class="parameters-container">
+                    <h2 class="title">Choose the parameters that are right for you</h2>
+                    <f  orm action="#" class="form-parameters">
+                        <div class="flex-container">
+                            <div class="select" id="portSelect">
+                                <div id="portDropdownOpener" class="input-group">
+                                    <img src="../../assets/svg/port.svg" alt="Port" class="icon">
+                                    <input type="text" class="input" placeholder="Port" readonly>
+                                    <img src="../../assets/svg/arrow.svg" alt="Arrow" class="arrow">
+                                </div>
+                                <div id="portDropdown" class="options closed">
+                                    <div class="option">All time</div>
+                                    <div class="option">Year</div>
+                                    <div class="option">Month</div>
+                                    <div class="option">Week</div>
+                                </div>
+                            </div>
+                            <div class="select" id="rotationSelect">
+                                <div id="rotationDropdownOpener" class="input-group">
+                                    <img src="../../assets/svg/rotation.svg" alt="Rotation" class="icon">
+                                    <input type="text" class="input" placeholder="Rotation" readonly>
+                                    <img src="../../assets/svg/arrow.svg" alt="Arrow" class="arrow">
+                                </div>
+                                <div id="rotationDropdown" class="options closed">
+                                    <div class="option">All time</div>
+                                    <div class="option">Year</div>
+                                    <div class="option">Month</div>
+                                    <div class="option">Week</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="input-range-group lifetime-group" id="lifetimeHoursRangeGroup">
+                            <div class="top">
+                                <div class="value-container">
+                                    <span class="subtitle">Lifetime</span>
+                                    <strong class="value-line">
+                                        <span class="value">1</span>
+                                        <span class="unit">hour</span>
+                                    </strong>
+                                </div>
+                                <div class="buttons">
+                                    <button class="button-period button-hour active">hour</button>
+                                    <button class="button-period button-min">min</button>
+                                    <button class="button-period button-sec">sec</button>
+                                </div>
+                            </div>
+                            <input type="range" id="lifetimeHoursRangeInput" class="input-range" min="1" max="24" value="1" step="1" required>
+                            <div class="min-max">
+                                <span class="min">1 hour</span>
+                                <span class="max">24 hours</span>
+                            </div>
+                        </div>
+                        <div class="input-range-group lifetime-group hidden" id="lifetimeMinutesRangeGroup">
+                            <div class="top">
+                                <div class="value-container">
+                                    <span class="subtitle">Lifetime</span>
+                                    <strong class="value-line">
+                                        <span class="value">1</span>
+                                        <span class="unit">minute</span>
+                                    </strong>
+                                </div>
+                                <div class="buttons">
+                                    <button class="button-period button-hour">hour</button>
+                                    <button class="button-period active button-min">min</button>
+                                    <button class="button-period button-sec">sec</button>
+                                </div>
+                            </div>
+                            <input type="range" id="lifetimeMinutesRangeInput" class="input-range" min="1" max="60" value="1" step="1" required>
+                            <div class="min-max">
+                                <span class="min">1 minute</span>
+                                <span class="max">60 minutes</span>
+                            </div>
+                        </div>
+                        <div class="input-range-group lifetime-group hidden" id="lifetimeSecondsRangeGroup">
+                            <div class="top">
+                                <div class="value-container">
+                                    <span class="subtitle">Lifetime</span>
+                                    <strong class="value-line">
+                                        <span class="value">1</span>
+                                        <span class="unit">second</span>
+                                    </strong>
+                                </div>
+                                <div class="buttons">
+                                    <button class="button-period button-hour">hour</button>
+                                    <button class="button-period button-min">min</button>
+                                    <button class="button-period active button-sec">sec</button>
+                                </div>
+                            </div>
+                            <input type="range" id="lifetimeSecondsRangeInput" class="input-range" min="1" max="60" value="1" step="1" required>
+                            <div class="min-max">
+                                <span class="min">1 second</span>
+                                <span class="max">60 seconds</span>
+                            </div>
+                        </div>
+                        <div class="input-range-group" id="countRangeGroup">
+                            <div class="value-container">
+                                <span class="subtitle">Count</span>
+                                <strong class="value">100</strong>
+                            </div>
+                            <input type="range" id="countRangeInput" class="input-range" min="100" max="1000" value="1" step="1" required>
+                            <div class="min-max">
+                                <span class="min">100</span>
+                                <span class="max">1000</span>
+                            </div>
+                        </div>
+                        <button class="btn-primary button-generate">Generate</button>
+                    </f>
+                </div>
+                <div class="proxies-container">
+                    <div class="inner-container">
+                        <h4 class="title">Your proxies</h4>
+                        <div class="proxies">
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
+                        </div>
+                        <div class="buttons">
+                            <button class="btn-secondary button-download">Download</button>
+                            <button class="btn-transparent button-copy">Copy</button>
+                            <button class="mobile btn-transparent button-watch">Watch more</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="section-transactions">
+                <h2 class="title">Your transactions</h2>
+                <div class="transactions">
+                    <div class="transaction-line">
+                        <div class="transaction">
+                            <div class="transaction-info">
+                                <strong class="item id">№21123223</strong>
+                                <strong class="item price">$ 1250</strong>
+                                <strong class="item date">12.05.2022</strong>
+                                <strong class="item gb">
+                                    <span class="blue">12</span>
+                                    <span class="white">GB</span>
+                                </strong>
+                            </div>
+                            <button class="btn-primary button-repeat">Repeat</button>
+                        </div>
+                        <div class="desktop coming-soon">
+                            <div class="icon-container">
+                                <span class="icon">?</span>
+                            </div>
+                            <span class="span-coming-soon">Coming soon</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="info">
+                <img src="../../assets/svg/logo.svg" alt="Logo" class="logo">
+                <span class="subtitle">#1 Residential Proxy Provider</span>
+                <p>Supported Websites: Yahoo, Aol, PSN, Xbox, Hotmail, Coinbase, EpicGames etc</p>
+            </div>
+            <div class="navigation">
+                <div class="column">
+                    <h4 class="title">DigiProxy</h4>
+                    <ul class="list">
+                        <li>
+                            <a href="../../index.html" class="link">Home</a>
+                        </li>
+                        <li>
+                            <a href="../dashboard/index.html" class="link">Dashboard</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="column">
+                    <h4 class="title">Info</h4>
+                    <ul class="list">
+                        <li>
+                            <a href="../dashboard/index.html" class="link">Autobuy</a>
+                        </li>
+                        <li>
+                            <a href="#" class="link">Discord</a>
+                        </li>
+                        <li>
+                            <a href="#" class="link">Telegram</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="column">
+                    <h4 class="title">Account</h4>
+                    <ul class="list">
+                        <li>
+                            <a href="../login/index.html" class="link">Login</a>
+                        </li>
+                        <li>
+                            <a href="../dashboard/index.html" class="link">Buy tariff</a>
+                        </li>
+                        <li>
+                            <a href="../dashboard/index.html" class="link">Preview</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <div class="select">
+    <input ref="periodDropdownOpener" id="periodDropdownOpener" @click="togglePeriodDropdown" v-model="period" type="text" placeholder="Period" readonly>
+    <img ref="periodDropdownArrow" id="periodDropdownArrow" src="@/assets/svg/arrowSmall.svg" alt="Arrow" class="arrow">
+    <div ref="periodSelectionDropdown" id="periodSelectionDropdown" class="options">
+        <div @click="selectPeriodOption('All time')" class="option">All time</div>
+        <div @click="selectPeriodOption('Year')" class="option">Year</div>
+        <div @click="selectPeriodOption('Month')" class="option">Month</div>
+        <div @click="selectPeriodOption('Week')" class="option">Week</div>
+    </div>
+</div> -->

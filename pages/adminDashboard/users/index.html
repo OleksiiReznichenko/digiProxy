@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <title>Users | Admin Dashboard</title>
+
+    <link rel="icon" href="../../../assets/favicon.png" />
+
+    <link rel="preload" href="../../../assets/fonts/Gilroy-Regular.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="../../../assets/fonts/Gilroy-SemiBold.woff" as="font" type="font/woff" crossorigin>
+    
+    <link rel="stylesheet" href="../../../shared/css/adminPage.css">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="../../../shared/js/script.js"></script>
+    <script defer src="script.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/smoothscroll/1.4.10/SmoothScroll.min.js"></script>
+</head>
+<body>
+    <div class="admin-dashboard-page users-page">
+        <div class="popup popup-change closed">
+            <div class="popup-content">
+                <h2 class="title">Change</h2>
+                <form action="#" class="form">
+                    <div class="flex-container inputs">
+                        <div class="input-group">
+                            <img src="../../../assets/svg/adminUser.svg" alt="Username icon" class="icon">
+                            <input type="text" id="usernameInput"  class="input" placeholder="Change username" required>
+                        </div>
+                        <div class="input-group">
+                            <img src="../../../assets/svg/mail.svg" alt="Email icon" class="icon">
+                            <input type="email" id="emailInput"  class="input" placeholder="Change E-mail" required>
+                        </div>
+                        <div class="input-group">
+                            <img src="../../../assets/svg/lock.svg" alt="Password icon" class="icon">
+                            <input type="password" id="passwordInput"  class="input" placeholder="Change password" required>
+                        </div>
+                    </div>
+                    <div class="flex-container buttons">
+                        <button class="btn-primary button-change">Change</button>
+                        <button class="btn-transparent button-back">Back</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="popup popup-add-remove closed">
+            <div class="popup-content">
+                <h2 class="title">Add / Remove GB</h2>
+                <form action="#" class="form">
+                    <div class="flex-container inputs">
+                        <div class="input-range-group">
+                            <div class="value-container">
+                                <strong class="gb">GB</strong>
+                                <strong class="value">1</strong>
+                            </div>
+                            <input type="range" id="rangeInput" class="input-range" min="1" max="500" value="1" step="1" required>
+                            <div class="min-max">
+                                <span class="min">1 GB</span>
+                                <span class="max">500 GB</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-container buttons">
+                        <button class="btn-primary button-change">Change</button>
+                        <button class="btn-transparent button-back">Back</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="mobile top-navigation">
+            <img src="../../../assets/svg/logo.svg" alt="Logo" class="logo">
+            <a href="../../navigationMenu/index.html" class="menu-button" id="menu-opener">
+                <img src="../../../assets/svg/navigationUser.svg" alt="User icon" class="icon not-active">
+                <img src="../../../assets/svg/crossWhite.svg" alt="Cross icon" class="icon active">
+            </a>
+        </div>
+        <div class="sidebar">
+            <img src="../../../assets/svg/adminPanel.svg" alt="Admin panel title" class="desktop admin-panel-title">
+            <div class="content">
+                <h1 class="desktop big-title title-settings">Settings</h1>
+                <h1 class="mobile big-title title-page">Users</h1>
+                <div class="navigation">
+                    <a href="../payments/index.html" class="navigation-item">
+                        <img src="../../../assets/svg/mail.svg" alt="Payments icon" class="icon">
+                        <span>Payments</span>
+                    </a>
+                    <span class="navigation-item active">
+                        <img src="../../../assets/svg/adminUser.svg" alt="Users icon" class="icon">
+                        <span>Users</span>
+                    </span>
+                    <a href="../coupons/index.html" class="navigation-item">
+                        <img src="../../../assets/svg/coupons.svg" alt="Coupons icon" class="icon">
+                        <span>Coupons</span>
+                    </a>
+                    <a href="../announcements/index.html" class="navigation-item">
+                        <img src="../../../assets/svg/announcements.svg" alt="Announcements icon" class="icon">
+                        <span>Announcements</span>
+                    </a>
+                    <a href="../../../index.html" class="navigation-item logout-item">
+                        <img src="../../../assets/svg/logout.svg" alt="Log out icon" class="icon">
+                        <span>Log out</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="header">
+                <h1 class="desktop big-title title-page">Users</h1>
+                <div class="search-container">
+                    <img src="../../../assets/svg/search.svg" alt="Search icon" class="search-icon">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search">
+                </div>
+            </div>
+            <div class="info-table">
+                <div class="desktop line title-line">
+                    <div class="left">
+                        <span class="column column-one">ID</span>
+                        <span class="column column-two">Email</span>
+                        <span class="column column-three">username:password</span>
+                        <span class="column column-four">LAST LOGIN</span>
+                        <span class="column column-five">Traffic</span>
+                    </div>
+                    <span class="right column">Edit</span>
+                </div>
+
+                <div class="info-lines">
+                    <div class="line info-line four-mobile-inner-lines">
+                        <div class="desktop left">
+                            <span class="column column-one id">64</span>
+                            <span class="column column-two email">kddwedeek@gmail.com</span>
+                            <span class="column column-three username-password">username:password</span>
+                            <span class="column column-four last-login">03.07.22</span>
+                            <span class="column column-five traffic">10 GB</span>
+                        </div>
+
+                        <div class="mobile mobile-line first-line">
+                            <div class="mobile-column id">
+                                <span class="subtitle">ID:</span>
+                                <span class="text">604</span>
+                            </div>
+                        </div>
+                        <div class="mobile mobile-line second-line">
+                            <div class="mobile-column email">
+                                <span class="subtitle">Email</span>
+                                <span class="text">kddwedeek@gmail.com</span>
+                            </div>
+                            <div class="mobile-column traffic">
+                                <span class="subtitle">Traffic</span>
+                                <span class="text">10 GB</span>
+                            </div>
+                        </div>
+                        <div class="mobile mobile-line third-line">
+                            <div class="mobile-column username-password">
+                                <span class="subtitle">username:password</span>
+                                <span class="text">34634636:34563463</span>
+                            </div>
+                            <div class="mobile-column last-login">
+                                <span class="subtitle">LAST LOGIN</span>
+                                <span class="text">03.07.22</span>
+                            </div>
+                        </div>
+                        <span class="right column column-seven edit-buttons">
+                            <button class="button-edit">
+                                <img src="../../../assets/svg/penBlue.svg" alt="Pen" class="icon">
+                            </button>
+                            <button class="button-plus">
+                                <img src="../../../assets/svg/plusBlue.svg" alt="Plus" class="icon">
+                            </button>
+                            <button class="button-minus">
+                                <img src="../../../assets/svg/minusBlue.svg" alt="Minus" class="icon">
+                            </button>
+                            <button class="button-delete">
+                                <img src="../../../assets/svg/crossBlue.svg" alt="Cross" class="icon">
+                            </button>
+                        </span>
+                    </div>
+                    
+                    
+                    <div class="line info-line four-mobile-inner-lines">
+                        <div class="desktop left">
+                            <span class="column column-one id">892</span>
+                            <span class="column column-two email">losos@gmail.com</span>
+                            <span class="column column-three username-password">username:password</span>
+                            <span class="column column-four last-login">15.12.22</span>
+                            <span class="column column-five traffic">10 GB</span>
+                        </div>
+
+                        <div class="mobile mobile-line first-line">
+                            <div class="mobile-column id">
+                                <span class="subtitle">ID:</span>
+                                <span class="text">892</span>
+                            </div>
+                        </div>
+                        <div class="mobile mobile-line second-line">
+                            <div class="mobile-column email">
+                                <span class="subtitle">Email</span>
+                                <span class="text">losos@gmail.com</span>
+                            </div>
+                            <div class="mobile-column traffic">
+                                <span class="subtitle">Traffic</span>
+                                <span class="text">10 GB</span>
+                            </div>
+                        </div>
+                        <div class="mobile mobile-line third-line">
+                            <div class="mobile-column username-password">
+                                <span class="subtitle">username:password</span>
+                                <span class="text">username:password</span>
+                            </div>
+                            <div class="mobile-column last-login">
+                                <span class="subtitle">LAST LOGIN</span>
+                                <span class="text">15.12.22</span>
+                            </div>
+                        </div>
+                        <span class="right column column-seven edit-buttons">
+                            <button class="button-edit">
+                                <img src="../../../assets/svg/penBlue.svg" alt="Pen" class="icon">
+                            </button>
+                            <button class="button-plus">
+                                <img src="../../../assets/svg/plusBlue.svg" alt="Plus" class="icon">
+                            </button>
+                            <button class="button-minus">
+                                <img src="../../../assets/svg/minusBlue.svg" alt="Minus" class="icon">
+                            </button>
+                            <button class="button-delete">
+                                <img src="../../../assets/svg/crossBlue.svg" alt="Cross" class="icon">
+                            </button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

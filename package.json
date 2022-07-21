@@ -1,0 +1,19 @@
+{
+  "name": "digiproxy",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.html",
+  "scripts": {
+    "watch:sass:dashboard": "node-sass pages/dashboard/style.scss pages/dashboard/style.css -w",
+    "watch:sass:main": "node-sass pages/main/style.scss pages/main/style.css -w",
+    "watch:sass:navPage": "node-sass pages/navigationMenu/style.scss pages/navigationMenu/style.css -w",
+    "compress:css": "node-sass shared/css/adminPage.css shared/css/adminPage.css --output-style compressed"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "node-sass": "^7.0.1",
+    "postcss": "^8.4.14",
+    "sass": "^1.53.0"
+  }
+}
