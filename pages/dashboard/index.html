@@ -19,6 +19,9 @@
 </head>
 <body>
     <div class="dashboard-page">
+        <div class="closed" id="notification">
+            <span>Data copied successfully</span>
+        </div>
         <div class="top-navigation">
             <a href="../../index.html" class="logo-link">
                 <img src="../../assets/svg/logo.svg" alt="Logo" class="logo">
@@ -70,12 +73,35 @@
                         </div>
                         <img src="../../assets/img/coinsBanner.png" alt="Default coins" class="default-image">
                     </div>
+                    <div class="announcement closed">
+                        <div class="announcement-info">
+                            <h3 class="announcement-title">Flash Sale 2</h3>
+                            <p class="announcement-description">20% discount using code 20OFF</p>
+                        </div>
+                        <img src="../../assets/img/coinsBanner.png" alt="Default coins" class="default-image">
+                    </div>
+                    <div class="announcement closed">
+                        <div class="announcement-info">
+                            <h3 class="announcement-title">Flash Sale 3</h3>
+                            <p class="announcement-description">20% discount using code 20OFF</p>
+                        </div>
+                        <img src="../../assets/img/coinsBanner.png" alt="Default coins" class="default-image">
+                    </div>
                 </div>
             </div>
             <section class="section-gigabytes">
                 <div class="my-gigabytes-container">
                     <div class="circle-container">
-                        
+                        <strong class="gigabytes-line">
+                            <span class="blue">12 GB </span>
+                            <span class="grey">/ 100 GB</span>
+                        </strong>
+                        <div class="wave-container wave-left-container">
+                            <img src="../../assets/svg/waveLeft.svg" alt="Wave left" class="wave wave-left">
+                        </div>
+                        <div class="wave-container wave-right-container">
+                            <img src="../../assets/svg/waveRight.svg" alt="Wave right" class="wave wave-right">
+                        </div>
                     </div>
                 </div>
                 <div class="extend-gigabytes-container">
@@ -125,27 +151,23 @@
                             <div class="select" id="portSelect">
                                 <div id="portDropdownOpener" class="input-group">
                                     <img src="../../assets/svg/port.svg" alt="Port" class="icon">
-                                    <input type="text" class="input" placeholder="Port" readonly>
+                                    <input type="text" class="input" id="portInput" placeholder="Port" readonly>
                                     <img src="../../assets/svg/arrow.svg" alt="Arrow" class="arrow">
                                 </div>
                                 <div id="portDropdown" class="options closed">
-                                    <div class="option">All time</div>
-                                    <div class="option">Year</div>
-                                    <div class="option">Month</div>
-                                    <div class="option">Week</div>
+                                    <div class="option">URL .HTTPS</div>
+                                    <div class="option">Random</div>
                                 </div>
                             </div>
                             <div class="select" id="rotationSelect">
                                 <div id="rotationDropdownOpener" class="input-group">
                                     <img src="../../assets/svg/rotation.svg" alt="Rotation" class="icon">
-                                    <input type="text" class="input" placeholder="Rotation" readonly>
+                                    <input type="text" class="input" id="rotationInput" placeholder="Rotation" readonly>
                                     <img src="../../assets/svg/arrow.svg" alt="Arrow" class="arrow">
                                 </div>
                                 <div id="rotationDropdown" class="options closed">
-                                    <div class="option">All time</div>
-                                    <div class="option">Year</div>
-                                    <div class="option">Month</div>
-                                    <div class="option">Week</div>
+                                    <div class="option">URL .HTTPS</div>
+                                    <div class="option">Random</div>
                                 </div>
                             </div>
                         </div>
@@ -229,7 +251,7 @@
                 <div class="proxies-container">
                     <div class="inner-container">
                         <h4 class="title">Your proxies</h4>
-                        <div class="proxies">
+                        <div class="proxies" id="proxies">
                             <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
                             <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
                             <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
@@ -276,8 +298,8 @@
                             <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
                         </div>
                         <div class="buttons">
-                            <button class="btn-secondary btn button-download">Download</button>
-                            <button class="btn-transparent btn button-copy">Copy</button>
+                            <button class="btn-secondary btn button-download" id="buttonDownload">Download</button>
+                            <button class="btn-transparent btn button-copy" id="buttonCopy">Copy</button>
                             <a href="./proxies/index.html" class="mobile btn-transparent btn button-watch">Watch more</a>
                         </div>
                     </div>

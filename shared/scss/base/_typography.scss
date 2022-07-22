@@ -120,7 +120,6 @@
     padding: 1.5rem 2.25rem;
     background-color: $color-grey-dark;
     width: 47rem;
-    // background-image: url(../../../assets/img/announcementBackground.png);
     background-size: cover;
     object-fit: cover;
     background-repeat: no-repeat;
@@ -153,7 +152,6 @@
         text-transform: uppercase;
         margin-right: 1.75rem;
         max-width: 13rem;
-        // overflow: hidden;
         word-break: break-word;
         white-space: pre-wrap;
     
@@ -166,7 +164,6 @@
 
     &-description {
         max-width: 25rem;
-        // overflow: hidden;
         word-break: break-word;
         white-space: pre-wrap;
     
@@ -191,7 +188,7 @@
 .top-navigation {
     position: relative;
     z-index: 40000;
-    display: flex;
+    display: flex !important;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 8rem;
@@ -232,7 +229,6 @@
         height: 4.5rem;
         background-color: #000;
         border-radius: 100%;
-        // box-shadow: 0 -.6rem 4rem rgba(0, 0, 0, 0.25);
         border: 1px solid rgba(255, 255, 255, 0.12);
     
         @media only screen and (max-width: 850px) {
@@ -478,4 +474,22 @@
             }
         }
     }
+}
+
+#notification {
+    @include flex-center;
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3000000;
+    background-color: #017001;
+    width: 47rem;
+    padding: 5.75rem 2rem 7.25rem;
+    box-shadow: 0 0.5rem 5rem 0 rgba(0, 0, 0, .5);
+    border-end-start-radius: 2.5rem;
+    border-end-end-radius: 2.5rem;
+    font-weight: 600 !important;
+    font-size: 2.8rem;
+    transition: all .3s;
 }

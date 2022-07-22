@@ -24,6 +24,7 @@
 //     this.$store.commit('users/changePeriod', {value: option.toLowerCase(), id: this.userId});
 // },
 
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // COUPON INPUT BUTTON FUNCTIONAL
 const couponInput = document.getElementById('couponInput');
 const buttonClearCoupon = document.getElementById('buttonClearCoupon');
@@ -43,12 +44,13 @@ buttonClearCoupon.addEventListener('click', (event) => {
 });
 
 
-
-
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // DROPDOWNS FUNCTIONAL
 const dropdowns = Array.from(document.querySelectorAll('.select .options'));
 const portSelect = document.getElementById('portSelect');
 const rotationSelect = document.getElementById('rotationSelect');
+const portInput = document.getElementById('portInput');
+const rotationInput = document.getElementById('rotationInput');
 const portDropdownOpener = document.getElementById('portDropdownOpener');
 const rotationDropdownOpener = document.getElementById('rotationDropdownOpener');
 
@@ -59,13 +61,17 @@ const toggleDropdown = (dropdownContainer) => {
     dropdown.classList.toggle('closed');
 };
 
-portDropdownOpener.addEventListener('click', () => {
-    toggleDropdown(portSelect);
-});
+const selectOption = (event, input, dropdownContainer) => {
+    if (!event.target.classList.contains('option')) return;
+    input.value = event.target.textContent;
+    toggleDropdown(dropdownContainer);
+};
 
-rotationDropdownOpener.addEventListener('click', () => {
-    toggleDropdown(rotationSelect);
-});
+portDropdownOpener.addEventListener('click', () => toggleDropdown(portSelect));
+portSelect.addEventListener('click', (event) => selectOption(event, portInput, portSelect));
+
+rotationDropdownOpener.addEventListener('click', () => toggleDropdown(rotationSelect));
+rotationSelect.addEventListener('click', (event) => selectOption(event, rotationInput, rotationSelect));
 
 window.addEventListener('click', (event) => {
     const isClickInsidePort = portSelect.contains(event.target);
@@ -80,6 +86,7 @@ window.addEventListener('click', (event) => {
 });
 
 
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // LIFETIME RANGE INPUT BUTTONS FUNCTIONAL
 const formParameters = document.querySelector('.form-parameters');
 const lifetimeHoursRangeInputGroup = document.getElementById('lifetimeHoursRangeGroup');
@@ -106,6 +113,7 @@ formParameters.addEventListener('click', (event) => {
 });
 
 
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // RANGE INPUTS FUNCTIONAL
 const paymentRangeInput = document.getElementById('paymentRangeInput');
 const paymentRangeInputValueContainer = document.querySelector('#paymentRangeGroup .value');
@@ -128,6 +136,7 @@ const changePaymentRangeLength = () => {
 };
 
 
+// COUNT RANGE
 const countRangeInput = document.getElementById('countRangeInput');
 const countRangeInputValueContainer = document.querySelector('#countRangeGroup .value');
 let countRangeValue = null;
@@ -146,6 +155,7 @@ const changeCountRangeLength = () => {
 };
 
 
+// LIFETIME HOURS RANGE
 const lifetimeHoursRangeInput = document.getElementById('lifetimeHoursRangeInput');
 const lifetimeHoursRangeInputValueContainer = document.querySelector('#lifetimeHoursRangeGroup .value');
 const lifetimeHoursRangeInputUnitContainer = document.querySelector('#lifetimeHoursRangeGroup .unit');
@@ -178,6 +188,7 @@ const changeLiftimeHoursRangeLength = () => {
 };
 
 
+// LIFETIME MINUTES RANGE
 const lifetimeMinutesRangeInput = document.getElementById('lifetimeMinutesRangeInput');
 const lifetimeMinutesRangeInputValueContainer = document.querySelector('#lifetimeMinutesRangeGroup .value');
 const lifetimeMinutesRangeInputUnitContainer = document.querySelector('#lifetimeMinutesRangeGroup .unit');
@@ -210,6 +221,7 @@ const changeLiftimeMinutesRangeLength = () => {
 };
 
 
+// LIFETIME SECONDS RANGE
 const lifetimeSecondsRangeInput = document.getElementById('lifetimeSecondsRangeInput');
 const lifetimeSecondsRangeInputValueContainer = document.querySelector('#lifetimeSecondsRangeGroup .value');
 const lifetimeSecondsRangeInputUnitContainer = document.querySelector('#lifetimeSecondsRangeGroup .unit');
@@ -240,3 +252,62 @@ const lifetimeSecondsRangeMax = 60;
 const changeLiftimeSecondsRangeLength = () => {
     lifetimeSecondsRangeInput.style.backgroundSize = (lifetimeSecondsRangeValue - lifetimeSecondsRangeMin) * 100 / (lifetimeSecondsRangeMax - lifetimeSecondsRangeMin) + '% 100%';
 };
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// COPY PROXIES BUTTON FUNCTIONAL
+const buttonCopy = document.getElementById('buttonCopy');
+const notification = document.getElementById('notification');
+const proxies = document.getElementById('proxies');
+
+const copyData = (containerid) => {
+    var range = document.createRange();
+    range.selectNode(containerid);
+    window.getSelection().removeAllRanges(); 
+    window.getSelection().addRange(range); 
+    document.execCommand("copy");
+    window.getSelection().removeAllRanges();
+
+    notification.classList.remove('closed');
+
+    setTimeout(() => {
+        notification.classList.add('closed');
+    }, 1500);
+};
+
+buttonCopy.addEventListener('click', (event) => {
+    event.preventDefault();
+    copyData(proxies);
+});
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// ANNOUNCEMENTS ANIMATION FUNCTIONAL
+const announcemets = Array.from(document.getElementsByClassName('announcement'));
+let currentIndex = 0;
+
+const announcementsAnimation = () => {
+
+    announcemets.forEach((el, index) => {
+        if (index === currentIndex) {
+            setTimeout(() => {
+                el.classList.remove('closed');
+            }, 1000);
+        } else {
+            el.classList.add('closed');
+        }
+    });
+
+    if (currentIndex === announcemets.length - 1) {
+        currentIndex = 0;
+    } else {
+        currentIndex++;
+    }
+
+    setTimeout(() => {
+        requestAnimationFrame(announcementsAnimation);
+    }, 10000);
+};
+
+requestAnimationFrame(announcementsAnimation);
+

@@ -1,59 +1,78 @@
 // @import '../../../shared/scss/base.scss';
 @import "../../../shared/scss/abstracts/variables";
 @import "../../../shared/scss/abstracts/mixins";
+@import "../../../shared/scss/base/baseSetup";
+@import "../../../shared/scss/base/typography";
 
+.proxies-page {
+    @include width-restriction;
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+
+    @media only screen and (max-height: 600px) {
+        min-height: 600px;
+        max-height: none;
+    }
+}
 
 .proxies-container {
-    @include width-restriction;
     position: relative;
-    width: 100vh;
+    height: 100%;
+    max-height: 100vh;
 
-    // @media only screen and (max-width: 850px) {
-    //     width: 100%;
-    // }
+    @media only screen and (max-height: 600px) {
+        min-height: 600px;
+        max-height: none;
+    }
 
     .inner-container {
-        @include gradient-border;
         width: 100%;
         height: 100%;
         position: relative;
         z-index: 100;
-        padding: 5.5rem 3rem 5.25rem;
         
         .title {
-            display: block;
-            font-size: 2.5rem;
+            display: inline-block;
+            font-size: 4.5rem;
             border-bottom: 2px solid rgba(255, 255, 255, 0.1);
-            padding-bottom: 1.25rem;
-            margin-bottom: 1.75rem;
+            padding-right: 16.5rem;
+            padding-bottom: 2.25rem;
+            margin-bottom: 2.25rem;
+
+            @media only screen and (max-width: 500px) {
+                padding-right: 11rem;
+            }
         }
 
         .proxies {
-            height: 50rem;
+            height: calc(100vh - 48rem);
             overflow-y: scroll;
+            -webkit-mask-image: linear-gradient(180deg,#000,#000 80%,hsla(0, 0%, 100%, 0));
+            mask-image: linear-gradient(180deg,#000,#000 80%,hsla(0, 0%, 100%, 0));
+
+            @media only screen and (max-height: 600px) {
+                height: 250px;
+            }
             
             &::-webkit-scrollbar-thumb {
                 border-radius: 17px;
                 background-color: $color-white;
-
-                @media only screen and (max-width: 850px) {
-                    display: none;
-                }
             }
             
             &::-webkit-scrollbar-track {
                 background-color: rgba(255, 255, 255, 0.15);
-                margin: 2rem 0 5rem;
-
-                @media only screen and (max-width: 850px) {
-                    display: none;
-                }
+                margin: 1rem 0 10rem;
             }
 
             .proxy {
                 display: block;
-                font-size: 1.7rem;
+                font-size: 2.2rem;
                 margin-bottom: 1.25rem;
+
+                @media only screen and (max-width: 500px) {
+                    font-size: 1.9rem;
+                }
             }
         }
 
@@ -62,18 +81,15 @@
             flex-direction: column;
             margin-top: 1rem;
 
-            button {
+            .btn {
                 text-align: center;
                 width: 100%;
                 padding: .75rem 2.5rem;
+                margin-bottom: 1.75rem;
+            }
 
-                &:not(:last-of-type) {
-                    margin-bottom: 1.75rem;
-                }
-
-                &:first-of-type {
-                    margin-right: 0;
-                }
+            .button-back {
+                margin-bottom: 0 !important;
             }
 
             .button-copy,
