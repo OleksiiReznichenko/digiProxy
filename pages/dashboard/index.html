@@ -47,7 +47,7 @@
                         <div class="line"></div>
                         <div class="links">
                             <a href="../dashboard/index.html" class="link">Your transactions</a>
-                            <a href="../resetPassword/index.html" class="link">Reset password</a>
+                            <a href="../restorePassword/index.html" class="link">Reset password</a>
                             <a href="../../index.html" class="link">Leave account</a>
                         </div>
                     </div>
@@ -85,7 +85,7 @@
                             <form action="#" class="coupon-form">
                                 <div class="input-group">
                                     <input type="text" class="input" id="couponInput" placeholder="Coupon">
-                                    <button class="button-clear">
+                                    <button class="button-clear hidden" id="buttonClearCoupon">
                                         <img src="../../assets/svg/crossWhite.svg" alt="Cross" class="icon-cross">
                                     </button>
                                 </div>
@@ -276,9 +276,9 @@
                             <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
                         </div>
                         <div class="buttons">
-                            <button class="btn-secondary button-download">Download</button>
-                            <button class="btn-transparent button-copy">Copy</button>
-                            <button class="mobile btn-transparent button-watch">Watch more</button>
+                            <button class="btn-secondary btn button-download">Download</button>
+                            <button class="btn-transparent btn button-copy">Copy</button>
+                            <a href="./proxies/index.html" class="mobile btn-transparent btn button-watch">Watch more</a>
                         </div>
                     </div>
                 </div>

@@ -24,6 +24,27 @@
 //     this.$store.commit('users/changePeriod', {value: option.toLowerCase(), id: this.userId});
 // },
 
+// COUPON INPUT BUTTON FUNCTIONAL
+const couponInput = document.getElementById('couponInput');
+const buttonClearCoupon = document.getElementById('buttonClearCoupon');
+
+couponInput.addEventListener('input', () => {
+    if (couponInput.value.length < 1) {
+        buttonClearCoupon.classList.add('hidden');
+    } else if (couponInput.value.length >= 1 && buttonClearCoupon.classList.contains('hidden')) {
+        buttonClearCoupon.classList.remove('hidden');
+    }
+});
+
+buttonClearCoupon.addEventListener('click', (event) => {
+    event.preventDefault();
+    couponInput.value = '';
+    buttonClearCoupon.classList.add('hidden');
+});
+
+
+
+
 // DROPDOWNS FUNCTIONAL
 const dropdowns = Array.from(document.querySelectorAll('.select .options'));
 const portSelect = document.getElementById('portSelect');
@@ -40,11 +61,11 @@ const toggleDropdown = (dropdownContainer) => {
 
 portDropdownOpener.addEventListener('click', () => {
     toggleDropdown(portSelect);
-})
+});
 
 rotationDropdownOpener.addEventListener('click', () => {
     toggleDropdown(rotationSelect);
-})
+});
 
 window.addEventListener('click', (event) => {
     const isClickInsidePort = portSelect.contains(event.target);
@@ -55,8 +76,8 @@ window.addEventListener('click', (event) => {
     dropdowns.forEach(el => {
         el.classList.add('closed');
         el.parentElement.classList.remove('active');
-    })
-})
+    });
+});
 
 
 // LIFETIME RANGE INPUT BUTTONS FUNCTIONAL

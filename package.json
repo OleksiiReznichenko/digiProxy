@@ -6,7 +6,7 @@
   "scripts": {
     "watch:sass:dashboard": "node-sass pages/dashboard/style.scss pages/dashboard/style.css -w",
     "watch:sass:main": "node-sass pages/main/style.scss pages/main/style.css -w",
-    "watch:sass:navPage": "node-sass pages/navigationMenu/style.scss pages/navigationMenu/style.css -w",
+    "watch:sass:proxiesPage": "node-sass pages/dashboard/proxies/style.scss pages/dashboard/proxies/style.css -w",
     "compress:css": "node-sass shared/css/adminPage.css shared/css/adminPage.css --output-style compressed"
   },
   "author": "",

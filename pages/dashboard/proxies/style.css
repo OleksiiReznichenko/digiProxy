@@ -1,0 +1,60 @@
+/* VARIABLES */
+.proxies-container {
+  position: relative;
+  width: 100vh; }
+  @media only screen and (max-width: 850px) {
+    .proxies-container {
+      display: block;
+      width: 70% !important;
+      margin: 0 auto; } }
+  @media only screen and (max-width: 600px) {
+    .proxies-container {
+      width: 85% !important; } }
+  .proxies-container .inner-container {
+    border: 1px solid;
+    border-image: linear-gradient(99.16deg, rgba(255, 255, 255, 0.07) 9.01%, rgba(255, 255, 255, 0) 112.21%) 1;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 100;
+    padding: 5.5rem 3rem 5.25rem; }
+    .proxies-container .inner-container .title {
+      display: block;
+      font-size: 2.5rem;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem; }
+    .proxies-container .inner-container .proxies {
+      height: 50rem;
+      overflow-y: scroll; }
+      .proxies-container .inner-container .proxies::-webkit-scrollbar-thumb {
+        border-radius: 17px;
+        background-color: #fefefe; }
+        @media only screen and (max-width: 850px) {
+          .proxies-container .inner-container .proxies::-webkit-scrollbar-thumb {
+            display: none; } }
+      .proxies-container .inner-container .proxies::-webkit-scrollbar-track {
+        background-color: rgba(255, 255, 255, 0.15);
+        margin: 2rem 0 5rem; }
+        @media only screen and (max-width: 850px) {
+          .proxies-container .inner-container .proxies::-webkit-scrollbar-track {
+            display: none; } }
+      .proxies-container .inner-container .proxies .proxy {
+        display: block;
+        font-size: 1.7rem;
+        margin-bottom: 1.25rem; }
+    .proxies-container .inner-container .buttons {
+      display: flex;
+      flex-direction: column;
+      margin-top: 1rem; }
+      .proxies-container .inner-container .buttons button {
+        text-align: center;
+        width: 100%;
+        padding: .75rem 2.5rem; }
+        .proxies-container .inner-container .buttons button:not(:last-of-type) {
+          margin-bottom: 1.75rem; }
+        .proxies-container .inner-container .buttons button:first-of-type {
+          margin-right: 0; }
+      .proxies-container .inner-container .buttons .button-copy,
+      .proxies-container .inner-container .buttons .button-back {
+        color: #06B1E5; }

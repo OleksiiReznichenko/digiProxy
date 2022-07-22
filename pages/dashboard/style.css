@@ -615,10 +615,10 @@ html {
         .dashboard-page .content .section-gigabytes .extend-gigabytes-container .left .coupon-form {
           margin-bottom: 1.25rem; }
           .dashboard-page .content .section-gigabytes .extend-gigabytes-container .left .coupon-form .input-group {
-            width: 80%;
+            width: 90%;
             margin-bottom: 0; }
             .dashboard-page .content .section-gigabytes .extend-gigabytes-container .left .coupon-form .input-group .input {
-              padding: 1.25rem 1.5rem; }
+              padding: 1.25rem 5.5rem 1.25rem 1.5rem; }
             .dashboard-page .content .section-gigabytes .extend-gigabytes-container .left .coupon-form .input-group .input,
             .dashboard-page .content .section-gigabytes .extend-gigabytes-container .left .coupon-form .input-group .input::placeholder {
               font-weight: 600;
@@ -950,20 +950,16 @@ html {
           @media only screen and (max-width: 850px) {
             .dashboard-page .content .section-parameters .proxies-container .inner-container .buttons {
               flex-direction: column; } }
-          .dashboard-page .content .section-parameters .proxies-container .inner-container .buttons button {
+          .dashboard-page .content .section-parameters .proxies-container .inner-container .buttons .btn {
             text-align: center;
             width: 15rem;
             padding: .75rem 2.5rem; }
             @media only screen and (max-width: 850px) {
-              .dashboard-page .content .section-parameters .proxies-container .inner-container .buttons button {
-                width: 100%; }
-                .dashboard-page .content .section-parameters .proxies-container .inner-container .buttons button:not(:last-of-type) {
-                  margin-bottom: 1.75rem; } }
-            .dashboard-page .content .section-parameters .proxies-container .inner-container .buttons button:first-of-type {
-              margin-right: 1.5rem; }
-              @media only screen and (max-width: 850px) {
-                .dashboard-page .content .section-parameters .proxies-container .inner-container .buttons button:first-of-type {
-                  margin-right: 0; } }
+              .dashboard-page .content .section-parameters .proxies-container .inner-container .buttons .btn {
+                width: 100%;
+                margin-bottom: 1.75rem; } }
+          .dashboard-page .content .section-parameters .proxies-container .inner-container .buttons .button-watch {
+            margin-bottom: 0 !important; }
           .dashboard-page .content .section-parameters .proxies-container .inner-container .buttons .button-copy,
           .dashboard-page .content .section-parameters .proxies-container .inner-container .buttons .button-watch {
             color: #06B1E5; }
