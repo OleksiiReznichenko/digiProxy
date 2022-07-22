@@ -624,22 +624,6 @@ html {
       @media only screen and (max-width: 500px) {
         .dashboard-page .content .section-gigabytes .my-gigabytes-container {
           width: 100%; } }
-
-@keyframes waveLeft {
-  0% {
-    transform: translateX(0%) translateY(0%) rotate(0deg) scale(1); }
-  50% {
-    transform: translateX(15%) translateY(5%) rotate(80deg) scale(1); }
-  100% {
-    transform: translateX(0%) translateY(0%) rotate(0deg) scale(1); } }
-
-@keyframes waveRight {
-  0% {
-    transform: translateX(0%) translateY(0%) rotate(0deg) scale(1); }
-  50% {
-    transform: translateX(-15%) translateY(5%) rotate(-130deg) scale(1); }
-  100% {
-    transform: translateX(0%) translateY(0%) rotate(0deg) scale(1); } }
       .dashboard-page .content .section-gigabytes .my-gigabytes-container .circle-container {
         position: relative;
         width: 23rem;
@@ -654,7 +638,7 @@ html {
         .dashboard-page .content .section-gigabytes .my-gigabytes-container .circle-container .wave-container {
           position: absolute;
           bottom: 0;
-          width: 25rem;
+          width: 27rem;
           transform: translateY(75%); }
         .dashboard-page .content .section-gigabytes .my-gigabytes-container .circle-container .wave-left-container {
           left: -20%; }
@@ -1206,3 +1190,19 @@ html {
           margin-bottom: 2.5rem; }
         .menu-container .navigation-menu .links .link:hover {
           color: #989898; }
+
+@keyframes waveLeft {
+  0% {
+    transform: translateX(0%) translateY(0%) rotate(0deg) scale(1); }
+  50% {
+    transform: translateX(15%) translateY(5%) rotate(80deg) scale(1); }
+  100% {
+    transform: translateX(0%) translateY(0%) rotate(0deg) scale(1); } }
+
+@keyframes waveRight {
+  0% {
+    transform: translateX(0%) translateY(0%) rotate(0deg) scale(1); }
+  50% {
+    transform: translateX(-15%) translateY(5%) rotate(-130deg) scale(1); }
+  100% {
+    transform: translateX(0%) translateY(0%) rotate(0deg) scale(1); } }

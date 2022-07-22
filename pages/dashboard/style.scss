@@ -92,30 +92,6 @@
                     width: 100%;
                 }
 
-                @keyframes waveLeft {
-                    0% {
-                        transform: translateX(0%) translateY(0%) rotate(0deg) scale(1);
-                    }
-                    50% {
-                        transform: translateX(15%) translateY(5%) rotate(80deg) scale(1);
-                    }
-                    100% {
-                        transform: translateX(0%) translateY(0%) rotate(0deg) scale(1);
-                    }
-                }
-
-                @keyframes waveRight {
-                    0% {
-                        transform: translateX(0%) translateY(0%) rotate(0deg) scale(1);
-                    }
-                    50% {
-                        transform: translateX(-15%) translateY(5%) rotate(-130deg) scale(1);
-                    }
-                    100% {
-                        transform: translateX(0%) translateY(0%) rotate(0deg) scale(1);
-                    }
-                }
-
                 .circle-container {
                     position: relative;
                     width: 23rem;
@@ -132,7 +108,7 @@
                     .wave-container {
                         position: absolute;
                         bottom: 0;
-                        width: 25rem;
+                        width: 27rem;
                         transform: translateY(75%);
                     }
 
@@ -926,5 +902,30 @@
                 }
             }
         }
+    }
+}
+
+
+@keyframes waveLeft {
+    0% {
+        transform: translateX(0%) translateY(0%) rotate(0deg) scale(1);
+    }
+    50% {
+        transform: translateX(15%) translateY(5%) rotate(80deg) scale(1);
+    }
+    100% {
+        transform: translateX(0%) translateY(0%) rotate(0deg) scale(1);
+    }
+}
+
+@keyframes waveRight {
+    0% {
+        transform: translateX(0%) translateY(0%) rotate(0deg) scale(1);
+    }
+    50% {
+        transform: translateX(-15%) translateY(5%) rotate(-130deg) scale(1);
+    }
+    100% {
+        transform: translateX(0%) translateY(0%) rotate(0deg) scale(1);
     }
 }

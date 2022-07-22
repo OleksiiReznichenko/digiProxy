@@ -1,4 +1,26 @@
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// MY GIGABYTES CIRCLE APPEARENCE
+const waveContainers = Array.from(document.querySelectorAll('.wave-container'));
+const currentGigabyteValue = document.getElementById('currentGigabyteValue');
+const maximalGigabyteValue = document.getElementById('maximalGigabyteValue');
+
+let waveContainerTranslateY = Math.round(+currentGigabyteValue.textContent / +maximalGigabyteValue.textContent * 85);
+// let waveContainerTranslateY = Math.round(+maximalGigabyteValue.textContent / +currentGigabyteValue.textContent * 85);
+
+if (waveContainerTranslateY < 10) {
+    waveContainerTranslateY = 10;
+} else if (waveContainerTranslateY > 85) {
+    waveContainerTranslateY = 85;
+}
+
+waveContainers.forEach(el => {
+    el.style.transform = `translateY(${85 - waveContainerTranslateY}%)`;
+});
+
+console.log(waveContainerTranslateY);
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // COUPON INPUT BUTTON FUNCTIONAL
 const couponInput = document.getElementById('couponInput');
 const buttonClearCoupon = document.getElementById('buttonClearCoupon');
