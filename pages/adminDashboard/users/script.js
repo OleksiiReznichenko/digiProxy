@@ -44,7 +44,7 @@ infoLinesContainer.addEventListener('click', (event) => {
         emailInput.value = infoLine.querySelector('.column.email').textContent;
         passwordInput.value = passwordUsernameColumnText.slice(indexOfColon + 1, passwordUsernameColumnText.length);
 
-    } else if (target.contains('button-plus') || target.contains('button-minus')) {
+    } else if (target.classList.contains('button-plus') || target.classList.contains('button-minus')) {
         togglePopup(popupAddRemove);
     }
 });

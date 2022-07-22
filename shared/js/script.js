@@ -29,3 +29,15 @@ window.addEventListener('click', (event) => {
     if (isClickInsideMenu || navigationMenu.classList.contains('closed')) return;
     toggleNavigationMenu();
 });
+
+// IF TOUCHPAD DEVICE'S HEIGHT CHANGES - CHANGE BASE 100VH HEIGHT
+const appHeight = () => {
+    const doc = document.documentElement;
+    if (window.outerWidth < 1000) {
+        doc.style.setProperty('--app-height', `${window.innerHeight * 1.05}px`);
+    } else {
+        doc.style.setProperty('--app-height', `${window.innerHeight}px`);
+    }
+};
+
+window.addEventListener('resize', appHeight);

@@ -1,29 +1,3 @@
-
-// // PERIOD SELECTION DROPDOWN
-// togglePeriodDropdown() {
-//     if (!this.periodSelectionDropdown.classList.contains('opened')) {
-//         this.periodSelectionDropdown.classList.add('opened');
-//         this.periodSelectionDropdown.style.display = 'block';
-//         this.periodDropdownArrow.style.transform = 'rotate(-180deg)';
-//         setTimeout(() => {
-//             this.periodSelectionDropdown.style.opacity = 1;
-//         }, 10);
-//     } else {
-//         this.periodSelectionDropdown.style.opacity = 0;
-//         this.periodDropdownArrow.style.transform = 'rotate(0deg)';
-//         setTimeout(() => {
-//             this.periodSelectionDropdown.style.display = 'none';
-//             this.periodSelectionDropdown.classList.remove('opened');
-//         }, 200);
-//     }
-// },
-
-// // SELECTION PERIOD OPTION FUNCTIONAL
-// selectPeriodOption(option) {
-//     this.period = option;
-//     this.$store.commit('users/changePeriod', {value: option.toLowerCase(), id: this.userId});
-// },
-
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // COUPON INPUT BUTTON FUNCTIONAL
 const couponInput = document.getElementById('couponInput');
