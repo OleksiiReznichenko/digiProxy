@@ -4,20 +4,18 @@ const waveContainers = Array.from(document.querySelectorAll('.wave-container'));
 const currentGigabyteValue = document.getElementById('currentGigabyteValue');
 const maximalGigabyteValue = document.getElementById('maximalGigabyteValue');
 
-let waveContainerTranslateY = Math.round(+currentGigabyteValue.textContent / +maximalGigabyteValue.textContent * 85);
-// let waveContainerTranslateY = Math.round(+maximalGigabyteValue.textContent / +currentGigabyteValue.textContent * 85);
+let waveContainerTranslateY = Math.round(+currentGigabyteValue.textContent / +maximalGigabyteValue.textContent * 100);
+// let waveContainerTranslateY = Math.round(+maximalGigabyteValue.textContent / +currentGigabyteValue.textContent * 100);
 
 if (waveContainerTranslateY < 10) {
     waveContainerTranslateY = 10;
-} else if (waveContainerTranslateY > 85) {
-    waveContainerTranslateY = 85;
+} else if (waveContainerTranslateY > 100) {
+    waveContainerTranslateY = 100;
 }
 
 waveContainers.forEach(el => {
-    el.style.transform = `translateY(${85 - waveContainerTranslateY}%)`;
+    el.style.transform = `translateY(${100 - waveContainerTranslateY}%)`;
 });
-
-console.log(waveContainerTranslateY);
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -118,6 +116,25 @@ const priceForOneGB = 4.25;
 let paymentRangeValue = null;
 
 paymentRangeInput.addEventListener('input', () => {
+    if (+paymentRangeInput.value > 1 && +paymentRangeInput.value <= 5) {
+        paymentRangeInput.value = 5;
+    } else if (+paymentRangeInput.value > 5 && +paymentRangeInput.value <= 10) {
+        paymentRangeInput.value = 10;
+    } else if (+paymentRangeInput.value > 10 && +paymentRangeInput.value <= 25) {
+        paymentRangeInput.value = 25;
+    } else if (+paymentRangeInput.value > 25 && +paymentRangeInput.value <= 50) {
+        paymentRangeInput.value = 50;
+    } else if (+paymentRangeInput.value > 50 && +paymentRangeInput.value <= 100) {
+        paymentRangeInput.value = 100;
+    } else if (+paymentRangeInput.value > 100 && +paymentRangeInput.value <= 200) {
+        paymentRangeInput.value = 200;
+    } else if (+paymentRangeInput.value > 200 && +paymentRangeInput.value <= 300) {
+        paymentRangeInput.value = 300;
+    } else if (+paymentRangeInput.value > 300) {
+        paymentRangeInput.value = 500;
+    }
+
+    
     paymentRangeValue = +paymentRangeInput.value;
     paymentRangeInputValueContainer.textContent = paymentRangeValue;
     paymentPrice.textContent = `$ ${(paymentRangeValue * priceForOneGB).toFixed(2)}`;

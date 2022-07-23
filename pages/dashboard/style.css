@@ -615,7 +615,8 @@ html {
       border-image: linear-gradient(99.16deg, rgba(255, 255, 255, 0.07) 9.01%, rgba(255, 255, 255, 0) 112.21%) 1;
       width: 34rem;
       margin-right: 2.5rem;
-      background-color: #151515; }
+      background-color: #151515;
+      overflow: hidden; }
       @media only screen and (max-width: 850px) {
         .dashboard-page .content .section-gigabytes .my-gigabytes-container {
           height: 33rem;
@@ -639,17 +640,23 @@ html {
           position: absolute;
           bottom: 0;
           width: 27rem;
-          transform: translateY(75%); }
+          height: 100%;
+          transform: translateY(90%); }
         .dashboard-page .content .section-gigabytes .my-gigabytes-container .circle-container .wave-left-container {
           left: -20%; }
         .dashboard-page .content .section-gigabytes .my-gigabytes-container .circle-container .wave-right-container {
           right: -20%; }
+        .dashboard-page .content .section-gigabytes .my-gigabytes-container .circle-container .wave {
+          position: absolute;
+          bottom: 0; }
         .dashboard-page .content .section-gigabytes .my-gigabytes-container .circle-container .wave-left {
           width: 100%;
-          animation: waveLeft 35s infinite ease-in-out; }
+          animation: waveLeft 35s infinite ease-in-out;
+          left: 0; }
         .dashboard-page .content .section-gigabytes .my-gigabytes-container .circle-container .wave-right {
           width: 100%;
-          animation: waveRight 35s infinite ease-in-out; }
+          animation: waveRight 35s infinite ease-in-out;
+          right: 0; }
         .dashboard-page .content .section-gigabytes .my-gigabytes-container .circle-container .gigabytes-line {
           position: absolute;
           top: 50%;

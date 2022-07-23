@@ -81,6 +81,7 @@
                 width: 34rem;
                 margin-right: 2.5rem;
                 background-color: $color-grey-dark;
+                overflow: hidden;
                 
                 @media only screen and (max-width: 850px) {
                     height: 33rem;
@@ -109,7 +110,8 @@
                         position: absolute;
                         bottom: 0;
                         width: 27rem;
-                        transform: translateY(75%);
+                        height: 100%;
+                        transform: translateY(90%);
                     }
 
                     .wave-left-container {
@@ -120,14 +122,21 @@
                         right: -20%;
                     }
 
+                    .wave {
+                        position: absolute;
+                        bottom: 0;
+                    }
+
                     .wave-left {
                         width: 100%;
                         animation: waveLeft 35s infinite ease-in-out;
+                        left: 0;
                     }
 
                     .wave-right {
                         width: 100%;
                         animation: waveRight 35s infinite ease-in-out;
+                        right: 0;
                     }
 
                     .gigabytes-line {
