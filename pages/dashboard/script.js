@@ -4,19 +4,32 @@ const waveContainers = Array.from(document.querySelectorAll('.wave-container'));
 const currentGigabyteValue = document.getElementById('currentGigabyteValue');
 const maximalGigabyteValue = document.getElementById('maximalGigabyteValue');
 
-let waveContainerTranslateY = Math.round(+currentGigabyteValue.textContent / +maximalGigabyteValue.textContent * 100);
-// let waveContainerTranslateY = Math.round(+maximalGigabyteValue.textContent / +currentGigabyteValue.textContent * 100);
+let maximalTranslateValue = 100;
 
-if (waveContainerTranslateY < 10) {
-    waveContainerTranslateY = 10;
-} else if (waveContainerTranslateY > 100) {
-    waveContainerTranslateY = 100;
-}
+const setWavesTraslate = () => {
+    if (window.outerWidth < 1000) {
+        maximalTranslateValue = 90;
+    } else {
+        maximalTranslateValue = 100;
+    }
+    
+    let waveContainerTranslateY = Math.round(+currentGigabyteValue.textContent / +maximalGigabyteValue.textContent * maximalTranslateValue);
+    // let waveContainerTranslateY = Math.round(+maximalGigabyteValue.textContent / +currentGigabyteValue.textContent * maximalTranslateValue);
+    
+    if (waveContainerTranslateY < 10) {
+        waveContainerTranslateY = 10;
+    } else if (waveContainerTranslateY > maximalTranslateValue) {
+        waveContainerTranslateY = maximalTranslateValue;
+    }
+    
+    waveContainers.forEach(el => {
+        el.style.transform = `translateY(${maximalTranslateValue - waveContainerTranslateY}%)`;
+    });
+};
 
-waveContainers.forEach(el => {
-    el.style.transform = `translateY(${100 - waveContainerTranslateY}%)`;
-});
+setWavesTraslate()
 
+window.addEventListener('resize', setWavesTraslate);
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // COUPON INPUT BUTTON FUNCTIONAL
