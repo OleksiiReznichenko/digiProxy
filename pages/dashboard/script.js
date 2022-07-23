@@ -80,7 +80,7 @@ portSelect.addEventListener('click', (event) => selectOption(event, portInput, p
 rotationDropdownOpener.addEventListener('click', () => toggleDropdown(rotationSelect));
 rotationSelect.addEventListener('click', (event) => selectOption(event, rotationInput, rotationSelect));
 
-window.addEventListener('click', (event) => {
+const closeDropdowns = (event) => {
     const isClickInsidePort = portSelect.contains(event.target);
     const isClickInsideRotation = rotationSelect.contains(event.target);
 
@@ -90,7 +90,10 @@ window.addEventListener('click', (event) => {
         el.classList.add('closed');
         el.parentElement.classList.remove('active');
     });
-});
+};
+
+window.addEventListener('click', (event) => closeDropdowns(event));
+window.addEventListener('touchend', (event) => closeDropdowns(event));
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
