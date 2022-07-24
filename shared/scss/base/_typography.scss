@@ -493,3 +493,98 @@
     font-size: 2.8rem;
     transition: all .3s;
 }
+
+.menu-container {
+    position: relative;
+    
+    .navigation-menu {
+        font-weight: 600;
+        width: 36rem;
+        position: absolute;
+        top: 110%;
+        right: 50%;
+        background-color: #000;
+        padding: 2.75rem 2.75rem 3.25rem;
+        transition: all .3s;
+
+        .email {
+            font-weight: 400;
+            font-size: 2.2rem;
+            display: inline-block;
+            margin-bottom: 2.5rem;
+        }
+
+        .gigabytes-container {
+            font-size: 1.8rem;
+            text-align: center;
+            padding: 1rem 2.5rem;
+            width: 100%;
+            margin-bottom: 2.5rem;
+            border: none;
+            background-image: repeating-linear-gradient(to right, #2F4766 0%, #2F4766 50%, transparent 50%, transparent 100%), repeating-linear-gradient(to right, #2F4766 0%, #2F4766 50%, transparent 50%, transparent 100%), repeating-linear-gradient(to bottom, #2F4766 0%, #2F4766 50%, transparent 50%, transparent 100%), repeating-linear-gradient(to bottom, #2F4766 0%, #2F4766 50%, transparent 50%, transparent 100%);
+            background-position: left top, left bottom, left top, right top;
+            background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+            background-size: 25px 1px, 25px 1px, 1px 25px, 1px 25px;
+
+            .blue {
+                color: $color-blue;
+            }
+
+            .grey {
+                color: $color-grey-light-3;
+            }
+        }
+
+        .line {
+            height: 2px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin: 1.5rem 0;
+        }
+
+        .add-gigabyte {
+            font-size: 2rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-start;
+
+            &:hover .text {
+                color: darken($color-white, 40%);
+            }
+
+            .icon {
+                font-size: 4.5rem;
+                color: rgba(255, 255, 255, 0.5);
+                margin-right: 2rem;
+                line-height: .9;
+            }
+
+            .text {
+                transition: all .3s;
+            }
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+
+            .link {
+                font-size: 2rem;
+
+                &:first-of-type {
+                    margin-top: 2rem;
+                }
+
+                &:not(:last-of-type) {
+                    margin-bottom: 2.5rem;
+                }
+
+                &:hover {
+                    color: darken($color-white, 40%);
+                }
+            }
+        }
+    }
+}

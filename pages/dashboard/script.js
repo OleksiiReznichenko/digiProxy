@@ -8,13 +8,12 @@ let maximalTranslateValue = 100;
 
 const setWavesTraslate = () => {
     if (window.outerWidth < 1000) {
-        maximalTranslateValue = 90;
+        maximalTranslateValue = 80;
     } else {
-        maximalTranslateValue = 100;
+        maximalTranslateValue = 90;
     }
     
-    let waveContainerTranslateY = Math.round(+currentGigabyteValue.textContent / +maximalGigabyteValue.textContent * maximalTranslateValue);
-    // let waveContainerTranslateY = Math.round(+maximalGigabyteValue.textContent / +currentGigabyteValue.textContent * maximalTranslateValue);
+    let waveContainerTranslateY = Math.floor(+currentGigabyteValue.textContent / +maximalGigabyteValue.textContent * maximalTranslateValue);
     
     if (waveContainerTranslateY < 10) {
         waveContainerTranslateY = 10;
@@ -30,6 +29,24 @@ const setWavesTraslate = () => {
 setWavesTraslate()
 
 window.addEventListener('resize', setWavesTraslate);
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// CIRCLE PROGRESS
+const circle = document.querySelector('.circle-filling');
+const radius = circle.r.baseVal.value;
+const circumference = radius * 2 * Math.PI;
+const progress = Math.floor(+currentGigabyteValue.textContent / +maximalGigabyteValue.textContent * 100);
+
+circle.style.strokeDasharray = `${circumference} ${circumference}`;
+circle.style.strokeDashoffset = `${circumference}`;
+
+const setProgress = (percent) => {
+    const offset = circumference - percent / 100 * circumference;
+    circle.style.strokeDashoffset = offset;
+};
+
+setProgress(progress);
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // COUPON INPUT BUTTON FUNCTIONAL
@@ -93,7 +110,7 @@ const closeDropdowns = (event) => {
 };
 
 window.addEventListener('click', (event) => closeDropdowns(event));
-window.addEventListener('touchend', (event) => closeDropdowns(event));
+// window.addEventListener('touchend', (event) => closeDropdowns(event));
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -290,7 +307,7 @@ const notification = document.getElementById('notification');
 const proxies = document.getElementById('proxies');
 
 const copyData = (containerid) => {
-    var range = document.createRange();
+    const range = document.createRange();
     range.selectNode(containerid);
     window.getSelection().removeAllRanges(); 
     window.getSelection().addRange(range); 

@@ -18,6 +18,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/smoothscroll/1.4.10/SmoothScroll.min.js"></script>
 </head>
 <body>
+    <!-- <div class="dashboard-page error"> -->
+    <!-- <div class="dashboard-page no-gigabytes"> -->
     <div class="dashboard-page">
         <div class="closed" id="notification">
             <span>Data copied successfully</span>
@@ -61,6 +63,19 @@
                 </a>
             </div>
         </div>
+        <div class="bottom-error">
+            <div class="inner-container">
+                <p class="error-message">Something went wrong. Write to our helpers</p>
+                <div class="socials">
+                    <a href="https://discord.gg/digiproxy" target="_blank" class="social">
+                        <img src="../../assets/svg/discord.svg" alt="Discord" class="icon icon-discord">
+                    </a>
+                    <a href="https://t.me/digiproxies" target="_blank" class="social">
+                        <img src="../../assets/svg/telegram.svg" alt="Telegram" class="icon icon-telegram">
+                    </a>
+                </div>
+            </div>
+        </div>
 
         <main class="content">
             <div class="announcement-title-container">
@@ -91,11 +106,26 @@
             </div>
             <section class="section-gigabytes">
                 <div class="my-gigabytes-container">
+                    <svg class="progress-ring">
+                        <circle
+                            class="circle-base"
+                            r="130"
+                            cx="150"
+                            cy="150"
+                        />
+                        <circle
+                            class="circle-filling"
+                            r="130"
+                            cx="150"
+                            cy="150"
+                        />
+                    </svg>
                     <div class="circle-container">
                         <strong class="gigabytes-line">
                             <span class="blue"><span id="currentGigabyteValue">12</span> GB </span>
                             <span class="grey">/ <span id="maximalGigabyteValue">100</span> GB</span>
                         </strong>
+                        <strong class="no-gigabytes-line">You don't have gigabytes</strong>
                         <div class="waves">
                             <div class="wave-container wave-left-container">
                                 <img src="../../assets/svg/waveLeft.svg" alt="Wave left" class="wave wave-left">
@@ -146,6 +176,9 @@
                 </div>
             </section>
             <section class="section-parameters">
+                <div class="need-to-buy-button-container">
+                    <button class="btn-secondary button-need-to-buy">You need to buy GB</button>
+                </div>
                 <div class="parameters-container">
                     <h2 class="title">Choose the parameters that are right for you</h2>
                     <f  orm action="#" class="form-parameters">
