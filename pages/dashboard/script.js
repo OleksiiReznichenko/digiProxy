@@ -170,7 +170,7 @@ paymentRangeInput.addEventListener('input', () => {
     } else if (+paymentRangeInput.value > 200 && +paymentRangeInput.value <= 300) {
         paymentRangeInput.setAttribute('max', 343);
         paymentRangeInput.value = 300;
-    } else if (+paymentRangeInput.value > 400) {
+    } else if (+paymentRangeInput.value > 300) {
         paymentRangeInput.setAttribute('max', 500);
         paymentRangeInput.value = 500;
     }
