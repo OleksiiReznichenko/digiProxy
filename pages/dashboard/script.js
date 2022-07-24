@@ -150,34 +150,41 @@ let paymentRangeValue = null;
 
 paymentRangeInput.addEventListener('input', () => {
     if (+paymentRangeInput.value > 1 && +paymentRangeInput.value <= 5) {
+        paymentRangeInput.setAttribute('max', 50);
         paymentRangeInput.value = 5;
     } else if (+paymentRangeInput.value > 5 && +paymentRangeInput.value <= 10) {
+        paymentRangeInput.setAttribute('max', 50);
         paymentRangeInput.value = 10;
     } else if (+paymentRangeInput.value > 10 && +paymentRangeInput.value <= 25) {
+        paymentRangeInput.setAttribute('max', 80);
         paymentRangeInput.value = 25;
     } else if (+paymentRangeInput.value > 25 && +paymentRangeInput.value <= 50) {
+        paymentRangeInput.setAttribute('max', 120);
         paymentRangeInput.value = 50;
     } else if (+paymentRangeInput.value > 50 && +paymentRangeInput.value <= 100) {
+        paymentRangeInput.setAttribute('max', 180);
         paymentRangeInput.value = 100;
     } else if (+paymentRangeInput.value > 100 && +paymentRangeInput.value <= 200) {
+        paymentRangeInput.setAttribute('max', 290);
         paymentRangeInput.value = 200;
     } else if (+paymentRangeInput.value > 200 && +paymentRangeInput.value <= 300) {
+        paymentRangeInput.setAttribute('max', 350);
         paymentRangeInput.value = 300;
     } else if (+paymentRangeInput.value > 300) {
+        paymentRangeInput.setAttribute('max', 500);
         paymentRangeInput.value = 500;
     }
 
-    
     paymentRangeValue = +paymentRangeInput.value;
     paymentRangeInputValueContainer.textContent = paymentRangeValue;
     paymentPrice.textContent = `$ ${(paymentRangeValue * priceForOneGB).toFixed(2)}`;
-    changePaymentRangeLength();
+    changePaymentRangeLength(paymentRangeInput.getAttribute('max'));
 });
 
 const paymentRangeMin = 1;
-const paymentRangeMax = 500;
+// const paymentRangeMax = 500;
 
-const changePaymentRangeLength = () => {
+const changePaymentRangeLength = (paymentRangeMax) => {
     paymentRangeInput.style.backgroundSize = (paymentRangeValue - paymentRangeMin) * 100 / (paymentRangeMax - paymentRangeMin) + '% 100%';
 };
 
