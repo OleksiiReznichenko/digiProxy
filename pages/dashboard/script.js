@@ -150,25 +150,25 @@ let paymentRangeValue = null;
 
 paymentRangeInput.addEventListener('input', () => {
     if (+paymentRangeInput.value > 1 && +paymentRangeInput.value <= 5) {
-        paymentRangeInput.setAttribute('max', 50);
+        paymentRangeInput.setAttribute('max', 40);
         paymentRangeInput.value = 5;
     } else if (+paymentRangeInput.value > 5 && +paymentRangeInput.value <= 10) {
-        paymentRangeInput.setAttribute('max', 50);
+        paymentRangeInput.setAttribute('max', 40);
         paymentRangeInput.value = 10;
     } else if (+paymentRangeInput.value > 10 && +paymentRangeInput.value <= 25) {
-        paymentRangeInput.setAttribute('max', 80);
+        paymentRangeInput.setAttribute('max', 67);
         paymentRangeInput.value = 25;
     } else if (+paymentRangeInput.value > 25 && +paymentRangeInput.value <= 50) {
-        paymentRangeInput.setAttribute('max', 120);
+        paymentRangeInput.setAttribute('max', 100);
         paymentRangeInput.value = 50;
     } else if (+paymentRangeInput.value > 50 && +paymentRangeInput.value <= 100) {
-        paymentRangeInput.setAttribute('max', 180);
+        paymentRangeInput.setAttribute('max', 160);
         paymentRangeInput.value = 100;
     } else if (+paymentRangeInput.value > 100 && +paymentRangeInput.value <= 200) {
-        paymentRangeInput.setAttribute('max', 290);
+        paymentRangeInput.setAttribute('max', 267);
         paymentRangeInput.value = 200;
     } else if (+paymentRangeInput.value > 200 && +paymentRangeInput.value <= 300) {
-        paymentRangeInput.setAttribute('max', 350);
+        paymentRangeInput.setAttribute('max', 343);
         paymentRangeInput.value = 300;
     } else if (+paymentRangeInput.value > 300) {
         paymentRangeInput.setAttribute('max', 500);
