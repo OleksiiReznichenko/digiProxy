@@ -411,6 +411,10 @@
                                 font-size: 2rem;
                                 display: inline-block;
                                 margin-bottom: 1rem;
+                                
+                                @media only screen and (max-width: 850px) {
+                                    font-size: 2.4rem;
+                                }
                             }
 
                             .button-pay {
@@ -598,9 +602,15 @@
                             margin-right: .85rem;
 
                             @media only screen and (max-width: 850px) {
-                                font-size: 1.8rem;
+                                font-size: 2rem;
                                 margin-right: 1rem;
                             }
+                        }
+
+                        .unit {
+                            @media only screen and (max-width: 850px) {
+                                font-size: 2rem;
+                            } 
                         }
 
                         &:not(:last-of-type) {
