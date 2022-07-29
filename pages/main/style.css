@@ -873,6 +873,10 @@ html {
     width: 101%;
     transform: translateX(-100%);
     background-color: #101010; }
+    @media only screen and (max-width: 850px) {
+      .main-page .section-plane {
+        height: calc(var(--app-height) * 1.1);
+        right: -5%; } }
     .main-page .section-plane .background-white {
       background-color: #fefefe;
       opacity: 0; }
@@ -989,7 +993,8 @@ html {
     @media only screen and (max-width: 850px) {
       .main-page .section-black-sphere {
         margin-bottom: 0 !important;
-        padding-bottom: 0 !important; } }
+        padding-bottom: 0 !important;
+        height: calc(var(--app-height) * 1.1); } }
     .main-page .section-black-sphere .background-white {
       background-color: #eee; }
     .main-page .section-black-sphere .content {
