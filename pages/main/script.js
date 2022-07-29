@@ -114,7 +114,6 @@ sectionEternal.addEventListener('mousemove', (e) => {
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // SCROLL ANIMATIONS
-
 const scrollTimeline = gsap.timeline({
     scrollTrigger: {
         trigger: '.header-container',
@@ -220,3 +219,118 @@ if (window.outerWidth >= 850) {
         .to('.section-socials .plane', { duration: 2, x: '-70%', y: '200%' })
 }
 
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// PLANET MODEL
+// let createPlanetAnimation = function(tl, mixer, action, clip) {
+//     let proxy = {
+//         get time() {
+//             return mixer.time;
+//         },
+//         set time(value) {
+//             action.paused = false;
+//             mixer.setTime(value);
+//             renderer.render(scene, camera);
+//             action.paused = true;
+//         }
+//     };
+
+//     tl.add(gsap.to(proxy, {
+//         time: clip.duration,
+//         duration: 2.5
+//     }), "planetAnim");
+// };
+
+// const planeTimeline = gsap.timeline({
+//     scrollTrigger: {
+//         trigger: ".section-macbook",
+//         start: "top 80%",
+//         end: "120% 50%",
+//         // end: "top -85%",
+//         scrub: 1,
+//     }
+// });
+
+// let planetSceneDuration = 1.5;
+
+// if (window.outerWidth < 1300 && window.outerHeight > 700) {
+//     planetSceneDuration = 1;
+// }
+
+// if (window.outerWidth < 1050) {
+//     planetSceneDuration = 0.5;
+// }
+
+// planeTimeline.add("planetAnim")
+// .to('.plane-scene', { duration: planetSceneDuration, x: 0, y: 0}, "planetAnim");
+
+let planetModel;
+let mixer;
+let clips;
+let actions;
+let delta;
+const container = document.querySelector('.planet-scene');
+
+const scene = new THREE.Scene();
+
+// CAMERA SETUP
+const fov = 35;
+const aspect = window.innerWidth / window.innerHeight;
+const near = 0.1;
+const far = 600;
+const camera = new THREE.PerspectiveCamera(fov, aspect, near, far);
+camera.position.set(0, 10, 25);
+camera.lookAt(scene.position);
+
+// RENDERER SETUP
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.outputEncoding = THREE.sRGBEncoding;
+
+container.appendChild(renderer.domElement);
+
+// LIGHTNING SETUP
+const ambient = new THREE.AmbientLight(0xaaaaaa);
+scene.add(ambient);
+
+const pointLight = new THREE.PointLight(0x999999, 1.5, 500);
+pointLight.position.set(0, 5, -10);
+scene.add(pointLight);
+
+// LOAD SETUP
+const loader = new THREE.GLTFLoader();
+loader.load('../../assets/planet.glb', (gltf) => {
+    planetModel = gltf.scene;
+    scene.add(planetModel);
+    // planetModel.position.set(14, -7, 2);
+
+    clips = gltf.animations;
+        
+    mixer = new THREE.AnimationMixer(planetModel);
+    clips.forEach(clip => {
+        mixer.clipAction(clip).play();
+    })
+    // createPlanetAnimation(planeTimeline, mixer, action, clip);
+
+    // renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+});
+
+// ANIMATION
+const clock = new THREE.Clock();
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// ANIMATE 3D MODEL
+const animate = () => {
+    if (!clock || !renderer) return;
+    delta = clock.getDelta();
+    
+    if (mixer) {
+        mixer.update(delta);
+    }
+
+    renderer.render(scene, camera);
+
+    requestAnimationFrame(animate);
+};
