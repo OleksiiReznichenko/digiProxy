@@ -25,6 +25,21 @@ addToPercent();
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // REsIZE
+
+const isTouchDevice = () => {  
+    return (('ontouchstart' in window) ||  
+      (navigator.maxTouchPoints > 0) ||  
+      (navigator.msMaxTouchPoints > 0));  
+};
+
+// CHANGE BASE 100VH HEIGHT
+const doc = document.documentElement;
+if (isTouchDevice()) {
+    doc.style.setProperty('--app-height-static', `${window.innerHeight}px`);
+} else {
+    doc.style.setProperty('--app-height-static', `100vh`);
+}
+
 const initialWindowWidth = window.outerWidth;
 
 window.addEventListener('resize', () => {
@@ -81,12 +96,6 @@ const bagBig = document.querySelector('.bag-big');
 const magnitolaSmall = document.querySelector('.magnitola-small');
 const magnitolaBig = document.querySelector('.magnitola-big');
 
-const isTouchDevice = () => {  
-    return (('ontouchstart' in window) ||  
-      (navigator.maxTouchPoints > 0) ||  
-      (navigator.msMaxTouchPoints > 0));  
-};
-
 const parallax = (mouse, resistance, el) => {
     gsap.to(el, {duration: .2,
         x: -((mouse.clientX - window.innerWidth / 2) / resistance),
@@ -131,7 +140,38 @@ if (window.outerWidth < 600) {
     sectionPlaneTitleX = '0';
 }
 
-scrollTimeline
+if (window.outerWidth > 850) {
+    scrollTimeline
+    .to('.section-plane', { duration: 2, x: sectionPlaneX }, 0)
+    .to('.section-header', { duration: 1.8, opacity: 0, x: '-50%' }, 0)
+    .to('.section-plane .title .rotating', { duration: 1, delay: .75, opacity: 1 }, 0)
+    .to('.top-navigation .logo', { duration: .1, delay: .5, filter: 'brightness(70%)' }, 0)
+    .add('transitionToPlaneSection')
+    .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid #101010' }, 'transitionToPlaneSection')
+    .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: '#101010' }, 'transitionToPlaneSection')
+    .to('.section-plane .big-triangle', { duration: 2, x: '15%' }, 'transitionToPlaneSection')
+    .to('.section-plane .background-white', { duration: 1, opacity: 1 }, 'transitionToPlaneSection')
+    .to('.section-plane .title .ips', { duration: 1, delay: .1, opacity: 1 }, 'transitionToPlaneSection')
+    .to('.section-plane .title', { duration: 1.6, x: sectionPlaneTitleX }, 'transitionToPlaneSection')
+    .add('transitionToBlackSphere')
+    .to('.section-plane .big-triangle', { duration: .1, autoAlpha: 0 }, 'transitionToBlackSphere')
+    .to('.section-plane .title-container', { duration: 2.5, x: '-120%' }, 'transitionToBlackSphere')
+    .to('.section-black-sphere', { duration: 1.5, delay: .5, autoAlpha: 1 }, 'transitionToBlackSphere')
+    .to('.black-sphere', { duration: 3.5, delay: .5, x: 0, y: blackSphereY }, 2)
+    .add('changeSphereSection')
+    .to('.black-sphere-container', { duration: 3, y: '-100%', x: '-150%', scale: .6 }, 'changeSphereSection')
+    .to('.section-black-sphere', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
+    .to('.section-plane', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
+    .to('.section-red-sphere', { duration: 2, autoAlpha: 1 }, 'changeSphereSection')
+    .to('.red-sphere', { duration: 3, x: 0, y: 0 }, 'changeSphereSection')
+    .to('.top-navigation .logo', { duration: .1, delay: 1.5, filter: 'brightness(100%)' }, 'changeSphereSection')
+    .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid rgba(6, 177, 229, 0.28)' }, 'changeSphereSection')
+    .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: 'rgba(254, 254, 254, 0.3)' }, 'changeSphereSection')
+    .to('.section-red-sphere .plane', { duration: 2, x: '430%', y: '110%', scale: .8 })
+    .to('.section-red-sphere .plane', { duration: 1, rotate: '160deg' })
+    .to('.section-red-sphere .plane', { duration: 2, x: '-70%', y: '200%' })
+} else {
+    scrollTimeline
     .to('.section-plane', { duration: 2, x: sectionPlaneX }, 0)
     .to('.section-header', { duration: 1.8, opacity: 0, x: '-50%' }, 0)
     .to('.section-plane .title .rotating', { duration: 1, delay: .75, opacity: 1 }, 0)
@@ -147,19 +187,19 @@ scrollTimeline
     .to('.section-plane .big-triangle', { duration: .1, autoAlpha: 0 }, 'transitionToBlackSphere')
     .to('.section-plane .title-container', { duration: 2.5, x: '-120%' }, 'transitionToBlackSphere')
     .to('.section-black-sphere', { duration: 2, delay: .5, autoAlpha: 1 }, 'transitionToBlackSphere')
+    .from('.section-black-sphere .info-block', { duration: 1.25, delay: .5, x: '50%' }, 'transitionToBlackSphere')
     .to('.black-sphere', { duration: 2, x: 0, y: blackSphereY }, 2)
     .add('changeSphereSection')
-    .to('.black-sphere-container', { duration: 3, y: '-100%', x: '-150%', scale: .6 }, 'changeSphereSection')
+    .to('.black-sphere-container', { duration: 3, y: '-100%', x: '-30%', scale: .6 }, 'changeSphereSection')
     .to('.section-black-sphere', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
+    .to('.section-black-sphere .info-block', { duration: 3, x: '-100%' }, 'changeSphereSection')
     .to('.section-plane', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
     .to('.section-red-sphere', { duration: 2, autoAlpha: 1 }, 'changeSphereSection')
     .to('.red-sphere', { duration: 3, x: 0, y: 0 }, 'changeSphereSection')
     .to('.top-navigation .logo', { duration: .1, delay: 1.5, filter: 'brightness(100%)' }, 'changeSphereSection')
     .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid rgba(6, 177, 229, 0.28)' }, 'changeSphereSection')
     .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: 'rgba(254, 254, 254, 0.3)' }, 'changeSphereSection')
-    .to('.section-red-sphere .plane', { duration: 2, x: '430%', y: '110%', scale: .8 })
-    .to('.section-red-sphere .plane', { duration: 1, rotate: '160deg' })
-    .to('.section-red-sphere .plane', { duration: 2, x: '-70%', y: '200%' })
+}
 
 
 if (window.outerWidth >= 850) {

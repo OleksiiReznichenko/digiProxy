@@ -30,7 +30,7 @@
     background: $color-grey-dark-background;
     z-index: 1000000;
     width: 100%;
-    height: 100vh;
+    height: var(--app-height-static);
     transition: all .3s;
     
     display: none !important;
@@ -68,7 +68,7 @@
 }
 
 .main-page {
-    min-height: 100vh;
+    min-height: var(--app-height-static);
 
     .top-navigation {
         position: absolute;
@@ -89,7 +89,7 @@
         left: 0;
         z-index: 1000;
         width: 120%;
-        height: 100vh;
+        height: var(--app-height-static);
     }
 
     .plane {
@@ -205,7 +205,7 @@
     .section {
         display: flex;
         align-items: center;
-        height: 100vh;
+        height: var(--app-height-static);
                     
         @media only screen and (max-width: 850px) {
             margin-bottom: 10rem;
@@ -221,7 +221,7 @@
 
         @media only screen and (max-width: 850px) {
             height: auto;
-            min-height: 100vh;
+            min-height: var(--app-height-static);
             padding-top: 14rem;
             margin-bottom: 0 !important;
             padding-bottom: 0 !important;
@@ -318,9 +318,10 @@
         top: 0;
         left: 0;
         z-index: 10000;
-        height: 100vh;
+        height: var(--app-height-static);
         width: 101%;
         transform: translateX(-100%);
+        background-color: #101010;
 
         .background-white {
             background-color: $color-white;
@@ -332,19 +333,10 @@
             width: 200%;
             min-height: 100%;
             position: absolute;
-            // top: 38%;
             top: 50%;
             left: -100%;
             z-index: 100;
             transform: translateY(-50%);
-
-            // @media only screen and (max-width: 850px) and (min-height: 800px) {
-            //     top: 45%;
-            // }
-
-            // @media only screen and (max-width: 600px) {
-            //     top: 50%;
-            // }
 
             @media only screen and (max-width: 500px) {
                 top: 0%;
@@ -535,13 +527,9 @@
 
         .black-sphere-container {
             position: absolute;
-            // bottom: -38rem;
             bottom: 0;
-            // right: -12rem;
             right: -32rem;
             width: 88rem;
-            // transform: translateY(-50%);
-            // transform: translateX(140%);
 
             @media only screen and (max-width: 850px) {
                 width: 93rem;
@@ -561,13 +549,13 @@
             }
                 
             @media only screen and (max-width: 680px) {
-                // bottom: -44rem;
-                right: -24rem;
+                // right: -24rem;
+                right: -44rem;
             }
 
             .black-sphere {
                 width: 100%;
-                transform: translate(140%, 0%);
+                transform: translate(700%, -200%);
             }
         }
     }
@@ -665,6 +653,10 @@
             .red-sphere {
                 width: 100%;
                 transform: translate(-130%, 50%);
+
+                @media only screen and (max-width: 850px) {
+                    transform: translate(130%, 0%);
+                }
             }
         }
     }
@@ -672,7 +664,7 @@
     .section-eternal {
         justify-content: center;
         text-align: center;
-        height: 100vh;
+        height: var(--app-height-static);
         width: 100vw;
         position: relative;
         margin-bottom: 5rem;
@@ -916,7 +908,7 @@
 
     .section-buy {
         display: block;
-        height: 100vh;
+        height: var(--app-height-static);
         width: 100vw;
         padding-left: 15%;
 
@@ -933,7 +925,7 @@
             align-items: center;
             padding-left: 0;
             height: auto;
-            min-height: 100vh;
+            min-height: var(--app-height-static);
             margin-bottom: 0;
         }
 
