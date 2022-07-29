@@ -34,11 +34,11 @@ const isTouchDevice = () => {
 
 // CHANGE BASE 100VH HEIGHT
 const doc = document.documentElement;
-// if (isTouchDevice()) {
-//     doc.style.setProperty('--app-height-static', `${window.innerHeight}px`);
-// } else {
+if (isTouchDevice()) {
+    doc.style.setProperty('--app-height-static', `${window.innerHeight * 1.05}px`);
+} else {
     doc.style.setProperty('--app-height-static', `100vh`);
-// }
+} * 1.05
 
 const initialWindowWidth = window.outerWidth;
 
