@@ -24,6 +24,18 @@
     }
 }
 
+.btn-primary-saturated {
+    font-weight: 600;
+    font-size: 2rem;
+    padding: .75rem 5.75rem;
+    background-color: $color-red-saturated;
+
+    &:hover {
+        box-shadow: 0 0 2.25rem #B10040;
+        background-color: darken($color-red-saturated, 15%);
+    }
+}
+
 .btn-secondary {
     font-weight: 600;
     font-size: 2rem;
@@ -45,6 +57,32 @@
     &:hover {
         box-shadow: 0 0 2.25rem #0087b1;
         background-color: $color-blue;
+        color: $color-white !important;
+    }
+}
+
+.btn-transparent-red {
+    font-weight: 600;
+    font-size: 2rem;
+    padding: .65rem 5.75rem;
+    border: 1px solid $color-red;
+
+    &:hover {
+        box-shadow: 0 0 2.25rem #B10040;
+        background-color: $color-red;
+        color: $color-white !important;
+    }
+}
+
+.btn-transparent-red-saturated {
+    font-weight: 600;
+    font-size: 2rem;
+    padding: .65rem 5.75rem;
+    border: 1px solid $color-red-saturated;
+
+    &:hover {
+        box-shadow: 0 0 2.25rem #B10040;
+        background-color: $color-red-saturated;
         color: $color-white !important;
     }
 }
@@ -262,6 +300,10 @@
         @media only screen and (max-width: 850px) {
             padding: .65rem 3rem;
         }
+    
+        @media only screen and (max-width: 400px) {
+            margin-right: 1rem;
+        }
 
         .blue {
             color: $color-blue;
@@ -321,7 +363,7 @@
         -webkit-appearance: none;
         height: 3px;
         width: 100%;
-        background-color: rgba(255, 255, 255, 0.08);;
+        background-color: rgba(255, 255, 255, 0.08);
         background-image: linear-gradient($color-white, $color-white);
         background-size: 0% 100%;
         background-repeat: no-repeat;

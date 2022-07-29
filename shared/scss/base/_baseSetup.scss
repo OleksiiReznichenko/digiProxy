@@ -52,6 +52,7 @@ body,
     
     overflow-x: hidden;
     position: relative;
+    // overflow-y: hidden;
 }
 
 ul {
@@ -133,7 +134,7 @@ svg {
 html {
     /* font-size: 62.5%; */
     font-size: 10px;
-    /* overflow-y: hidden; */
+    // overflow-y: hidden;
 }
 
 @media only screen and (max-width: 1300px) {

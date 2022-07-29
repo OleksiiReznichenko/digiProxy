@@ -110,7 +110,6 @@ const closeDropdowns = (event) => {
 };
 
 window.addEventListener('click', (event) => closeDropdowns(event));
-// window.addEventListener('touchend', (event) => closeDropdowns(event));
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

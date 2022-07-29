@@ -21,3 +21,162 @@ const addToPercent = () => {
 };
 
 addToPercent();
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// REsIZE
+const initialWindowWidth = window.outerWidth;
+
+window.addEventListener('resize', () => {
+    const newWindowWidth = Math.abs(initialWindowWidth - window.outerWidth);
+    if (newWindowWidth < 100) return;
+    console.log(true);
+    location.reload();
+})
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// DROPDOWNS FUNCTIONAL
+const dropdowns = Array.from(document.querySelectorAll('.select .options'));
+const gigabytesSelect = document.getElementById('gigabytesSelect');
+const gigabytesInput = document.getElementById('gigabytesInput');
+const gigabytesDropdownOpener = document.getElementById('gigabytesDropdownOpener');
+
+const toggleDropdown = (dropdownContainer) => {
+    dropdownContainer.classList.toggle('active');
+
+    const dropdown = dropdownContainer.querySelector('.options');
+    dropdown.classList.toggle('closed');
+};
+
+const selectOption = (event, input, dropdownContainer) => {
+    if (!event.target.classList.contains('option')) return;
+    input.value = event.target.textContent;
+    toggleDropdown(dropdownContainer);
+};
+
+gigabytesDropdownOpener.addEventListener('click', () => toggleDropdown(gigabytesSelect));
+gigabytesSelect.addEventListener('click', (event) => selectOption(event, gigabytesInput, gigabytesSelect));
+
+const closeDropdowns = (event) => {
+    const isClickInsideGigabytes = gigabytesSelect.contains(event.target);
+
+    if (isClickInsideGigabytes) return;
+
+    dropdowns.forEach(el => {
+        el.classList.add('closed');
+        el.parentElement.classList.remove('active');
+    });
+};
+
+window.addEventListener('click', (event) => closeDropdowns(event));
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// PARALLAX ON MOUSE MOVE
+const sectionEternal = document.querySelector('.section-eternal');
+const bagSmall = document.querySelector('.bag-small');
+const bagMedium = document.querySelector('.bag-medium');
+const bagBig = document.querySelector('.bag-big');
+const magnitolaSmall = document.querySelector('.magnitola-small');
+const magnitolaBig = document.querySelector('.magnitola-big');
+
+const isTouchDevice = () => {  
+    return (('ontouchstart' in window) ||  
+      (navigator.maxTouchPoints > 0) ||  
+      (navigator.msMaxTouchPoints > 0));  
+};
+
+const parallax = (mouse, resistance, el) => {
+    gsap.to(el, {duration: .2,
+        x: -((mouse.clientX - window.innerWidth / 2) / resistance),
+        y: -((mouse.clientY - window.innerHeight / 2) / resistance)
+    });
+};
+
+sectionEternal.addEventListener('mousemove', (e) => {
+    if (isTouchDevice()) return;
+    parallax(e, -70, bagSmall);
+    parallax(e, -70, bagMedium);
+    parallax(e, -70, bagBig);
+    parallax(e, 70, magnitolaSmall);
+    parallax(e, 70, magnitolaBig);
+});
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// SCROLL ANIMATIONS
+
+const scrollTimeline = gsap.timeline({
+    scrollTrigger: {
+        trigger: '.header-container',
+        start: 'top 0%',
+        end: 'top -400%',
+        scrub: 1,
+        pin: '.header-container',
+        anticipatePin: 1,
+    }
+});
+
+let sectionPlaneX = 0;
+let blackSphereY = '38rem';
+let sectionPlaneTitleX = '-12%';
+
+if (window.outerWidth < 680) {
+    blackSphereY = '44rem';
+}
+
+if (window.outerWidth < 600) {
+    sectionPlaneX = '-13%';
+    sectionPlaneTitleX = '0';
+}
+
+scrollTimeline
+    .to('.section-plane', { duration: 2, x: sectionPlaneX }, 0)
+    .to('.section-header', { duration: 1.8, opacity: 0, x: '-50%' }, 0)
+    .to('.section-plane .title .rotating', { duration: 1, delay: .75, opacity: 1 }, 0)
+    .to('.top-navigation .logo', { duration: .1, delay: .5, filter: 'brightness(70%)' }, 0)
+    .add('transitionToPlaneSection')
+    .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid #101010' }, 'transitionToPlaneSection')
+    .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: '#101010' }, 'transitionToPlaneSection')
+    .to('.section-plane .big-triangle', { duration: 2, x: '15%' }, 'transitionToPlaneSection')
+    .to('.section-plane .background-white', { duration: 1, opacity: 1 }, 'transitionToPlaneSection')
+    .to('.section-plane .title .ips', { duration: 1, delay: .1, opacity: 1 }, 'transitionToPlaneSection')
+    .to('.section-plane .title', { duration: 1.6, x: sectionPlaneTitleX }, 'transitionToPlaneSection')
+    .add('transitionToBlackSphere')
+    .to('.section-plane .big-triangle', { duration: .1, autoAlpha: 0 }, 'transitionToBlackSphere')
+    .to('.section-plane .title-container', { duration: 2.5, x: '-120%' }, 'transitionToBlackSphere')
+    .to('.section-black-sphere', { duration: 2, delay: .5, autoAlpha: 1 }, 'transitionToBlackSphere')
+    .to('.black-sphere', { duration: 2, x: 0, y: blackSphereY }, 2)
+    .add('changeSphereSection')
+    .to('.black-sphere-container', { duration: 3, y: '-100%', x: '-150%', scale: .6 }, 'changeSphereSection')
+    .to('.section-black-sphere', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
+    .to('.section-plane', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
+    .to('.section-red-sphere', { duration: 2, autoAlpha: 1 }, 'changeSphereSection')
+    .to('.red-sphere', { duration: 3, x: 0, y: 0 }, 'changeSphereSection')
+    .to('.top-navigation .logo', { duration: .1, delay: 1.5, filter: 'brightness(100%)' }, 'changeSphereSection')
+    .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid rgba(6, 177, 229, 0.28)' }, 'changeSphereSection')
+    .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: 'rgba(254, 254, 254, 0.3)' }, 'changeSphereSection')
+    .to('.section-red-sphere .plane', { duration: 2, x: '430%', y: '110%', scale: .8 })
+    .to('.section-red-sphere .plane', { duration: 1, rotate: '160deg' })
+    .to('.section-red-sphere .plane', { duration: 2, x: '-70%', y: '200%' })
+
+
+if (window.outerWidth >= 850) {
+    const socialsPlaneTimeline = gsap.timeline({
+        scrollTrigger: {
+            trigger: '.section-socials',
+            start: 'top 0%',
+            end: 'top -150%',
+            scrub: 1,
+            pin: '.section-socials',
+            anticipatePin: 1,
+        }
+    });
+    
+    socialsPlaneTimeline
+        .to('.section-socials .plane', { duration: 2, x: '430%', y: '110%', scale: .8 })
+        .to('.section-socials .plane', { duration: 1, rotate: '160deg' })
+        .to('.section-socials .plane', { duration: 2, x: '-70%', y: '200%' })
+}
+
