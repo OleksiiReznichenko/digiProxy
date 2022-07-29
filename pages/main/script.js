@@ -26,26 +26,25 @@ addToPercent();
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // REsIZE
 
-const isTouchDevice = () => {  
-    return (('ontouchstart' in window) ||  
-      (navigator.maxTouchPoints > 0) ||  
-      (navigator.msMaxTouchPoints > 0));  
-};
+// const isTouchDevice = () => {  
+//     return (('ontouchstart' in window) ||  
+//       (navigator.maxTouchPoints > 0) ||  
+//       (navigator.msMaxTouchPoints > 0));  
+// };
 
 // CHANGE BASE 100VH HEIGHT
-const doc = document.documentElement;
-if (isTouchDevice()) {
-    doc.style.setProperty('--app-height-static', `${window.innerHeight * 1.05}px`);
-} else {
-    doc.style.setProperty('--app-height-static', `100vh`);
-}
+// const doc = document.documentElement;
+// if (isTouchDevice()) {
+//     doc.style.setProperty('--app-height-static', `${window.innerHeight * 1.05}px`);
+// } else {
+//     doc.style.setProperty('--app-height-static', `100vh`);
+// }
 
 const initialWindowWidth = window.outerWidth;
 
 window.addEventListener('resize', () => {
     const newWindowWidth = Math.abs(initialWindowWidth - window.outerWidth);
     if (newWindowWidth < 100) return;
-    console.log(true);
     location.reload();
 })
 
@@ -156,8 +155,9 @@ if (window.outerWidth > 850) {
     .add('transitionToBlackSphere')
     .to('.section-plane .big-triangle', { duration: .1, autoAlpha: 0 }, 'transitionToBlackSphere')
     .to('.section-plane .title-container', { duration: 2.5, x: '-120%' }, 'transitionToBlackSphere')
-    .to('.section-black-sphere', { duration: 1.5, delay: .5, autoAlpha: 1 }, 'transitionToBlackSphere')
-    .to('.black-sphere', { duration: 3.5, delay: .5, x: 0, y: blackSphereY }, 2)
+    .to('.section-black-sphere', { duration: 2, delay: .5, autoAlpha: 1 }, 'transitionToBlackSphere')
+    .from('.section-black-sphere .info-block', { duration: 1.25, delay: .5, x: '50%' }, 'transitionToBlackSphere')
+    .to('.black-sphere', { duration: 2, x: 0, y: blackSphereY }, 'transitionToBlackSphere')
     .add('changeSphereSection')
     .to('.black-sphere-container', { duration: 3, y: '-100%', x: '-150%', scale: .6 }, 'changeSphereSection')
     .to('.section-black-sphere', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
@@ -188,7 +188,7 @@ if (window.outerWidth > 850) {
     .to('.section-plane .title-container', { duration: 2.5, x: '-120%' }, 'transitionToBlackSphere')
     .to('.section-black-sphere', { duration: 2, delay: .5, autoAlpha: 1 }, 'transitionToBlackSphere')
     .from('.section-black-sphere .info-block', { duration: 1.25, delay: .5, x: '50%' }, 'transitionToBlackSphere')
-    .to('.black-sphere', { duration: 2, x: 0, y: blackSphereY }, 2)
+    .to('.black-sphere', { duration: 2, x: 0, y: blackSphereY }, 'transitionToBlackSphere')
     .add('changeSphereSection')
     .to('.black-sphere-container', { duration: 3, y: '-100%', x: '-30%', scale: .6 }, 'changeSphereSection')
     .to('.section-black-sphere', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')

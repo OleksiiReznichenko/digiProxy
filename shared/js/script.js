@@ -30,10 +30,16 @@ window.addEventListener('click', (event) => {
     toggleNavigationMenu();
 });
 
+const isTouchDevice = () => {  
+    return (('ontouchstart' in window) ||  
+      (navigator.maxTouchPoints > 0) ||  
+      (navigator.msMaxTouchPoints > 0));  
+};
+
 // IF TOUCHPAD DEVICE'S HEIGHT CHANGES - CHANGE BASE 100VH HEIGHT
 const appHeight = () => {
     const doc = document.documentElement;
-    if (window.outerWidth < 1000) {
+    if (isTouchDevice()) {
         doc.style.setProperty('--app-height', `${window.innerHeight * 1.05}px`);
     } else {
         doc.style.setProperty('--app-height', `${window.innerHeight}px`);

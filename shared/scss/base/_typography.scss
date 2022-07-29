@@ -430,13 +430,13 @@
 
 .footer {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 3rem 0 10rem;
+    padding: 3rem 0 6rem;
     border-top: 2px solid rgba(255, 255, 255, 0.05);
     
     @media only screen and (max-width: 850px) {
         flex-direction: column-reverse;
+        align-items: center;
     }
 
     .info {
@@ -463,6 +463,16 @@
         p {
             color: $color-grey-light-3;
             font-size: 1.2rem;
+        }
+
+        .heavens-logo {
+            width: 13rem;
+            margin-top: 2rem;
+    
+            @media only screen and (max-width: 850px) {
+                width: 15rem;
+                margin-top: 3rem;
+            }
         }
     }
 
