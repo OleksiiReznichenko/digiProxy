@@ -20,9 +20,9 @@
     font-display: swap;
 }
 
-// html {
-//     overflow-y: hidden;
-// }
+html {
+    overflow-y: hidden;
+}
 
 
 .preloader {
@@ -37,7 +37,7 @@
     height: var(--app-height);
     transition: all .3s;
     
-    display: none !important;
+    // display: none !important;
 
     .content {
         display: flex;

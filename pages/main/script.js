@@ -118,7 +118,7 @@ const scrollTimeline = gsap.timeline({
     scrollTrigger: {
         trigger: '.header-container',
         start: 'top 0%',
-        end: 'top -400%',
+        end: 'top -430%',
         scrub: 1,
         pin: '.header-container',
         anticipatePin: 1,
@@ -169,9 +169,9 @@ if (window.outerWidth > 850) {
     .to('.top-navigation .logo', { duration: .1, delay: 1.5, filter: 'brightness(100%)' }, 'changeSphereSection')
     .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid rgba(6, 177, 229, 0.28)' }, 'changeSphereSection')
     // .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: 'rgba(254, 254, 254, 0.3)' }, 'changeSphereSection')
-    .to('.section-red-sphere .plane', { duration: 2, x: '430%', y: '110%', scale: .8 })
+    .to('.section-red-sphere .plane', { duration: 2, x: '115vw', y: '110%', scale: .8 })
     .to('.section-red-sphere .plane', { duration: 1, rotate: '160deg' })
-    .to('.section-red-sphere .plane', { duration: 2, x: '-70%', y: '200%' })
+    .to('.section-red-sphere .plane', { duration: 2, x: '-30vw', y: '200%' })
 } else {
     scrollTimeline
     .to('.section-plane', { duration: 2, x: sectionPlaneX }, 0)
@@ -213,17 +213,15 @@ if (window.outerWidth >= 850) {
         scrollTrigger: {
             trigger: '.section-socials',
             start: 'top 0%',
-            end: 'top -150%',
+            end: 'top -30%',
             scrub: 1,
-            pin: '.section-socials',
-            anticipatePin: 1,
         }
     });
     
     socialsPlaneTimeline
-        .to('.section-socials .plane', { duration: 2, x: '430%', y: '110%', scale: .8 })
+        .to('.section-socials .plane', { duration: 2, x: '115vw', y: '110%', scale: .8 })
         .to('.section-socials .plane', { duration: 1, rotate: '160deg' })
-        .to('.section-socials .plane', { duration: 2, x: '-70%', y: '200%' })
+        .to('.section-socials .plane', { duration: 2, x: '-30vw', y: '200%' })
 }
 
 
