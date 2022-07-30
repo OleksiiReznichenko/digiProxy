@@ -20,6 +20,10 @@
     font-display: swap;
 }
 
+html {
+    overflow-y: hidden;
+}
+
 
 .preloader {
     @include flex-center;
@@ -33,7 +37,7 @@
     height: var(--app-height);
     transition: all .3s;
     
-    display: none !important;
+    // display: none !important;
 
     .content {
         display: flex;
@@ -41,8 +45,8 @@
         align-items: center;
 
         .percent {
-            font-weight: 600;
-            font-size: 2.4rem;
+            font-weight: 700;
+            font-size: 2.6rem;
         }
     }
 }

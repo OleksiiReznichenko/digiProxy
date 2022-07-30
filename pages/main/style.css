@@ -646,6 +646,9 @@ html {
   font-style: normal;
   font-display: swap; }
 
+html {
+  overflow-y: hidden; }
+
 .preloader {
   display: flex;
   justify-content: center;
@@ -658,15 +661,14 @@ html {
   z-index: 1000000;
   width: 100%;
   height: var(--app-height);
-  transition: all .3s;
-  display: none !important; }
+  transition: all .3s; }
   .preloader .content {
     display: flex;
     flex-direction: column;
     align-items: center; }
     .preloader .content .percent {
-      font-weight: 600;
-      font-size: 2.4rem; }
+      font-weight: 700;
+      font-size: 2.6rem; }
 
 .main-page.white-theme .top-navigation .logo {
   filter: brightness(70%); }

@@ -17,7 +17,7 @@ const addToPercent = () => {
         preloaderPercent.textContent = `${percent}%`;
 
         requestAnimationFrame(addToPercent);
-    }, 13);
+    }, 16);
 };
 
 addToPercent();
