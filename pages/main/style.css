@@ -502,69 +502,52 @@ html {
 
 .footer {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   padding: 3rem 0 6rem;
   border-top: 2px solid rgba(255, 255, 255, 0.05); }
-  @media only screen and (max-width: 850px) {
-    .footer {
-      flex-direction: column-reverse;
-      align-items: center; } }
-  .footer .info {
+  .footer .info-container {
     display: flex;
-    flex-direction: column;
-    min-width: 55%; }
-    @media only screen and (max-width: 850px) {
-      .footer .info {
-        min-width: auto;
-        width: 30rem; } }
-    .footer .info .logo {
-      width: 8.5rem;
-      margin-bottom: 1.5rem; }
-    .footer .info .subtitle {
-      font-size: 1.7rem;
-      display: inline-block;
-      margin-bottom: 1.25rem; }
-    .footer .info p {
-      color: rgba(254, 254, 254, 0.3);
-      font-size: 1.2rem; }
-    .footer .info .heavens-logo {
-      width: 13rem;
-      margin-top: 2rem; }
-      @media only screen and (max-width: 850px) {
-        .footer .info .heavens-logo {
-          width: 15rem;
-          margin-top: 3rem; } }
-  .footer .navigation {
-    display: flex; }
-    @media only screen and (max-width: 850px) {
-      .footer .navigation {
-        margin-bottom: 3rem; } }
-    @media only screen and (max-width: 600px) {
-      .footer .navigation {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        grid-auto-columns: 1fr;
-        grid-column-gap: 10rem;
-        justify-content: center;
-        align-items: center; } }
-    .footer .navigation .column {
-      margin-right: 9.25rem; }
-      @media only screen and (max-width: 850px) {
-        .footer .navigation .column:last-of-type {
-          margin-right: 0; } }
-      @media only screen and (max-width: 600px) {
-        .footer .navigation .column {
-          margin-right: 0; } }
-      .footer .navigation .column .title {
-        font-size: 1.8rem;
-        color: #06B1E5;
+    align-items: center;
+    margin-bottom: 3.25rem; }
+    .footer .info-container .logo {
+      width: 11rem;
+      margin-right: 2.5rem; }
+    .footer .info-container .info {
+      display: flex;
+      flex-direction: column;
+      width: 28rem; }
+      .footer .info-container .info .subtitle {
+        font-size: 1.7rem;
+        display: inline-block;
         margin-bottom: 1.25rem; }
-      .footer .navigation .column .list li {
-        margin-bottom: .85rem; }
-        .footer .navigation .column .list li .link {
-          color: #CECACF; }
-          .footer .navigation .column .list li .link:hover {
-            color: #a9a2ab; }
+      .footer .info-container .info p {
+        color: rgba(254, 254, 254, 0.3);
+        font-size: 1.2rem; }
+  .footer .heavens-logo {
+    width: 13rem; }
+    @media only screen and (max-width: 850px) {
+      .footer .heavens-logo {
+        width: 15rem; } }
+  .footer .navigation {
+    display: flex;
+    margin-bottom: 3.25rem; }
+    @media only screen and (max-width: 400px) {
+      .footer .navigation {
+        flex-direction: column;
+        align-items: center; } }
+    .footer .navigation .flex-container {
+      display: flex; }
+      @media only screen and (max-width: 400px) {
+        .footer .navigation .flex-container:not(:last-of-type) {
+          margin-bottom: 2rem; } }
+    .footer .navigation .link {
+      color: #CECACF;
+      white-space: nowrap;
+      padding: 0 1.5rem; }
+      .footer .navigation .link:hover {
+        color: #a9a2ab; }
 
 #notification {
   display: flex;
@@ -803,11 +786,16 @@ html {
         min-height: 450px; } }
   .main-page .planet-scene {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    z-index: 100000; }
+    top: 25%;
+    left: 33%;
+    width: 200%;
+    height: 200vh;
+    z-index: 100000;
+    filter: sepia(3) brightness(80%) hue-rotate(190deg) saturate(10%);
+    transform: scale(1.05); }
+    @media only screen and (max-width: 650px) {
+      .main-page .planet-scene {
+        transform: translateY(4%) scale(1.05); } }
   .main-page .section-header {
     padding-top: 8rem; }
     @media only screen and (max-width: 850px) {

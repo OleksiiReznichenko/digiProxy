@@ -156,13 +156,16 @@ if (window.outerWidth > 850) {
     .to('.section-plane .title-container', { duration: 2.5, x: '-120%' }, 'transitionToBlackSphere')
     .to('.section-black-sphere', { duration: 2, delay: .5, autoAlpha: 1 }, 'transitionToBlackSphere')
     .from('.section-black-sphere .info-block', { duration: 1.25, delay: .5, x: '50%' }, 'transitionToBlackSphere')
-    .to('.black-sphere', { duration: 2, x: 0, y: blackSphereY }, 'transitionToBlackSphere')
+    .from('.planet-scene', { duration: 2, x: '50%', y: '-30%' }, 'transitionToBlackSphere')
+    // .to('.black-sphere', { duration: 2, x: 0, y: blackSphereY }, 'transitionToBlackSphere')
     .add('changeSphereSection')
-    .to('.black-sphere-container', { duration: 3, y: '-100%', x: '-150%', scale: .6 }, 'changeSphereSection')
+    // .to('.black-sphere-container', { duration: 3, y: '-100%', x: '-150%', scale: .6 }, 'changeSphereSection')
+    .to('.planet-scene', { duration: 3, y: '-15%', x: '-33%', scale: .85 }, 'changeSphereSection')
+    .to('.planet-scene', { duration: .1, delay: 3, filter: 'brightness(75%)' }, 'changeSphereSection')
     .to('.section-black-sphere', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
     .to('.section-plane', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
     .to('.section-red-sphere', { duration: 2, autoAlpha: 1 }, 'changeSphereSection')
-    .to('.red-sphere', { duration: 3, x: 0, y: 0 }, 'changeSphereSection')
+    // .to('.red-sphere', { duration: 3, x: 0, y: 0 }, 'changeSphereSection')
     .to('.top-navigation .logo', { duration: .1, delay: 1.5, filter: 'brightness(100%)' }, 'changeSphereSection')
     .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid rgba(6, 177, 229, 0.28)' }, 'changeSphereSection')
     .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: 'rgba(254, 254, 254, 0.3)' }, 'changeSphereSection')
@@ -187,14 +190,18 @@ if (window.outerWidth > 850) {
     .to('.section-plane .title-container', { duration: 2.5, x: '-120%' }, 'transitionToBlackSphere')
     .to('.section-black-sphere', { duration: 2, delay: .5, autoAlpha: 1 }, 'transitionToBlackSphere')
     .from('.section-black-sphere .info-block', { duration: 1.25, delay: .5, x: '50%' }, 'transitionToBlackSphere')
-    .to('.black-sphere', { duration: 2, x: 0, y: blackSphereY }, 'transitionToBlackSphere')
+    .from('.planet-scene', { duration: 2, x: '50%', y: '-30%' }, 'transitionToBlackSphere')
+    // .to('.black-sphere', { duration: 2, x: 0, y: blackSphereY }, 'transitionToBlackSphere')
     .add('changeSphereSection')
-    .to('.black-sphere-container', { duration: 3, y: '-100%', x: '-30%', scale: .6 }, 'changeSphereSection')
+    // .to('.black-sphere-container', { duration: 3, y: '-100%', x: '-30%', scale: .6 }, 'changeSphereSection')
+    // .to('.planet-scene', { duration: 3, y: '-26%', x: '-22%', scale: 1.2 }, 'changeSphereSection')
+    .to('.planet-scene', { duration: 3, y: '-14%', x: '-9%', scale: 1.4 }, 'changeSphereSection')
+    .to('.planet-scene', { duration: .1, delay: 3, filter: 'brightness(75%)' }, 'changeSphereSection')
     .to('.section-black-sphere', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
     .to('.section-black-sphere .info-block', { duration: 3, x: '-100%' }, 'changeSphereSection')
     .to('.section-plane', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
     .to('.section-red-sphere', { duration: 2, autoAlpha: 1 }, 'changeSphereSection')
-    .to('.red-sphere', { duration: 3, x: 0, y: 0 }, 'changeSphereSection')
+    // .to('.red-sphere', { duration: 3, x: 0, y: 0 }, 'changeSphereSection')
     .to('.top-navigation .logo', { duration: .1, delay: 1.5, filter: 'brightness(100%)' }, 'changeSphereSection')
     .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid rgba(6, 177, 229, 0.28)' }, 'changeSphereSection')
     .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: 'rgba(254, 254, 254, 0.3)' }, 'changeSphereSection')
@@ -241,11 +248,11 @@ if (window.outerWidth >= 850) {
 //     }), "planetAnim");
 // };
 
-// const planeTimeline = gsap.timeline({
+// const planetTimeline = gsap.timeline({
 //     scrollTrigger: {
-//         trigger: ".section-macbook",
-//         start: "top 80%",
-//         end: "120% 50%",
+//         trigger: ".header-container",
+//         start: "top 0%",
+//         end: "top 400%",
 //         // end: "top -85%",
 //         scrub: 1,
 //     }
@@ -261,8 +268,8 @@ if (window.outerWidth >= 850) {
 //     planetSceneDuration = 0.5;
 // }
 
-// planeTimeline.add("planetAnim")
-// .to('.plane-scene', { duration: planetSceneDuration, x: 0, y: 0}, "planetAnim");
+// planetTimeline.add("planetAnim")
+// .to('.planet-scene', { duration: planetSceneDuration, x: 0, y: 0}, "planetAnim");
 
 let planetModel;
 let mixer;
@@ -279,7 +286,7 @@ const aspect = window.innerWidth / window.innerHeight;
 const near = 0.1;
 const far = 600;
 const camera = new THREE.PerspectiveCamera(fov, aspect, near, far);
-camera.position.set(0, 10, 25);
+camera.position.set(0, 7, 25);
 camera.lookAt(scene.position);
 
 // RENDERER SETUP
@@ -294,27 +301,30 @@ container.appendChild(renderer.domElement);
 const ambient = new THREE.AmbientLight(0xaaaaaa);
 scene.add(ambient);
 
-const pointLight = new THREE.PointLight(0x999999, 1.5, 500);
-pointLight.position.set(0, 5, -10);
-scene.add(pointLight);
+// const pointLight = new THREE.PointLight(0x999999, 1.5, 500);
+// pointLight.position.set(0, 5, -10);
+// scene.add(pointLight);
 
 // LOAD SETUP
 const loader = new THREE.GLTFLoader();
 loader.load('../../assets/planet.glb', (gltf) => {
     planetModel = gltf.scene;
     scene.add(planetModel);
+    modelScailing();
     // planetModel.position.set(14, -7, 2);
 
     clips = gltf.animations;
         
     mixer = new THREE.AnimationMixer(planetModel);
     clips.forEach(clip => {
-        mixer.clipAction(clip).play();
+        // console.log(clip)
+        const action = mixer.clipAction(clip);
+        action.play();
+        // createPlanetAnimation(planetTimeline, mixer, action, clip);
     })
-    // createPlanetAnimation(planeTimeline, mixer, action, clip);
 
-    // renderer.render(scene, camera);
-    requestAnimationFrame(animate);
+    renderer.render(scene, camera);
+    // requestAnimationFrame(animate);
 });
 
 // ANIMATION
@@ -334,3 +344,38 @@ const animate = () => {
 
     requestAnimationFrame(animate);
 };
+
+
+const modelScailing = () => {
+    if (window.outerWidth < 1100 && window.outerHeight > 650) {
+        planetModel.scale.set(.85, .85, .85);
+    }
+    
+    if (window.outerWidth < 1100 && window.outerHeight > 800) {
+        planetModel.scale.set(.7, .7, .7);
+    }
+    
+    if (window.outerWidth < 1100 && window.outerHeight > 1000) {
+        planetModel.scale.set(.55, .55, .55);
+    }
+    
+    if (window.outerWidth < 850 && window.outerHeight > 650) {
+        planetModel.scale.set(.7, .7, .7);
+    }
+    
+    if (window.outerWidth < 850 && window.outerHeight > 800) {
+        planetModel.scale.set(.6, .6, .6);
+    }
+    
+    if (window.outerWidth < 850 && window.outerHeight > 1000) {
+        planetModel.scale.set(.45, .45, .45);
+    }
+    
+    if (window.outerWidth < 650) {
+        planetModel.scale.set(.5, .5, .5);
+    }
+    
+    if (window.outerWidth < 450) {
+        planetModel.scale.set(.4, .4, .4);
+    }
+}
