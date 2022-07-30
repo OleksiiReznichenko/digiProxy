@@ -20,9 +20,9 @@
     font-display: swap;
 }
 
-html {
-    overflow-y: hidden;
-}
+// html {
+//     overflow-y: hidden;
+// }
 
 
 .preloader {
@@ -37,7 +37,7 @@ html {
     height: var(--app-height);
     transition: all .3s;
     
-    // display: none !important;
+    display: none !important;
 
     .content {
         display: flex;
@@ -52,25 +52,6 @@ html {
 }
 
 
-.main-page.white-theme {
-
-
-    .top-navigation {
-
-        .logo {
-            filter: brightness(70%);
-        }
-
-        .gigabytes-container {
-            border: 1px solid #101010;
-
-            .grey {
-                color: #101010;
-            }
-        }
-    }
-}
-
 .main-page {
     min-height: var(--app-height);
 
@@ -84,6 +65,10 @@ html {
         
         @media only screen and (max-width: 850px) {
             margin-bottom: 3rem;
+        }
+
+        .gigabytes-container {
+            padding: .5rem 5rem;
         }
     }
 
@@ -100,7 +85,7 @@ html {
         position: absolute;
         top: 6rem;
         left: -7%;
-        z-index: 5000;
+        z-index: 25000;
         width: 36rem;
         transform: rotate(20deg);
         filter: blur(3px) brightness(85%);
@@ -226,7 +211,7 @@ html {
         left: 33%;
         width: 200%;
         height: 200vh;
-        z-index: 100000;
+        z-index: 10000;
         filter: sepia(3) brightness(80%) hue-rotate(190deg) saturate(10%);
         transform: scale(1.05);
 
@@ -592,7 +577,7 @@ html {
         top: 0;
         left: 50%;
         transform: translateX(-50%);
-        z-index: 10000;
+        z-index: 15000;
         opacity: 0;
         visibility: hidden;
 

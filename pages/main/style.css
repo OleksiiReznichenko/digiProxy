@@ -646,9 +646,6 @@ html {
   font-style: normal;
   font-display: swap; }
 
-html {
-  overflow-y: hidden; }
-
 .preloader {
   display: flex;
   justify-content: center;
@@ -661,7 +658,8 @@ html {
   z-index: 1000000;
   width: 100%;
   height: var(--app-height);
-  transition: all .3s; }
+  transition: all .3s;
+  display: none !important; }
   .preloader .content {
     display: flex;
     flex-direction: column;
@@ -669,14 +667,6 @@ html {
     .preloader .content .percent {
       font-weight: 700;
       font-size: 2.6rem; }
-
-.main-page.white-theme .top-navigation .logo {
-  filter: brightness(70%); }
-
-.main-page.white-theme .top-navigation .gigabytes-container {
-  border: 1px solid #101010; }
-  .main-page.white-theme .top-navigation .gigabytes-container .grey {
-    color: #101010; }
 
 .main-page {
   min-height: var(--app-height); }
@@ -690,6 +680,8 @@ html {
     @media only screen and (max-width: 850px) {
       .main-page .top-navigation {
         margin-bottom: 3rem; } }
+    .main-page .top-navigation .gigabytes-container {
+      padding: .5rem 5rem; }
   .main-page .background-white {
     position: absolute;
     top: 0;
@@ -701,7 +693,7 @@ html {
     position: absolute;
     top: 6rem;
     left: -7%;
-    z-index: 5000;
+    z-index: 25000;
     width: 36rem;
     transform: rotate(20deg);
     filter: blur(3px) brightness(85%); }
@@ -792,7 +784,7 @@ html {
     left: 33%;
     width: 200%;
     height: 200vh;
-    z-index: 100000;
+    z-index: 10000;
     filter: sepia(3) brightness(80%) hue-rotate(190deg) saturate(10%);
     transform: scale(1.05); }
     @media only screen and (max-width: 650px) {
@@ -1049,7 +1041,7 @@ html {
     top: 0;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 10000;
+    z-index: 15000;
     opacity: 0;
     visibility: hidden; }
     @media only screen and (max-width: 850px) and (min-height: 600px), only screen and (max-width: 600px) {
