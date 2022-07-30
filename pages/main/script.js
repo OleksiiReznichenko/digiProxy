@@ -146,7 +146,7 @@ if (window.outerWidth > 850) {
     .to('.top-navigation .logo', { duration: .1, delay: .5, filter: 'brightness(70%)' }, 0)
     .add('transitionToPlaneSection')
     .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid #101010' }, 'transitionToPlaneSection')
-    .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: '#101010' }, 'transitionToPlaneSection')
+    // .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: '#101010' }, 'transitionToPlaneSection')
     .to('.section-plane .big-triangle', { duration: 2, x: '15%' }, 'transitionToPlaneSection')
     .to('.section-plane .background-white', { duration: 1, opacity: 1 }, 'transitionToPlaneSection')
     .to('.section-plane .title .ips', { duration: 1, delay: .1, opacity: 1 }, 'transitionToPlaneSection')
@@ -168,7 +168,7 @@ if (window.outerWidth > 850) {
     // .to('.red-sphere', { duration: 3, x: 0, y: 0 }, 'changeSphereSection')
     .to('.top-navigation .logo', { duration: .1, delay: 1.5, filter: 'brightness(100%)' }, 'changeSphereSection')
     .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid rgba(6, 177, 229, 0.28)' }, 'changeSphereSection')
-    .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: 'rgba(254, 254, 254, 0.3)' }, 'changeSphereSection')
+    // .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: 'rgba(254, 254, 254, 0.3)' }, 'changeSphereSection')
     .to('.section-red-sphere .plane', { duration: 2, x: '430%', y: '110%', scale: .8 })
     .to('.section-red-sphere .plane', { duration: 1, rotate: '160deg' })
     .to('.section-red-sphere .plane', { duration: 2, x: '-70%', y: '200%' })
@@ -180,7 +180,7 @@ if (window.outerWidth > 850) {
     .to('.top-navigation .logo', { duration: .1, delay: .5, filter: 'brightness(70%)' }, 0)
     .add('transitionToPlaneSection')
     .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid #101010' }, 'transitionToPlaneSection')
-    .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: '#101010' }, 'transitionToPlaneSection')
+    // .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: '#101010' }, 'transitionToPlaneSection')
     .to('.section-plane .big-triangle', { duration: 2, x: '15%' }, 'transitionToPlaneSection')
     .to('.section-plane .background-white', { duration: 1, opacity: 1 }, 'transitionToPlaneSection')
     .to('.section-plane .title .ips', { duration: 1, delay: .1, opacity: 1 }, 'transitionToPlaneSection')
@@ -204,7 +204,7 @@ if (window.outerWidth > 850) {
     // .to('.red-sphere', { duration: 3, x: 0, y: 0 }, 'changeSphereSection')
     .to('.top-navigation .logo', { duration: .1, delay: 1.5, filter: 'brightness(100%)' }, 'changeSphereSection')
     .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid rgba(6, 177, 229, 0.28)' }, 'changeSphereSection')
-    .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: 'rgba(254, 254, 254, 0.3)' }, 'changeSphereSection')
+    // .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: 'rgba(254, 254, 254, 0.3)' }, 'changeSphereSection')
 }
 
 
@@ -324,7 +324,7 @@ loader.load('../../assets/planet.glb', (gltf) => {
     })
 
     renderer.render(scene, camera);
-    // requestAnimationFrame(animate);
+    requestAnimationFrame(animate);
 });
 
 // ANIMATION
@@ -333,13 +333,16 @@ const clock = new THREE.Clock();
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // ANIMATE 3D MODEL
 const animate = () => {
-    if (!clock || !renderer) return;
-    delta = clock.getDelta();
+    // if (!clock || !renderer) return;
+    // delta = clock.getDelta();
     
-    if (mixer) {
-        mixer.update(delta);
-    }
+    // if (mixer) {
+    //     mixer.update(delta);
+    // }
 
+    
+    planetModel.rotation.y += 0.005;
+    
     renderer.render(scene, camera);
 
     requestAnimationFrame(animate);

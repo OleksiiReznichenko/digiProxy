@@ -860,7 +860,7 @@ html {
     z-index: 10000;
     height: var(--app-height);
     width: 101%;
-    transform: translateX(-100%);
+    transform: translateX(-130%);
     background-color: #101010; }
     @media only screen and (max-width: 850px) {
       .main-page .section-plane {
