@@ -134,7 +134,7 @@ const scrollTimeline = gsap.timeline({
         end: scrollTimelineEnd,
         scrub: 1,
         pin: '.header-container',
-        anticipatePin: 1,
+        // anticipatePin: 1,
         onUpdate: (self) => {
             if (isTouchDevice()) return;
             // console.log(self.progress);
