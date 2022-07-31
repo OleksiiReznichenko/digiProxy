@@ -430,143 +430,81 @@
 
 .footer {
     display: flex;
-    // justify-content: space-between;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 3rem 0 6rem;
+    padding: 7rem 0 9rem;
     border-top: 2px solid rgba(255, 255, 255, 0.05);
-    
-    // @media only screen and (max-width: 850px) {
-    //     flex-direction: column-reverse;
-    //     align-items: center;
-    // }
 
-    .info-container {
+    .content {
         display: flex;
         align-items: center;
-        margin-bottom: 3.25rem;
     
-        // @media only screen and (max-width: 850px) {
-        //     min-width: auto;
-        //     width: 30rem;
-        // }
-
-        .logo {
-            width: 11rem;
-            margin-right: 2.5rem;
-        }
-
-        .info {
-            display: flex;
-            flex-direction: column;
-            width: 28rem;
-            
-            .subtitle {
-                font-size: 1.7rem;
-                display: inline-block;
-                margin-bottom: 1.25rem;
-            }
-
-            p {
-                color: $color-grey-light-3;
-                font-size: 1.2rem;
-            }
-        }
-    }
-
-    .heavens-logo {
-        width: 13rem;
-
         @media only screen and (max-width: 850px) {
-            width: 15rem;
-        }
-    }
-
-    .navigation {
-        display: flex;
-        margin-bottom: 3.25rem;
-        
-        @media only screen and (max-width: 400px) {
             flex-direction: column;
             align-items: center;
         }
 
-        .flex-container {
+        .info {
             display: flex;
-        
+            align-items: center;
+            margin-right: 3.5rem;
+
+            @media only screen and (max-width: 850px) {
+                margin-right: 0;
+                margin-bottom: 5rem;
+            }
+        }
+
+        .logo {
+            width: 11rem;
+            margin-right: 3.5rem;
+        }
+    
+        p {
+            color: $color-grey-light-3;
+        }
+    
+        .heavens-logo {
+            width: 13rem;
+            margin-left: auto;
+    
+            @media only screen and (max-width: 850px) {
+                width: 15rem;
+                margin-left: 0;
+            }
+        }
+    
+        .navigation {
+            display: flex;
+    
+            @media only screen and (max-width: 850px) {
+                margin-bottom: 5rem;
+            }
+            
             @media only screen and (max-width: 400px) {
-                &:not(:last-of-type) {
-                    margin-bottom: 2rem;
+                flex-direction: column;
+                align-items: center;
+            }
+    
+            .flex-container {
+                display: flex;
+            
+                @media only screen and (max-width: 400px) {
+                    &:not(:last-of-type) {
+                        margin-bottom: 2rem;
+                    }
+                }
+            }
+    
+            .link {
+                color: $color-grey-light-7;
+                white-space: nowrap;
+                padding: 0 1.5rem;
+    
+                &:hover {
+                    color: darken($color-grey-light-7, 15%);
                 }
             }
         }
-
-        .link {
-            color: $color-grey-light-7;
-            white-space: nowrap;
-            padding: 0 1.5rem;
-
-            // &:not(:last-of-type) {
-            //     margin-right: 3rem;
-                
-            //     @media only screen and (max-width: 400px) {
-            //         margin-right: 0;
-            //         margin-bottom: 3rem;
-            //     }
-            // }
-
-            &:hover {
-                color: darken($color-grey-light-7, 15%);
-            }
-        }
-    
-        // @media only screen and (max-width: 850px) {
-        //     margin-bottom: 3rem;
-        // }
-    
-        // @media only screen and (max-width: 600px) {
-        //     display: grid;
-        //     grid-template-columns: repeat(2, 1fr);
-        //     grid-auto-columns: 1fr;
-        //     grid-column-gap: 10rem;
-        //     justify-content: center;
-        //     align-items: center;
-        // }
-
-        // .column {
-        //     margin-right: 9.25rem;
-    
-        //     @media only screen and (max-width: 850px) {
-        //         &:last-of-type {
-        //             margin-right: 0;
-        //         }
-        //     }
-    
-        //     @media only screen and (max-width: 600px) {
-        //         margin-right: 0;
-        //     }
-            
-        //     .title {
-        //         font-size: 1.8rem;
-        //         color: $color-blue;
-        //         margin-bottom: 1.25rem;
-        //     }
-
-        //     .list {
-        //         li {
-                    // margin-bottom: .85rem;
-
-                    // .link {
-                    //     color: $color-grey-light-7;
-
-                    //     &:hover {
-                    //         color: darken($color-grey-light-7, 15%);
-                    //     }
-                    // }
-        //         }
-        //     }
-        // }
     }
 }
 

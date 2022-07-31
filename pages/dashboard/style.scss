@@ -15,6 +15,15 @@
         display: none;
     }
 
+    .footer {
+        flex-grow: 1;
+
+        .content {
+            flex-grow: 1;
+            width: 100%;
+        }
+    }
+
     .content {
 
         .announcement-title-container {

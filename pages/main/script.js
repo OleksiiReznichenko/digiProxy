@@ -118,7 +118,7 @@ const scrollTimeline = gsap.timeline({
     scrollTrigger: {
         trigger: '.header-container',
         start: 'top 0%',
-        end: 'top -430%',
+        end: 'top -450%',
         scrub: 1,
         pin: '.header-container',
         anticipatePin: 1,
@@ -128,6 +128,31 @@ const scrollTimeline = gsap.timeline({
 let sectionPlaneX = 0;
 let blackSphereY = '38rem';
 let sectionPlaneTitleX = '-12%';
+let planetSceneScale = .85;
+let planetSceneX = '-33%';
+let planetSceneY = '-15%';
+
+if (window.outerWidth < 850) {
+    planetSceneScale = 1.4;
+    planetSceneX = '-9%';
+    planetSceneY = '-14%';
+
+    if (window.outerHeight >= 850 && window.outerWidth > 600) {
+        planetSceneScale = 1.3;
+    }
+
+    if (window.outerHeight < 850 && window.outerWidth > 600) {
+        planetSceneScale = 1;
+        planetSceneX = '-20%';
+        planetSceneY = '-23%';
+    }
+
+    if (window.outerHeight < 600 && window.outerWidth > 600) {
+        planetSceneScale = .9;
+        planetSceneX = '-30%';
+        planetSceneY = '-21%';
+    }
+}
 
 if (window.outerWidth < 680) {
     blackSphereY = '44rem';
@@ -160,8 +185,8 @@ if (window.outerWidth > 850) {
     // .to('.black-sphere', { duration: 2, x: 0, y: blackSphereY }, 'transitionToBlackSphere')
     .add('changeSphereSection')
     // .to('.black-sphere-container', { duration: 3, y: '-100%', x: '-150%', scale: .6 }, 'changeSphereSection')
-    .to('.planet-scene', { duration: 3, y: '-15%', x: '-33%', scale: .85 }, 'changeSphereSection')
-    .to('.planet-scene', { duration: .1, delay: 3, filter: 'brightness(75%)' }, 'changeSphereSection')
+    .to('.planet-scene', { duration: 3, x: planetSceneX, y: planetSceneY, scale: planetSceneScale }, 'changeSphereSection')
+    .to('.planet-scene', { duration: .001, delay: 1, filter: 'brightness(75%) hue-rotate(0deg)' }, 'changeSphereSection')
     .to('.section-black-sphere', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
     .to('.section-plane', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
     .to('.section-red-sphere', { duration: 2, autoAlpha: 1 }, 'changeSphereSection')
@@ -169,9 +194,9 @@ if (window.outerWidth > 850) {
     .to('.top-navigation .logo', { duration: .1, delay: 1.5, filter: 'brightness(100%)' }, 'changeSphereSection')
     .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid rgba(6, 177, 229, 0.28)' }, 'changeSphereSection')
     // .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: 'rgba(254, 254, 254, 0.3)' }, 'changeSphereSection')
-    .to('.section-red-sphere .plane', { duration: 2, x: '115vw', y: '110%', scale: .8 })
+    .to('.section-red-sphere .plane', { duration: 3, x: '135vw', y: '110%', scale: .8 })
     .to('.section-red-sphere .plane', { duration: 1, rotate: '160deg' })
-    .to('.section-red-sphere .plane', { duration: 2, x: '-30vw', y: '200%' })
+    .to('.section-red-sphere .plane', { duration: 3, x: '-30vw', y: '200%' })
 } else {
     scrollTimeline
     .to('.section-plane', { duration: 2, x: sectionPlaneX }, 0)
@@ -195,8 +220,8 @@ if (window.outerWidth > 850) {
     .add('changeSphereSection')
     // .to('.black-sphere-container', { duration: 3, y: '-100%', x: '-30%', scale: .6 }, 'changeSphereSection')
     // .to('.planet-scene', { duration: 3, y: '-26%', x: '-22%', scale: 1.2 }, 'changeSphereSection')
-    .to('.planet-scene', { duration: 3, y: '-14%', x: '-9%', scale: 1.4 }, 'changeSphereSection')
-    .to('.planet-scene', { duration: .1, delay: 3, filter: 'brightness(75%)' }, 'changeSphereSection')
+    .to('.planet-scene', { duration: 3, x: planetSceneX, y: planetSceneY, scale: planetSceneScale }, 'changeSphereSection')
+    .to('.planet-scene', { duration: .001, delay: 1, filter: 'brightness(75%) hue-rotate(0deg)' }, 'changeSphereSection')
     .to('.section-black-sphere', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
     .to('.section-black-sphere .info-block', { duration: 3, x: '-100%' }, 'changeSphereSection')
     .to('.section-plane', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
@@ -219,9 +244,7 @@ if (window.outerWidth >= 850) {
     });
     
     socialsPlaneTimeline
-        .to('.section-socials .plane', { duration: 2, x: '115vw', y: '110%', scale: .8 })
-        .to('.section-socials .plane', { duration: 1, rotate: '160deg' })
-        .to('.section-socials .plane', { duration: 2, x: '-30vw', y: '200%' })
+        .to('.section-socials .plane', { duration: 2, x: '135vw', y: '110%', scale: .8 })
 }
 
 
@@ -314,8 +337,13 @@ loader.load('../../assets/planet.glb', (gltf) => {
     clips = gltf.animations;
         
     mixer = new THREE.AnimationMixer(planetModel);
-    clips.forEach(clip => {
-        // console.log(clip)
+    clips.forEach((clip, i) => {
+        if (clip.duration === 1.25) {
+            console.log(i);
+        } else {
+            return;
+        }
+
         const action = mixer.clipAction(clip);
         action.play();
         // createPlanetAnimation(planetTimeline, mixer, action, clip);

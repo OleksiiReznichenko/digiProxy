@@ -502,52 +502,56 @@ html {
 
 .footer {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 3rem 0 6rem;
+  padding: 7rem 0 9rem;
   border-top: 2px solid rgba(255, 255, 255, 0.05); }
-  .footer .info-container {
+  .footer .content {
     display: flex;
-    align-items: center;
-    margin-bottom: 3.25rem; }
-    .footer .info-container .logo {
-      width: 11rem;
-      margin-right: 2.5rem; }
-    .footer .info-container .info {
-      display: flex;
-      flex-direction: column;
-      width: 28rem; }
-      .footer .info-container .info .subtitle {
-        font-size: 1.7rem;
-        display: inline-block;
-        margin-bottom: 1.25rem; }
-      .footer .info-container .info p {
-        color: rgba(254, 254, 254, 0.3);
-        font-size: 1.2rem; }
-  .footer .heavens-logo {
-    width: 13rem; }
+    align-items: center; }
     @media only screen and (max-width: 850px) {
-      .footer .heavens-logo {
-        width: 15rem; } }
-  .footer .navigation {
-    display: flex;
-    margin-bottom: 3.25rem; }
-    @media only screen and (max-width: 400px) {
-      .footer .navigation {
+      .footer .content {
         flex-direction: column;
         align-items: center; } }
-    .footer .navigation .flex-container {
+    .footer .content .info {
+      display: flex;
+      align-items: center;
+      margin-right: 3.5rem; }
+      @media only screen and (max-width: 850px) {
+        .footer .content .info {
+          margin-right: 0;
+          margin-bottom: 5rem; } }
+    .footer .content .logo {
+      width: 11rem;
+      margin-right: 3.5rem; }
+    .footer .content p {
+      color: rgba(254, 254, 254, 0.3); }
+    .footer .content .heavens-logo {
+      width: 13rem;
+      margin-left: auto; }
+      @media only screen and (max-width: 850px) {
+        .footer .content .heavens-logo {
+          width: 15rem;
+          margin-left: 0; } }
+    .footer .content .navigation {
       display: flex; }
+      @media only screen and (max-width: 850px) {
+        .footer .content .navigation {
+          margin-bottom: 5rem; } }
       @media only screen and (max-width: 400px) {
-        .footer .navigation .flex-container:not(:last-of-type) {
-          margin-bottom: 2rem; } }
-    .footer .navigation .link {
-      color: #CECACF;
-      white-space: nowrap;
-      padding: 0 1.5rem; }
-      .footer .navigation .link:hover {
-        color: #a9a2ab; }
+        .footer .content .navigation {
+          flex-direction: column;
+          align-items: center; } }
+      .footer .content .navigation .flex-container {
+        display: flex; }
+        @media only screen and (max-width: 400px) {
+          .footer .content .navigation .flex-container:not(:last-of-type) {
+            margin-bottom: 2rem; } }
+      .footer .content .navigation .link {
+        color: #CECACF;
+        white-space: nowrap;
+        padding: 0 1.5rem; }
+        .footer .content .navigation .link:hover {
+          color: #a9a2ab; }
 
 #notification {
   display: flex;
@@ -694,7 +698,7 @@ html {
   .main-page .plane {
     position: absolute;
     top: 6rem;
-    left: -7%;
+    left: -25%;
     z-index: 25000;
     width: 36rem;
     transform: rotate(20deg);
