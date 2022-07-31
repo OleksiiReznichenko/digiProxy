@@ -664,9 +664,6 @@ html {
   font-style: normal;
   font-display: swap; }
 
-html {
-  scroll-behavior: smooth; }
-
 .preloader {
   display: flex;
   justify-content: center;
