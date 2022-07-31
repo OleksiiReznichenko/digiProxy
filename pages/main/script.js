@@ -17,7 +17,7 @@ const addToPercent = () => {
         preloaderPercent.textContent = `${percent}%`;
 
         requestAnimationFrame(addToPercent);
-    }, 16);
+    }, 14);
 };
 
 addToPercent();
@@ -119,7 +119,7 @@ let prevProgress = 0;
 let scrollTimelineEnd = 'top -450%';
 
 if (window.outerHeight < 850 && window.outerWidth > 600) {
-    scrollTimelineEnd = 'top -350%';
+    scrollTimelineEnd = 'top -300%';
 }
 
 const scrollTimeline = gsap.timeline({
