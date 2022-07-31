@@ -121,10 +121,12 @@ sectionEternal.addEventListener('mousemove', (e) => {
 // SCROLL ANIMATIONS
 let rotationIndicator = false;
 let prevProgress = 0;
-let scrollTimelineEnd = 'top -450%';
+// let scrollTimelineEnd = 'top -450%';
+let scrollTimelineEnd = '420% 50%';
 
-if (window.outerHeight < 850 && window.outerWidth > 600) {
-    scrollTimelineEnd = 'top -300%';
+if (window.outerWidth < 850 && window.outerHeight > 600) {
+    // scrollTimelineEnd = 'top -300%';
+    scrollTimelineEnd = '280% 50%';
 }
 
 const scrollTimeline = gsap.timeline({
