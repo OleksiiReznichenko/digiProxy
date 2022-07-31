@@ -507,62 +507,45 @@ html {
   border-top: 2px solid rgba(255, 255, 255, 0.05); }
   .footer .content {
     display: flex;
-    align-items: center; }
+    align-items: center;
+    justify-content: space-between; }
     @media only screen and (max-width: 850px) {
       .footer .content {
         flex-direction: column;
         align-items: center; } }
-    .footer .content .info {
-      display: flex;
-      align-items: center;
-      margin-right: 3.5rem; }
-      @media only screen and (max-width: 850px) {
-        .footer .content .info {
-          margin-right: 0;
-          margin-bottom: 5rem; } }
     .footer .content .logo {
-      width: 11rem;
-      margin-right: 3.5rem; }
+      width: 11rem; }
+      @media only screen and (max-width: 850px) {
+        .footer .content .logo {
+          margin-bottom: 5rem; } }
     .footer .content p {
       color: rgba(254, 254, 254, 0.3); }
-    .footer .content .heavens-logo-container {
-      margin-left: auto; }
+    .footer .content .heavens-logo-container .flex-container {
+      display: flex;
+      align-items: center;
+      margin-bottom: -1rem; }
+    .footer .content .heavens-logo-container .heavens-logo {
+      width: 5.25rem;
+      -webkit-mask-image: linear-gradient(180deg, #000, #000 40%, rgba(255, 255, 255, 0));
+      mask-image: linear-gradient(180deg, #000, #000 40%, rgba(255, 255, 255, 0)); }
       @media only screen and (max-width: 850px) {
-        .footer .content .heavens-logo-container {
-          margin-left: 0; } }
-      .footer .content .heavens-logo-container .flex-container {
-        display: flex;
-        align-items: center;
-        margin-bottom: -1rem; }
-      .footer .content .heavens-logo-container .heavens-logo {
-        width: 5.25rem;
-        -webkit-mask-image: linear-gradient(180deg, #000, #000 40%, rgba(255, 255, 255, 0));
-        mask-image: linear-gradient(180deg, #000, #000 40%, rgba(255, 255, 255, 0)); }
-        @media only screen and (max-width: 850px) {
-          .footer .content .heavens-logo-container .heavens-logo {
-            width: 6.25rem; } }
-      .footer .content .heavens-logo-container .heavens-name {
-        font-weight: 600;
-        font-size: 2.2rem;
-        letter-spacing: .4px; }
-        @media only screen and (max-width: 850px) {
-          .footer .content .heavens-logo-container .heavens-name {
-            font-size: 2.4rem; } }
-      .footer .content .heavens-logo-container .designed-text {
-        color: #5C5C5C;
-        font-size: 1.3rem; }
-        @media only screen and (max-width: 850px) {
-          .footer .content .heavens-logo-container .designed-text {
-            font-size: 1.5rem;
-            display: inline-block;
-            margin-left: -3px; } }
-    .footer .content .heavens-logo-img {
-      width: 13rem;
-      margin-left: auto; }
+        .footer .content .heavens-logo-container .heavens-logo {
+          width: 6.25rem; } }
+    .footer .content .heavens-logo-container .heavens-name {
+      font-weight: 600;
+      font-size: 2.2rem;
+      letter-spacing: .4px; }
       @media only screen and (max-width: 850px) {
-        .footer .content .heavens-logo-img {
-          width: 15rem;
-          margin-left: 0; } }
+        .footer .content .heavens-logo-container .heavens-name {
+          font-size: 2.4rem; } }
+    .footer .content .heavens-logo-container .designed-text {
+      color: #5C5C5C;
+      font-size: 1.3rem; }
+      @media only screen and (max-width: 850px) {
+        .footer .content .heavens-logo-container .designed-text {
+          font-size: 1.5rem;
+          display: inline-block;
+          margin-left: -3px; } }
     .footer .content .navigation {
       display: flex; }
       @media only screen and (max-width: 850px) {

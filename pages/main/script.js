@@ -55,6 +55,10 @@ const dropdowns = Array.from(document.querySelectorAll('.select .options'));
 const gigabytesSelect = document.getElementById('gigabytesSelect');
 const gigabytesInput = document.getElementById('gigabytesInput');
 const gigabytesDropdownOpener = document.getElementById('gigabytesDropdownOpener');
+const priceElement = document.querySelector('.buy-block .price .white');
+
+const priceForOneGB = 4.25;
+priceElement.textContent = priceForOneGB * 100;
 
 const toggleDropdown = (dropdownContainer) => {
     dropdownContainer.classList.toggle('active');
@@ -66,6 +70,7 @@ const toggleDropdown = (dropdownContainer) => {
 const selectOption = (event, input, dropdownContainer) => {
     if (!event.target.classList.contains('option')) return;
     input.value = event.target.textContent;
+    priceElement.textContent = priceForOneGB * +event.target.dataset.value;
     toggleDropdown(dropdownContainer);
 };
 

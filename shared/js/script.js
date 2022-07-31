@@ -1,15 +1,23 @@
-SmoothScroll({
-    animationTime    : 700,
-    stepSize         : 75,
-    accelerationDelta : 20,  
-    accelerationMax   : 2,   
-    keyboardSupport   : true,  
-    arrowScroll       : 50,
-    pulseAlgorithm   : true,
-    pulseScale       : 4,
-    pulseNormalize   : 1,
-    touchpadSupport   : true,
-});
+const isTouchDevice = () => {  
+    return (('ontouchstart' in window) ||  
+      (navigator.maxTouchPoints > 0) ||  
+      (navigator.msMaxTouchPoints > 0));  
+};
+
+if (!isTouchDevice()) {
+    SmoothScroll({
+        animationTime    : 700,
+        stepSize         : 75,
+        accelerationDelta : 20,  
+        accelerationMax   : 2,   
+        keyboardSupport   : true,  
+        arrowScroll       : 50,
+        pulseAlgorithm   : true,
+        pulseScale       : 4,
+        pulseNormalize   : 1,
+        touchpadSupport   : true,
+    });
+}
 
 const navigationMenuOpener = document.getElementById('menu-opener');
 const navigationMenu = document.querySelector('.navigation-menu');
@@ -29,12 +37,6 @@ window.addEventListener('click', (event) => {
     if (isClickInsideMenu || navigationMenu.classList.contains('closed')) return;
     toggleNavigationMenu();
 });
-
-const isTouchDevice = () => {  
-    return (('ontouchstart' in window) ||  
-      (navigator.maxTouchPoints > 0) ||  
-      (navigator.msMaxTouchPoints > 0));  
-};
 
 // IF TOUCHPAD DEVICE'S HEIGHT CHANGES - CHANGE BASE 100VH HEIGHT
 const appHeight = () => {

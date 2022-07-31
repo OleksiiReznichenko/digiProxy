@@ -437,26 +437,19 @@
     .content {
         display: flex;
         align-items: center;
+        justify-content: space-between;
     
         @media only screen and (max-width: 850px) {
             flex-direction: column;
             align-items: center;
         }
 
-        .info {
-            display: flex;
-            align-items: center;
-            margin-right: 3.5rem;
-
-            @media only screen and (max-width: 850px) {
-                margin-right: 0;
-                margin-bottom: 5rem;
-            }
-        }
-
         .logo {
             width: 11rem;
-            margin-right: 3.5rem;
+
+            @media only screen and (max-width: 850px) {
+                margin-bottom: 5rem;
+            }
         }
     
         p {
@@ -464,11 +457,6 @@
         }
 
         .heavens-logo-container {
-            margin-left: auto;
-    
-            @media only screen and (max-width: 850px) {
-                margin-left: 0;
-            }
 
             .flex-container {
                 display: flex;
@@ -505,16 +493,6 @@
                     display: inline-block;
                     margin-left: -3px;
                 }
-            }
-        }
-    
-        .heavens-logo-img {
-            width: 13rem;
-            margin-left: auto;
-    
-            @media only screen and (max-width: 850px) {
-                width: 15rem;
-                margin-left: 0;
             }
         }
     
