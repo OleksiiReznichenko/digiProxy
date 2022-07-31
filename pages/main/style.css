@@ -678,7 +678,7 @@ html {
   background: #101010;
   z-index: 1000000;
   width: 100%;
-  height: var(--app-height);
+  height: 850px;
   transition: all .3s;
   display: none !important; }
   .preloader .content {
@@ -693,7 +693,7 @@ html {
   padding: 0 !important; }
 
 .main-page {
-  min-height: var(--app-height); }
+  min-height: 850px; }
   .main-page .top-navigation {
     position: absolute;
     top: 0;
@@ -712,7 +712,7 @@ html {
     left: 0;
     z-index: 1000;
     width: 120%;
-    height: var(--app-height); }
+    height: 850px; }
   .main-page .plane {
     position: absolute;
     top: 6rem;
@@ -795,7 +795,7 @@ html {
   .main-page .section {
     display: flex;
     align-items: center;
-    height: var(--app-height); }
+    height: 850px; }
     @media only screen and (max-width: 850px) {
       .main-page .section {
         margin-bottom: 10rem; } }
@@ -816,7 +816,7 @@ html {
     @media only screen and (max-width: 850px) {
       .main-page .section-header {
         height: auto;
-        min-height: var(--app-height);
+        min-height: 850px;
         padding-top: 14rem;
         margin-bottom: 0 !important;
         padding-bottom: 0 !important; } }
@@ -883,13 +883,13 @@ html {
     top: 0;
     left: 0;
     z-index: 10000;
-    height: var(--app-height);
+    height: 850px;
     width: 101%;
     transform: translateX(-130%);
     background-color: #101010; }
     @media only screen and (max-width: 850px) {
       .main-page .section-plane {
-        height: calc(var(--app-height) * 1.1);
+        height: calc(850px * 1.1);
         right: -5%; } }
     .main-page .section-plane .background-white {
       background-color: #fefefe;
@@ -1008,7 +1008,7 @@ html {
       .main-page .section-black-sphere {
         margin-bottom: 0 !important;
         padding-bottom: 0 !important;
-        height: calc(var(--app-height) * 1.1); } }
+        height: calc(850px * 1.1); } }
     .main-page .section-black-sphere .background-white {
       background-color: #eee; }
     .main-page .section-black-sphere .content {
@@ -1143,7 +1143,7 @@ html {
   .main-page .section-eternal {
     justify-content: center;
     text-align: center;
-    height: var(--app-height);
+    height: 850px;
     width: 100vw;
     position: relative;
     margin-bottom: 5rem;
@@ -1334,7 +1334,7 @@ html {
           right: -35%; } }
   .main-page .section-buy {
     display: block;
-    height: var(--app-height);
+    height: 850px;
     width: 100vw;
     padding-left: 15%; }
     @media only screen and (max-width: 1100px) {
@@ -1349,7 +1349,7 @@ html {
         align-items: center;
         padding-left: 0;
         height: auto;
-        min-height: var(--app-height);
+        min-height: 850px;
         margin-bottom: 0; } }
     @media only screen and (max-height: 450px) {
       .main-page .section-buy {

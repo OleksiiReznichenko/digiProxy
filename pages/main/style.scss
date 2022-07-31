@@ -35,7 +35,7 @@ html {
     background: $color-grey-dark-background;
     z-index: 1000000;
     width: 100%;
-    height: var(--app-height);
+    height: 850px;
     transition: all .3s;
     
     display: none !important;
@@ -58,7 +58,7 @@ html {
 
 
 .main-page {
-    min-height: var(--app-height);
+    min-height: 850px;
 
     .top-navigation {
         position: absolute;
@@ -83,7 +83,7 @@ html {
         left: 0;
         z-index: 1000;
         width: 120%;
-        height: var(--app-height);
+        height: 850px;
     }
 
     .plane {
@@ -200,7 +200,7 @@ html {
     .section {
         display: flex;
         align-items: center;
-        height: var(--app-height);
+        height: 850px;
 
         @media only screen and (max-width: 850px) {
             margin-bottom: 10rem;
@@ -227,7 +227,7 @@ html {
 
         @media only screen and (max-width: 850px) {
             height: auto;
-            min-height: var(--app-height);
+            min-height: 850px;
             padding-top: 14rem;
             margin-bottom: 0 !important;
             padding-bottom: 0 !important;
@@ -329,13 +329,13 @@ html {
         top: 0;
         left: 0;
         z-index: 10000;
-        height: var(--app-height);
+        height: 850px;
         width: 101%;
         transform: translateX(-130%);
         background-color: #101010;
 
         @media only screen and (max-width: 850px) {
-            height: calc(var(--app-height) * 1.1);
+            height: calc(850px * 1.1);
             right: -5%;
         }
 
@@ -494,7 +494,7 @@ html {
         @media only screen and (max-width: 850px) {
             margin-bottom: 0 !important;
             padding-bottom: 0 !important;
-            height: calc(var(--app-height) * 1.1);
+            height: calc(850px * 1.1);
         }
 
         .background-white {
@@ -690,7 +690,7 @@ html {
     .section-eternal {
         justify-content: center;
         text-align: center;
-        height: var(--app-height);
+        height: 850px;
         width: 100vw;
         position: relative;
         margin-bottom: 5rem;
@@ -942,7 +942,7 @@ html {
 
     .section-buy {
         display: block;
-        height: var(--app-height);
+        height: 850px;
         width: 100vw;
         padding-left: 15%;
 
@@ -959,7 +959,7 @@ html {
             align-items: center;
             padding-left: 0;
             height: auto;
-            min-height: var(--app-height);
+            min-height: 850px;
             margin-bottom: 0;
         }
 
