@@ -114,6 +114,9 @@ sectionEternal.addEventListener('mousemove', (e) => {
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // SCROLL ANIMATIONS
+let rotationIndicator = false;
+let prevProgress = 0;
+
 const scrollTimeline = gsap.timeline({
     scrollTrigger: {
         trigger: '.header-container',
@@ -122,6 +125,21 @@ const scrollTimeline = gsap.timeline({
         scrub: 1,
         pin: '.header-container',
         anticipatePin: 1,
+        onUpdate: (self) => {
+            if (isTouchDevice()) return;
+            // console.log(self.progress);
+
+            if (self.progress > 0.2) {
+                rotationIndicator = true;
+
+                if (prevProgress <= 0.2) {
+                    requestAnimationFrame(animate);
+                }
+            } else {
+                rotationIndicator = false;
+            }
+            prevProgress = self.progress;
+        }
     }
 });
 
@@ -168,7 +186,7 @@ if (window.outerWidth > 850) {
     .to('.section-plane', { duration: 2, x: sectionPlaneX }, 0)
     .to('.section-header', { duration: 1.8, opacity: 0, x: '-50%' }, 0)
     .to('.section-plane .title .rotating', { duration: 1, delay: .75, opacity: 1 }, 0)
-    .to('.top-navigation .logo', { duration: .1, delay: .5, filter: 'brightness(70%)' }, 0)
+    .to('.top-navigation .logo', { duration: .001, delay: .5, filter: 'brightness(70%)' }, 0)
     .add('transitionToPlaneSection')
     .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid #101010' }, 'transitionToPlaneSection')
     // .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: '#101010' }, 'transitionToPlaneSection')
@@ -191,7 +209,7 @@ if (window.outerWidth > 850) {
     .to('.section-plane', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
     .to('.section-red-sphere', { duration: 2, autoAlpha: 1 }, 'changeSphereSection')
     // .to('.red-sphere', { duration: 3, x: 0, y: 0 }, 'changeSphereSection')
-    .to('.top-navigation .logo', { duration: .1, delay: 1.5, filter: 'brightness(100%)' }, 'changeSphereSection')
+    .to('.top-navigation .logo', { duration: .001, delay: 1.5, filter: 'brightness(100%)' }, 'changeSphereSection')
     .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid rgba(6, 177, 229, 0.28)' }, 'changeSphereSection')
     // .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: 'rgba(254, 254, 254, 0.3)' }, 'changeSphereSection')
     .to('.section-red-sphere .plane', { duration: 3, x: '135vw', y: '110%', scale: .8 })
@@ -202,7 +220,7 @@ if (window.outerWidth > 850) {
     .to('.section-plane', { duration: 2, x: sectionPlaneX }, 0)
     .to('.section-header', { duration: 1.8, opacity: 0, x: '-50%' }, 0)
     .to('.section-plane .title .rotating', { duration: 1, delay: .75, opacity: 1 }, 0)
-    .to('.top-navigation .logo', { duration: .1, delay: .5, filter: 'brightness(70%)' }, 0)
+    .to('.top-navigation .logo', { duration: .001, delay: .5, filter: 'brightness(70%)' }, 0)
     .add('transitionToPlaneSection')
     .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid #101010' }, 'transitionToPlaneSection')
     // .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: '#101010' }, 'transitionToPlaneSection')
@@ -227,7 +245,7 @@ if (window.outerWidth > 850) {
     .to('.section-plane', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
     .to('.section-red-sphere', { duration: 2, autoAlpha: 1 }, 'changeSphereSection')
     // .to('.red-sphere', { duration: 3, x: 0, y: 0 }, 'changeSphereSection')
-    .to('.top-navigation .logo', { duration: .1, delay: 1.5, filter: 'brightness(100%)' }, 'changeSphereSection')
+    .to('.top-navigation .logo', { duration: .001, delay: 1.5, filter: 'brightness(100%)' }, 'changeSphereSection')
     .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid rgba(6, 177, 229, 0.28)' }, 'changeSphereSection')
     // .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: 'rgba(254, 254, 254, 0.3)' }, 'changeSphereSection')
 }
@@ -248,55 +266,55 @@ if (window.outerWidth >= 850) {
 }
 
 
+const sectionEternalTimeline = gsap.timeline({
+    scrollTrigger: {
+        trigger: '.section-eternal',
+        start: 'top 0%',
+        end: 'top -100%',
+        scrub: 1,
+        onUpdate: (self) => {
+            if (isTouchDevice()) return;
+            // console.log(self.progress);
+
+            if (self.progress < 0.3) {
+                rotationIndicator = true;
+
+                if (prevProgress >= 0.3) {
+                    requestAnimationFrame(animate);
+                }
+            } else {
+                rotationIndicator = false;
+            }
+            prevProgress = self.progress;
+        }
+    }
+});
+
+
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // PLANET MODEL
-// let createPlanetAnimation = function(tl, mixer, action, clip) {
-//     let proxy = {
-//         get time() {
-//             return mixer.time;
-//         },
-//         set time(value) {
-//             action.paused = false;
-//             mixer.setTime(value);
-//             renderer.render(scene, camera);
-//             action.paused = true;
-//         }
-//     };
+let createPlanetAnimation = function(tl, mixer, action, clip) {
+    let proxy = {
+        get time() {
+            return mixer.time;
+        },
+        set time(value) {
+            action.paused = false;
+            mixer.setTime(value);
+            renderer.render(scene, camera);
+            action.paused = true;
+        }
+    };
 
-//     tl.add(gsap.to(proxy, {
-//         time: clip.duration,
-//         duration: 2.5
-//     }), "planetAnim");
-// };
-
-// const planetTimeline = gsap.timeline({
-//     scrollTrigger: {
-//         trigger: ".header-container",
-//         start: "top 0%",
-//         end: "top 400%",
-//         // end: "top -85%",
-//         scrub: 1,
-//     }
-// });
-
-// let planetSceneDuration = 1.5;
-
-// if (window.outerWidth < 1300 && window.outerHeight > 700) {
-//     planetSceneDuration = 1;
-// }
-
-// if (window.outerWidth < 1050) {
-//     planetSceneDuration = 0.5;
-// }
-
-// planetTimeline.add("planetAnim")
-// .to('.planet-scene', { duration: planetSceneDuration, x: 0, y: 0}, "planetAnim");
+    tl.add(gsap.to(proxy, {
+        time: clip.duration - 0.01,
+        duration: 3
+    }), "changeSphereSection");
+};
 
 let planetModel;
 let mixer;
 let clips;
-let actions;
-let delta;
 const container = document.querySelector('.planet-scene');
 
 const scene = new THREE.Scene();
@@ -322,51 +340,33 @@ container.appendChild(renderer.domElement);
 const ambient = new THREE.AmbientLight(0xaaaaaa);
 scene.add(ambient);
 
-// const pointLight = new THREE.PointLight(0x999999, 1.5, 500);
-// pointLight.position.set(0, 5, -10);
-// scene.add(pointLight);
-
 // LOAD SETUP
 const loader = new THREE.GLTFLoader();
 loader.load('../../assets/planet.glb', (gltf) => {
     planetModel = gltf.scene;
     scene.add(planetModel);
     modelScailing();
-    // planetModel.position.set(14, -7, 2);
 
     clips = gltf.animations;
         
     mixer = new THREE.AnimationMixer(planetModel);
-    clips.forEach((clip, i) => {
-        if (clip.duration === 1.25) {
-            console.log(i);
-        } else {
-            return;
-        }
+    clips.forEach((clip) => {
+        if (clip.duration !== 1.25) return;
 
         const action = mixer.clipAction(clip);
         action.play();
-        // createPlanetAnimation(planetTimeline, mixer, action, clip);
+        createPlanetAnimation(scrollTimeline, mixer, action, clip);
     })
 
     renderer.render(scene, camera);
     requestAnimationFrame(animate);
 });
 
-// ANIMATION
-const clock = new THREE.Clock();
-
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // ANIMATE 3D MODEL
 const animate = () => {
-    // if (!clock || !renderer) return;
-    // delta = clock.getDelta();
-    
-    // if (mixer) {
-    //     mixer.update(delta);
-    // }
+    if (isTouchDevice() || !rotationIndicator) return;
 
-    
     planetModel.rotation.y += 0.005;
     
     renderer.render(scene, camera);
