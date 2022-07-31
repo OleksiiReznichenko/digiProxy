@@ -116,12 +116,17 @@ sectionEternal.addEventListener('mousemove', (e) => {
 // SCROLL ANIMATIONS
 let rotationIndicator = false;
 let prevProgress = 0;
+let scrollTimelineEnd = 'top -450%';
+
+if (window.outerHeight < 850 && window.outerWidth > 600) {
+    scrollTimelineEnd = 'top -350%';
+}
 
 const scrollTimeline = gsap.timeline({
     scrollTrigger: {
         trigger: '.header-container',
         start: 'top 0%',
-        end: 'top -450%',
+        end: scrollTimelineEnd,
         scrub: 1,
         pin: '.header-container',
         anticipatePin: 1,
@@ -132,9 +137,9 @@ const scrollTimeline = gsap.timeline({
             if (self.progress > 0.2) {
                 rotationIndicator = true;
 
-                if (prevProgress <= 0.2) {
-                    requestAnimationFrame(animate);
-                }
+                // if (prevProgress <= 0.2) {
+                //     requestAnimationFrame(animate);
+                // }
             } else {
                 rotationIndicator = false;
             }
@@ -279,9 +284,9 @@ const sectionEternalTimeline = gsap.timeline({
             if (self.progress < 0.3) {
                 rotationIndicator = true;
 
-                if (prevProgress >= 0.3) {
-                    requestAnimationFrame(animate);
-                }
+                // if (prevProgress >= 0.3) {
+                //     requestAnimationFrame(animate);
+                // }
             } else {
                 rotationIndicator = false;
             }
@@ -365,13 +370,15 @@ loader.load('../../assets/planet.glb', (gltf) => {
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // ANIMATE 3D MODEL
 const animate = () => {
-    if (isTouchDevice() || !rotationIndicator) return;
+    if (isTouchDevice()) return;
+
+    requestAnimationFrame(animate);
+    
+    if (!rotationIndicator) return;
 
     planetModel.rotation.y += 0.005;
     
     renderer.render(scene, camera);
-
-    requestAnimationFrame(animate);
 };
 
 

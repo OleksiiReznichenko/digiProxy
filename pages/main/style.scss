@@ -196,13 +196,9 @@ html {
         display: flex;
         align-items: center;
         height: var(--app-height);
-                    
+
         @media only screen and (max-width: 850px) {
             margin-bottom: 10rem;
-        }
-                    
-        @media only screen and (max-height: 550px) {
-            min-height: 450px;
         }
     }
 
@@ -234,6 +230,11 @@ html {
 
         @media only screen and (max-width: 450px) {
             padding-top: 12rem;
+        }
+
+        @media only screen and (max-width: 850px) and (max-height: 600px) {
+            min-height: 400px;
+            padding-top: 9rem;
         }
 
         .content {
@@ -592,6 +593,11 @@ html {
         @media only screen and (max-width: 600px) {
             justify-content: flex-start;
         }
+
+        @media only screen and (max-width: 850px) and (max-height: 600px) {
+            min-height: 400px;
+            padding-top: 9rem;
+        }
         
         .content {
             position: relative;
@@ -611,6 +617,10 @@ html {
 
                 @media only screen and (max-width: 850px) and (max-height: 900px) {
                     margin-bottom: 10rem;
+                }
+
+                @media only screen and (max-width: 850px) and (max-height: 600px) {
+                    margin-bottom: 0;
                 }
 
                 .title {
@@ -680,6 +690,14 @@ html {
         position: relative;
         margin-bottom: 5rem;
         margin-top: -3rem;
+
+        @media only screen and (max-height: 450px) {
+            min-height: 450px;
+        }
+
+        @media only screen and (max-width: 850px) and (max-height: 600px) {
+            margin-top: -65vh;
+        }
 
         .content {
             position: relative;
@@ -938,6 +956,10 @@ html {
             height: auto;
             min-height: var(--app-height);
             margin-bottom: 0;
+        }
+
+        @media only screen and (max-height: 450px) {
+            min-height: 450px;
         }
 
         .content {
@@ -1200,6 +1222,10 @@ html {
         @media only screen and (max-width: 850px) and (max-height: 750px) {
             padding-top: 3rem;
             margin-bottom: 4rem;
+        }
+
+        @media only screen and (max-height: 450px) {
+            min-height: 450px;
         }
 
 
