@@ -304,7 +304,7 @@ html {
                     left: -9%;
                     z-index: 100;
                     width: 13rem;
-                    animation: fromBottomToTop 1.75s ease-in-out infinite alternate;
+                    animation: fromBottomToTop 2.75s ease-in-out infinite;
                 }
 
                 .coins-right {
@@ -313,7 +313,7 @@ html {
                     right: -20%;
                     z-index: 1000;
                     width: 19rem;
-                    animation: fromTopToBottom 1.75s ease-in-out infinite alternate;
+                    animation: fromTopToBottom 2.75s ease-in-out infinite;
                 }
             }
         }
@@ -1310,21 +1310,29 @@ html {
 }
 
 @keyframes fromBottomToTop {
-    from {
+    0% {
         transform: translateY(0);
     }
     
-    to {
+    50% {
         transform: translateY(-10rem);
+    }
+    
+    100% {
+        transform: translateY(0);
     }
 }
 
 @keyframes fromTopToBottom {
-    from {
+    0% {
         transform: translateY(0);
     }
     
-    to {
+    50% {
         transform: translateY(7rem);
+    }
+    
+    100% {
+        transform: translateY(0);
     }
 }

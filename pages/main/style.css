@@ -525,11 +525,42 @@ html {
       margin-right: 3.5rem; }
     .footer .content p {
       color: rgba(254, 254, 254, 0.3); }
-    .footer .content .heavens-logo {
+    .footer .content .heavens-logo-container {
+      margin-left: auto; }
+      @media only screen and (max-width: 850px) {
+        .footer .content .heavens-logo-container {
+          margin-left: 0; } }
+      .footer .content .heavens-logo-container .flex-container {
+        display: flex;
+        align-items: center;
+        margin-bottom: -1rem; }
+      .footer .content .heavens-logo-container .heavens-logo {
+        width: 5.25rem;
+        -webkit-mask-image: linear-gradient(180deg, #000, #000 40%, rgba(255, 255, 255, 0));
+        mask-image: linear-gradient(180deg, #000, #000 40%, rgba(255, 255, 255, 0)); }
+        @media only screen and (max-width: 850px) {
+          .footer .content .heavens-logo-container .heavens-logo {
+            width: 6.25rem; } }
+      .footer .content .heavens-logo-container .heavens-name {
+        font-weight: 600;
+        font-size: 2.2rem;
+        letter-spacing: .4px; }
+        @media only screen and (max-width: 850px) {
+          .footer .content .heavens-logo-container .heavens-name {
+            font-size: 2.4rem; } }
+      .footer .content .heavens-logo-container .designed-text {
+        color: #5C5C5C;
+        font-size: 1.3rem; }
+        @media only screen and (max-width: 850px) {
+          .footer .content .heavens-logo-container .designed-text {
+            font-size: 1.5rem;
+            display: inline-block;
+            margin-left: -3px; } }
+    .footer .content .heavens-logo-img {
       width: 13rem;
       margin-left: auto; }
       @media only screen and (max-width: 850px) {
-        .footer .content .heavens-logo {
+        .footer .content .heavens-logo-img {
           width: 15rem;
           margin-left: 0; } }
     .footer .content .navigation {
@@ -852,14 +883,14 @@ html {
           left: -9%;
           z-index: 100;
           width: 13rem;
-          animation: fromBottomToTop 1.75s ease-in-out infinite alternate; }
+          animation: fromBottomToTop 2.75s ease-in-out infinite; }
         .main-page .section-header .content .image-composition .coins-right {
           position: absolute;
           top: 18%;
           right: -20%;
           z-index: 1000;
           width: 19rem;
-          animation: fromTopToBottom 1.75s ease-in-out infinite alternate; }
+          animation: fromTopToBottom 2.75s ease-in-out infinite; }
   .main-page .section-plane {
     position: absolute;
     top: 0;
@@ -1570,13 +1601,17 @@ html {
         width: 46rem; }
 
 @keyframes fromBottomToTop {
-  from {
+  0% {
     transform: translateY(0); }
-  to {
-    transform: translateY(-10rem); } }
+  50% {
+    transform: translateY(-10rem); }
+  100% {
+    transform: translateY(0); } }
 
 @keyframes fromTopToBottom {
-  from {
+  0% {
     transform: translateY(0); }
-  to {
-    transform: translateY(7rem); } }
+  50% {
+    transform: translateY(7rem); }
+  100% {
+    transform: translateY(0); } }

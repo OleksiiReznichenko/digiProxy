@@ -462,8 +462,53 @@
         p {
             color: $color-grey-light-3;
         }
+
+        .heavens-logo-container {
+            margin-left: auto;
     
-        .heavens-logo {
+            @media only screen and (max-width: 850px) {
+                margin-left: 0;
+            }
+
+            .flex-container {
+                display: flex;
+                align-items: center;
+                margin-bottom: -1rem;
+            }
+
+            .heavens-logo {
+                width: 5.25rem;
+                -webkit-mask-image: linear-gradient(180deg,#000,#000 40%,hsla(0, 0%, 100%, 0));
+                mask-image: linear-gradient(180deg,#000,#000 40%,hsla(0, 0%, 100%, 0));
+    
+                @media only screen and (max-width: 850px) {
+                    width: 6.25rem;
+                }
+            }
+
+            .heavens-name {
+                font-weight: 600;
+                font-size: 2.2rem;
+                letter-spacing: .4px;
+    
+                @media only screen and (max-width: 850px) {
+                    font-size: 2.4rem;
+                }
+            }
+
+            .designed-text {
+                color: $color-grey-light-9;
+                font-size: 1.3rem;
+    
+                @media only screen and (max-width: 850px) {
+                    font-size: 1.5rem;
+                    display: inline-block;
+                    margin-left: -3px;
+                }
+            }
+        }
+    
+        .heavens-logo-img {
             width: 13rem;
             margin-left: auto;
     
