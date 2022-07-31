@@ -22,7 +22,7 @@
 
 html {
     // overflow-y: hidden;
-    // scroll-behavior: smooth
+    scroll-behavior: smooth
 }
 
 
@@ -38,7 +38,7 @@ html {
     height: var(--app-height);
     transition: all .3s;
     
-    display: none !important;
+    // display: none !important;
 
     .content {
         display: flex;
@@ -50,10 +50,6 @@ html {
             font-size: 2.6rem;
         }
     }
-}
-
-.pin-spacer {
-    padding: 0 !important;
 }
 
 

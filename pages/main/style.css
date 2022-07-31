@@ -664,6 +664,9 @@ html {
   font-style: normal;
   font-display: swap; }
 
+html {
+  scroll-behavior: smooth; }
+
 .preloader {
   display: flex;
   justify-content: center;
@@ -676,8 +679,7 @@ html {
   z-index: 1000000;
   width: 100%;
   height: var(--app-height);
-  transition: all .3s;
-  display: none !important; }
+  transition: all .3s; }
   .preloader .content {
     display: flex;
     flex-direction: column;
@@ -685,9 +687,6 @@ html {
     .preloader .content .percent {
       font-weight: 700;
       font-size: 2.6rem; }
-
-.pin-spacer {
-  padding: 0 !important; }
 
 .main-page {
   min-height: var(--app-height); }
