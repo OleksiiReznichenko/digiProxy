@@ -33,12 +33,10 @@ addToPercent();
 // };
 
 // CHANGE BASE 100VH HEIGHT
-// const doc = document.documentElement;
-// if (isTouchDevice()) {
-//     doc.style.setProperty('--app-height-static', `${window.innerHeight * 1.05}px`);
-// } else {
-//     doc.style.setProperty('--app-height-static', `100vh`);
-// }
+const doc = document.documentElement;
+if (isTouchDevice()) {
+    doc.style.setProperty('--app-height-static', `${window.innerHeight * 1.05}px`);
+}
 
 const initialWindowWidth = window.outerWidth;
 
