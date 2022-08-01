@@ -1519,6 +1519,7 @@ html {
             margin-right: 2rem; }
         @media only screen and (max-width: 850px) {
           .main-page .section-buy .content .buy-block .block-content .button-buy {
+            text-align: center;
             width: 100%;
             padding: 1rem 5rem; } }
   .main-page .section-socials {
