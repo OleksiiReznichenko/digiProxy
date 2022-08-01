@@ -54,7 +54,7 @@ html {
 
 
 .main-page {
-    min-height: var(--app-height);
+    // min-height: var(--app-height);
 
     .top-navigation {
         position: absolute;
@@ -196,7 +196,7 @@ html {
     .section {
         display: flex;
         align-items: center;
-        height: var(--app-height);
+        // height: var(--app-height);
 
         @media only screen and (max-width: 850px) {
             margin-bottom: 10rem;
