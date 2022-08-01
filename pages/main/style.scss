@@ -21,7 +21,7 @@
 }
 
 html {
-    // overflow-y: hidden;
+    overflow-y: hidden;
     scroll-behavior: smooth
 }
 
@@ -38,7 +38,7 @@ html {
     height: 100vh;
     transition: all .3s;
     
-    display: none !important;
+    // display: none !important;
 
     .content {
         display: flex;

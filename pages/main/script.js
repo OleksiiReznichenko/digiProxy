@@ -121,146 +121,146 @@ sectionEternal.addEventListener('mousemove', (e) => {
 // SCROLL ANIMATIONS
 let rotationIndicator = false;
 let prevProgress = 0;
-// // let scrollTimelineEnd = 'top -450%';
-// let scrollTimelineEnd = '420% 50%';
+// let scrollTimelineEnd = 'top -450%';
+let scrollTimelineEnd = '420% 50%';
 
-// if (window.outerWidth < 850 && window.outerHeight > 600) {
-//     // scrollTimelineEnd = 'top -300%';
-//     scrollTimelineEnd = '280% 50%';
-// }
+if (window.outerWidth < 850 && window.outerHeight > 600) {
+    // scrollTimelineEnd = 'top -300%';
+    scrollTimelineEnd = '280% 50%';
+}
 
-// const scrollTimeline = gsap.timeline({
-//     scrollTrigger: {
-//         trigger: '.header-container',
-//         start: 'top 0%',
-//         end: scrollTimelineEnd,
-//         scrub: 1,
-//         // pin: '.header-container',
-//         // anticipatePin: 1,
-//         onUpdate: (self) => {
-//             if (isTouchDevice()) return;
-//             // console.log(self.progress);
+const scrollTimeline = gsap.timeline({
+    scrollTrigger: {
+        trigger: '.header-container',
+        start: 'top 0%',
+        end: scrollTimelineEnd,
+        scrub: 1,
+        pin: '.header-container',
+        anticipatePin: 1,
+        onUpdate: (self) => {
+            if (isTouchDevice()) return;
+            // console.log(self.progress);
 
-//             if (self.progress > 0.2) {
-//                 rotationIndicator = true;
+            if (self.progress > 0.2) {
+                rotationIndicator = true;
 
-//                 // if (prevProgress <= 0.2) {
-//                 //     requestAnimationFrame(animate);
-//                 // }
-//             } else {
-//                 rotationIndicator = false;
-//             }
-//             prevProgress = self.progress;
-//         }
-//     }
-// });
+                // if (prevProgress <= 0.2) {
+                //     requestAnimationFrame(animate);
+                // }
+            } else {
+                rotationIndicator = false;
+            }
+            prevProgress = self.progress;
+        }
+    }
+});
 
-// let sectionPlaneX = 0;
-// let blackSphereY = '38rem';
-// let sectionPlaneTitleX = '-12%';
-// let planetSceneScale = .85;
-// let planetSceneX = '-33%';
-// let planetSceneY = '-15%';
+let sectionPlaneX = 0;
+let blackSphereY = '38rem';
+let sectionPlaneTitleX = '-12%';
+let planetSceneScale = .85;
+let planetSceneX = '-33%';
+let planetSceneY = '-15%';
 
-// if (window.outerWidth < 850) {
-//     planetSceneScale = 1.4;
-//     planetSceneX = '-9%';
-//     planetSceneY = '-14%';
+if (window.outerWidth < 850) {
+    planetSceneScale = 1.4;
+    planetSceneX = '-9%';
+    planetSceneY = '-14%';
 
-//     if (window.outerHeight >= 850 && window.outerWidth > 600) {
-//         planetSceneScale = 1.3;
-//     }
+    if (window.outerHeight >= 850 && window.outerWidth > 600) {
+        planetSceneScale = 1.3;
+    }
 
-//     if (window.outerHeight < 850 && window.outerWidth > 600) {
-//         planetSceneScale = 1;
-//         planetSceneX = '-20%';
-//         planetSceneY = '-23%';
-//     }
+    if (window.outerHeight < 850 && window.outerWidth > 600) {
+        planetSceneScale = 1;
+        planetSceneX = '-20%';
+        planetSceneY = '-23%';
+    }
 
-//     if (window.outerHeight < 600 && window.outerWidth > 600) {
-//         planetSceneScale = .9;
-//         planetSceneX = '-30%';
-//         planetSceneY = '-21%';
-//     }
-// }
+    if (window.outerHeight < 600 && window.outerWidth > 600) {
+        planetSceneScale = .9;
+        planetSceneX = '-30%';
+        planetSceneY = '-21%';
+    }
+}
 
-// if (window.outerWidth < 680) {
-//     blackSphereY = '44rem';
-// }
+if (window.outerWidth < 680) {
+    blackSphereY = '44rem';
+}
 
-// if (window.outerWidth < 600) {
-//     sectionPlaneX = '-13%';
-//     sectionPlaneTitleX = '0';
-// }
+if (window.outerWidth < 600) {
+    sectionPlaneX = '-13%';
+    sectionPlaneTitleX = '0';
+}
 
-// if (window.outerWidth > 850) {
-//     scrollTimeline
-//     .to('.section-plane', { duration: 2, x: sectionPlaneX }, 0)
-//     .to('.section-header', { duration: 1.8, opacity: 0, x: '-50%' }, 0)
-//     .to('.section-plane .title .rotating', { duration: 1, delay: .75, opacity: 1 }, 0)
-//     .to('.top-navigation .logo', { duration: .001, delay: .5, filter: 'brightness(70%)' }, 0)
-//     .add('transitionToPlaneSection')
-//     .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid #101010' }, 'transitionToPlaneSection')
-//     // .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: '#101010' }, 'transitionToPlaneSection')
-//     .to('.section-plane .big-triangle', { duration: 2, x: '15%' }, 'transitionToPlaneSection')
-//     .to('.section-plane .background-white', { duration: 1, opacity: 1 }, 'transitionToPlaneSection')
-//     .to('.section-plane .title .ips', { duration: 1, delay: .1, opacity: 1 }, 'transitionToPlaneSection')
-//     .to('.section-plane .title', { duration: 1.6, x: sectionPlaneTitleX }, 'transitionToPlaneSection')
-//     .add('transitionToBlackSphere')
-//     .to('.section-plane .big-triangle', { duration: .1, autoAlpha: 0 }, 'transitionToBlackSphere')
-//     .to('.section-plane .title-container', { duration: 2.5, x: '-120%' }, 'transitionToBlackSphere')
-//     .to('.section-black-sphere', { duration: 2, delay: .5, autoAlpha: 1 }, 'transitionToBlackSphere')
-//     .from('.section-black-sphere .info-block', { duration: 1.25, delay: .5, x: '50%' }, 'transitionToBlackSphere')
-//     .from('.planet-scene', { duration: 2, x: '50%', y: '-30%' }, 'transitionToBlackSphere')
-//     // .to('.black-sphere', { duration: 2, x: 0, y: blackSphereY }, 'transitionToBlackSphere')
-//     .add('changeSphereSection')
-//     // .to('.black-sphere-container', { duration: 3, y: '-100%', x: '-150%', scale: .6 }, 'changeSphereSection')
-//     .to('.planet-scene', { duration: 3, x: planetSceneX, y: planetSceneY, scale: planetSceneScale }, 'changeSphereSection')
-//     .to('.planet-scene', { duration: .001, delay: 1, filter: 'brightness(75%) hue-rotate(0deg)' }, 'changeSphereSection')
-//     .to('.section-black-sphere', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
-//     .to('.section-plane', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
-//     .to('.section-red-sphere', { duration: 2, autoAlpha: 1 }, 'changeSphereSection')
-//     // .to('.red-sphere', { duration: 3, x: 0, y: 0 }, 'changeSphereSection')
-//     .to('.top-navigation .logo', { duration: .001, delay: 1.5, filter: 'brightness(100%)' }, 'changeSphereSection')
-//     .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid rgba(6, 177, 229, 0.28)' }, 'changeSphereSection')
-//     // .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: 'rgba(254, 254, 254, 0.3)' }, 'changeSphereSection')
-//     .to('.section-red-sphere .plane', { duration: 3, x: '135vw', y: '110%', scale: .8 })
-//     .to('.section-red-sphere .plane', { duration: 1, rotate: '160deg' })
-//     .to('.section-red-sphere .plane', { duration: 3, x: '-30vw', y: '200%' })
-// } else {
-//     scrollTimeline
-//     .to('.section-plane', { duration: 2, x: sectionPlaneX }, 0)
-//     .to('.section-header', { duration: 1.8, opacity: 0, x: '-50%' }, 0)
-//     .to('.section-plane .title .rotating', { duration: 1, delay: .75, opacity: 1 }, 0)
-//     .to('.top-navigation .logo', { duration: .001, delay: .5, filter: 'brightness(70%)' }, 0)
-//     .add('transitionToPlaneSection')
-//     .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid #101010' }, 'transitionToPlaneSection')
-//     // .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: '#101010' }, 'transitionToPlaneSection')
-//     .to('.section-plane .big-triangle', { duration: 2, x: '15%' }, 'transitionToPlaneSection')
-//     .to('.section-plane .background-white', { duration: 1, opacity: 1 }, 'transitionToPlaneSection')
-//     .to('.section-plane .title .ips', { duration: 1, delay: .1, opacity: 1 }, 'transitionToPlaneSection')
-//     .to('.section-plane .title', { duration: 1.6, x: sectionPlaneTitleX }, 'transitionToPlaneSection')
-//     .add('transitionToBlackSphere')
-//     .to('.section-plane .big-triangle', { duration: .1, autoAlpha: 0 }, 'transitionToBlackSphere')
-//     .to('.section-plane .title-container', { duration: 2.5, x: '-120%' }, 'transitionToBlackSphere')
-//     .to('.section-black-sphere', { duration: 2, delay: .5, autoAlpha: 1 }, 'transitionToBlackSphere')
-//     .from('.section-black-sphere .info-block', { duration: 1.25, delay: .5, x: '50%' }, 'transitionToBlackSphere')
-//     .from('.planet-scene', { duration: 2, x: '50%', y: '-30%' }, 'transitionToBlackSphere')
-//     // .to('.black-sphere', { duration: 2, x: 0, y: blackSphereY }, 'transitionToBlackSphere')
-//     .add('changeSphereSection')
-//     // .to('.black-sphere-container', { duration: 3, y: '-100%', x: '-30%', scale: .6 }, 'changeSphereSection')
-//     // .to('.planet-scene', { duration: 3, y: '-26%', x: '-22%', scale: 1.2 }, 'changeSphereSection')
-//     .to('.planet-scene', { duration: 3, x: planetSceneX, y: planetSceneY, scale: planetSceneScale }, 'changeSphereSection')
-//     .to('.planet-scene', { duration: .001, delay: 1, filter: 'brightness(75%) hue-rotate(0deg)' }, 'changeSphereSection')
-//     .to('.section-black-sphere', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
-//     .to('.section-black-sphere .info-block', { duration: 3, x: '-100%' }, 'changeSphereSection')
-//     .to('.section-plane', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
-//     .to('.section-red-sphere', { duration: 2, autoAlpha: 1 }, 'changeSphereSection')
-//     // .to('.red-sphere', { duration: 3, x: 0, y: 0 }, 'changeSphereSection')
-//     .to('.top-navigation .logo', { duration: .001, delay: 1.5, filter: 'brightness(100%)' }, 'changeSphereSection')
-//     .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid rgba(6, 177, 229, 0.28)' }, 'changeSphereSection')
-//     // .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: 'rgba(254, 254, 254, 0.3)' }, 'changeSphereSection')
-// }
+if (window.outerWidth > 850) {
+    scrollTimeline
+    .to('.section-plane', { duration: 2, x: sectionPlaneX }, 0)
+    .to('.section-header', { duration: 1.8, opacity: 0, x: '-50%' }, 0)
+    .to('.section-plane .title .rotating', { duration: 1, delay: .75, opacity: 1 }, 0)
+    .to('.top-navigation .logo', { duration: .001, delay: .5, filter: 'brightness(70%)' }, 0)
+    .add('transitionToPlaneSection')
+    .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid #101010' }, 'transitionToPlaneSection')
+    // .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: '#101010' }, 'transitionToPlaneSection')
+    .to('.section-plane .big-triangle', { duration: 2, x: '15%' }, 'transitionToPlaneSection')
+    .to('.section-plane .background-white', { duration: 1, opacity: 1 }, 'transitionToPlaneSection')
+    .to('.section-plane .title .ips', { duration: 1, delay: .1, opacity: 1 }, 'transitionToPlaneSection')
+    .to('.section-plane .title', { duration: 1.6, x: sectionPlaneTitleX }, 'transitionToPlaneSection')
+    .add('transitionToBlackSphere')
+    .to('.section-plane .big-triangle', { duration: .1, autoAlpha: 0 }, 'transitionToBlackSphere')
+    .to('.section-plane .title-container', { duration: 2.5, x: '-120%' }, 'transitionToBlackSphere')
+    .to('.section-black-sphere', { duration: 2, delay: .5, autoAlpha: 1 }, 'transitionToBlackSphere')
+    .from('.section-black-sphere .info-block', { duration: 1.25, delay: .5, x: '50%' }, 'transitionToBlackSphere')
+    .from('.planet-scene', { duration: 2, x: '50%', y: '-30%' }, 'transitionToBlackSphere')
+    // .to('.black-sphere', { duration: 2, x: 0, y: blackSphereY }, 'transitionToBlackSphere')
+    .add('changeSphereSection')
+    // .to('.black-sphere-container', { duration: 3, y: '-100%', x: '-150%', scale: .6 }, 'changeSphereSection')
+    .to('.planet-scene', { duration: 3, x: planetSceneX, y: planetSceneY, scale: planetSceneScale }, 'changeSphereSection')
+    .to('.planet-scene', { duration: .001, delay: 1, filter: 'brightness(75%) hue-rotate(0deg)' }, 'changeSphereSection')
+    .to('.section-black-sphere', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
+    .to('.section-plane', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
+    .to('.section-red-sphere', { duration: 2, autoAlpha: 1 }, 'changeSphereSection')
+    // .to('.red-sphere', { duration: 3, x: 0, y: 0 }, 'changeSphereSection')
+    .to('.top-navigation .logo', { duration: .001, delay: 1.5, filter: 'brightness(100%)' }, 'changeSphereSection')
+    .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid rgba(6, 177, 229, 0.28)' }, 'changeSphereSection')
+    // .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: 'rgba(254, 254, 254, 0.3)' }, 'changeSphereSection')
+    .to('.section-red-sphere .plane', { duration: 3, x: '135vw', y: '110%', scale: .8 })
+    .to('.section-red-sphere .plane', { duration: 1, rotate: '160deg' })
+    .to('.section-red-sphere .plane', { duration: 3, x: '-30vw', y: '200%' })
+} else {
+    scrollTimeline
+    .to('.section-plane', { duration: 2, x: sectionPlaneX }, 0)
+    .to('.section-header', { duration: 1.8, opacity: 0, x: '-50%' }, 0)
+    .to('.section-plane .title .rotating', { duration: 1, delay: .75, opacity: 1 }, 0)
+    .to('.top-navigation .logo', { duration: .001, delay: .5, filter: 'brightness(70%)' }, 0)
+    .add('transitionToPlaneSection')
+    .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid #101010' }, 'transitionToPlaneSection')
+    // .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: '#101010' }, 'transitionToPlaneSection')
+    .to('.section-plane .big-triangle', { duration: 2, x: '15%' }, 'transitionToPlaneSection')
+    .to('.section-plane .background-white', { duration: 1, opacity: 1 }, 'transitionToPlaneSection')
+    .to('.section-plane .title .ips', { duration: 1, delay: .1, opacity: 1 }, 'transitionToPlaneSection')
+    .to('.section-plane .title', { duration: 1.6, x: sectionPlaneTitleX }, 'transitionToPlaneSection')
+    .add('transitionToBlackSphere')
+    .to('.section-plane .big-triangle', { duration: .1, autoAlpha: 0 }, 'transitionToBlackSphere')
+    .to('.section-plane .title-container', { duration: 2.5, x: '-120%' }, 'transitionToBlackSphere')
+    .to('.section-black-sphere', { duration: 2, delay: .5, autoAlpha: 1 }, 'transitionToBlackSphere')
+    .from('.section-black-sphere .info-block', { duration: 1.25, delay: .5, x: '50%' }, 'transitionToBlackSphere')
+    .from('.planet-scene', { duration: 2, x: '50%', y: '-30%' }, 'transitionToBlackSphere')
+    // .to('.black-sphere', { duration: 2, x: 0, y: blackSphereY }, 'transitionToBlackSphere')
+    .add('changeSphereSection')
+    // .to('.black-sphere-container', { duration: 3, y: '-100%', x: '-30%', scale: .6 }, 'changeSphereSection')
+    // .to('.planet-scene', { duration: 3, y: '-26%', x: '-22%', scale: 1.2 }, 'changeSphereSection')
+    .to('.planet-scene', { duration: 3, x: planetSceneX, y: planetSceneY, scale: planetSceneScale }, 'changeSphereSection')
+    .to('.planet-scene', { duration: .001, delay: 1, filter: 'brightness(75%) hue-rotate(0deg)' }, 'changeSphereSection')
+    .to('.section-black-sphere', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
+    .to('.section-black-sphere .info-block', { duration: 3, x: '-100%' }, 'changeSphereSection')
+    .to('.section-plane', { duration: 3, autoAlpha: 0 }, 'changeSphereSection')
+    .to('.section-red-sphere', { duration: 2, autoAlpha: 1 }, 'changeSphereSection')
+    // .to('.red-sphere', { duration: 3, x: 0, y: 0 }, 'changeSphereSection')
+    .to('.top-navigation .logo', { duration: .001, delay: 1.5, filter: 'brightness(100%)' }, 'changeSphereSection')
+    .to('.top-navigation .gigabytes-container', { duration: 1, border: '1px solid rgba(6, 177, 229, 0.28)' }, 'changeSphereSection')
+    // .to('.top-navigation .gigabytes-container .grey', { duration: 1, color: 'rgba(254, 254, 254, 0.3)' }, 'changeSphereSection')
+}
 
 
 if (window.outerWidth >= 850) {
