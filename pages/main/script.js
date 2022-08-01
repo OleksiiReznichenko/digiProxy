@@ -122,20 +122,20 @@ sectionEternal.addEventListener('mousemove', (e) => {
 let rotationIndicator = false;
 let prevProgress = 0;
 // let scrollTimelineEnd = 'top -450%';
-let scrollTimelineEnd = '120% 50%';
+let scrollTimelineEnd = '420% 50%';
 
 if (window.outerWidth < 850 && window.outerHeight > 600) {
     // scrollTimelineEnd = 'top -300%';
-    scrollTimelineEnd = '100% 50%';
+    scrollTimelineEnd = '280% 50%';
 }
 
 const scrollTimeline = gsap.timeline({
     scrollTrigger: {
-        trigger: '.main-page',
+        trigger: '.header-container',
         start: 'top 0%',
         end: scrollTimelineEnd,
         scrub: 1,
-        pin: '.main-page',
+        pin: '.header-container',
         anticipatePin: 1,
         onUpdate: (self) => {
             if (isTouchDevice()) return;
@@ -154,39 +154,6 @@ const scrollTimeline = gsap.timeline({
         }
     }
 });
-
-// let scrollTimelineEnd = '420% 50%';
-
-// if (window.outerWidth < 850 && window.outerHeight > 600) {
-//     // scrollTimelineEnd = 'top -300%';
-//     scrollTimelineEnd = '280% 50%';
-// }
-
-// const scrollTimeline = gsap.timeline({
-//     scrollTrigger: {
-//         trigger: '.header-container',
-//         start: 'top 0%',
-//         end: scrollTimelineEnd,
-//         scrub: 1,
-//         pin: '.header-container',
-//         anticipatePin: 1,
-//         onUpdate: (self) => {
-//             if (isTouchDevice()) return;
-//             // console.log(self.progress);
-
-//             if (self.progress > 0.2) {
-//                 rotationIndicator = true;
-
-//                 // if (prevProgress <= 0.2) {
-//                 //     requestAnimationFrame(animate);
-//                 // }
-//             } else {
-//                 rotationIndicator = false;
-//             }
-//             prevProgress = self.progress;
-//         }
-//     }
-// });
 
 let sectionPlaneX = 0;
 let blackSphereY = '38rem';
