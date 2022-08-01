@@ -26,16 +26,10 @@ addToPercent();
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // REsIZE
 
-// const isTouchDevice = () => {  
-//     return (('ontouchstart' in window) ||  
-//       (navigator.maxTouchPoints > 0) ||  
-//       (navigator.msMaxTouchPoints > 0));  
-// };
-
 // CHANGE BASE 100VH HEIGHT
 const doc = document.documentElement;
 if (isTouchDevice()) {
-    doc.style.setProperty('--app-height-static', `${window.innerHeight * 1.05}px`);
+    doc.style.setProperty('--app-height-static', `${window.innerHeight}px`);
 }
 
 const initialWindowWidth = window.outerWidth;
@@ -165,19 +159,19 @@ if (window.outerWidth < 850) {
     planetSceneX = '-9%';
     planetSceneY = '-14%';
 
-    if (window.outerHeight >= 850 && window.outerWidth > 600) {
+    if (window.outerWidth >= 850 && window.outerHeight > 600) {
         planetSceneScale = 1.3;
     }
 
-    if (window.outerHeight < 850 && window.outerWidth > 600) {
+    if (window.outerWidth < 850 && window.outerHeight > 600) {
         planetSceneScale = 1;
         planetSceneX = '-20%';
         planetSceneY = '-23%';
     }
 
-    if (window.outerHeight < 600 && window.outerWidth > 600) {
-        planetSceneScale = .9;
-        planetSceneX = '-30%';
+    if (window.outerWidth < 600 && window.outerHeight > 600) {
+        planetSceneScale = 1;
+        planetSceneX = '-18%';
         planetSceneY = '-21%';
     }
 }
@@ -409,14 +403,14 @@ const modelScailing = () => {
     }
     
     if (window.outerWidth < 850 && window.outerHeight > 1000) {
-        planetModel.scale.set(.45, .45, .45);
+        planetModel.scale.set(.55, .55, .55);
     }
     
     if (window.outerWidth < 650) {
         planetModel.scale.set(.5, .5, .5);
     }
     
-    if (window.outerWidth < 450) {
-        planetModel.scale.set(.4, .4, .4);
-    }
+    // if (window.outerWidth < 450) {
+    //     planetModel.scale.set(.4, .4, .4);
+    // }
 }

@@ -708,7 +708,7 @@ html {
   left: 0;
   z-index: 1000;
   width: 120%;
-  height: var(--app-height-static); }
+  height: calc(var(--app-height-static) * 1.5); }
 
 .main-page .plane {
   position: absolute;
@@ -1161,7 +1161,7 @@ html {
   @media only screen and (max-height: 450px) {
     .main-page .section-eternal {
       min-height: 450px; } }
-  @media only screen and (max-width: 850px) and (max-height: 600px) {
+  @media only screen and (max-width: 850px) and (max-height: 600px) and (min-width: 600px) {
     .main-page .section-eternal {
       margin-top: -65vh; } }
   .main-page .section-eternal .content {
