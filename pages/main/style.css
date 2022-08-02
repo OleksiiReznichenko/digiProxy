@@ -870,20 +870,23 @@ html {
         position: relative;
         z-index: 500;
         width: 100%; }
-      .main-page .section-header .content .image-composition .coins-left {
+      .main-page .section-header .content .image-composition .coins-left-container {
         position: absolute;
         top: 28%;
         left: -9%;
         z-index: 100;
         width: 13rem;
         animation: fromBottomToTop 2.75s ease-in-out infinite; }
-      .main-page .section-header .content .image-composition .coins-right {
+      .main-page .section-header .content .image-composition .coins-right-container {
         position: absolute;
         top: 18%;
         right: -20%;
         z-index: 1000;
         width: 19rem;
         animation: fromTopToBottom 2.75s ease-in-out infinite; }
+      .main-page .section-header .content .image-composition .coins {
+        display: block;
+        width: 100%; }
 
 .main-page .section-plane {
   position: absolute;

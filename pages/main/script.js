@@ -25,13 +25,6 @@ addToPercent();
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // REsIZE
-
-// CHANGE BASE 100VH HEIGHT
-const doc = document.documentElement;
-if (isTouchDevice()) {
-    doc.style.setProperty('--app-height-static', `${window.innerHeight}px`);
-}
-
 const initialWindowWidth = window.outerWidth;
 
 window.addEventListener('resize', () => {

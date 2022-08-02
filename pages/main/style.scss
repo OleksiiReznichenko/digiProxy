@@ -292,7 +292,7 @@ html {
                     width: 100%;
                 }
 
-                .coins-left {
+                .coins-left-container {
                     position: absolute;
                     top: 28%;
                     left: -9%;
@@ -301,13 +301,18 @@ html {
                     animation: fromBottomToTop 2.75s ease-in-out infinite;
                 }
 
-                .coins-right {
+                .coins-right-container {
                     position: absolute;
                     top: 18%;
                     right: -20%;
                     z-index: 1000;
                     width: 19rem;
                     animation: fromTopToBottom 2.75s ease-in-out infinite;
+                }
+
+                .coins {
+                    display: block;
+                    width: 100%;
                 }
             }
         }

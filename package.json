@@ -8,7 +8,7 @@
     "watch:sass:main": "node-sass pages/main/style.scss pages/main/style.css -w",
     "watch:sass:proxiesPage": "node-sass pages/dashboard/proxies/style.scss pages/dashboard/proxies/style.css -w",
     "watch:sass:adminPage": "node-sass shared/scss/adminPage.scss shared/css/adminPage.css",
-    "compress:css": "node-sass pages/dashboard/style.css pages/dashboard/style.css --output-style compressed"
+    "compress:css": "node-sass pages/main/style.css pages/main/style.css --output-style compressed"
   },
   "author": "",
   "license": "ISC",
