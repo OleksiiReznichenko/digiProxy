@@ -298,7 +298,10 @@ html {
                     left: -9%;
                     z-index: 100;
                     width: 13rem;
-                    animation: fromBottomToTop 2.75s ease-in-out infinite;
+
+                    .coins {
+                        animation: fromBottomToTop 2.75s ease-in-out infinite;
+                    }
                 }
 
                 .coins-right-container {
@@ -307,7 +310,10 @@ html {
                     right: -20%;
                     z-index: 1000;
                     width: 19rem;
-                    animation: fromTopToBottom 2.75s ease-in-out infinite;
+
+                    .coins {
+                        animation: fromTopToBottom 2.75s ease-in-out infinite;
+                    }
                 }
 
                 .coins {
