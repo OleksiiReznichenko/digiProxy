@@ -178,6 +178,10 @@ if (window.outerWidth < 600 && window.outerHeight > 600) {
     planetSceneY = '-27%';
 }
 
+if (window.outerWidth < 600) {
+    planetSceneX = '-20%';
+}
+
 if (window.outerWidth < 600 && window.outerHeight < 700) {
     planetSceneY = '-29%';
 }
@@ -439,5 +443,9 @@ const modelScailing = () => {
     
     if (window.outerWidth < 500) {
         planetModel.scale.set(.4, .4, .4);
+    }
+    
+    if (window.outerWidth < 450) {
+        planetModel.scale.set(.45, .45, .45);
     }
 }
