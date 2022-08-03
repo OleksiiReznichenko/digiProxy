@@ -817,9 +817,14 @@ html {
   z-index: 10000;
   filter: sepia(3) brightness(80%) hue-rotate(190deg) saturate(10%);
   transform: scale(1.05); }
-  @media only screen and (max-width: 650px) {
+  @media only screen and (max-width: 850px) {
     .main-page .planet-scene {
-      transform: translateY(4%) scale(1.05); } }
+      top: 20%;
+      left: 25%; } }
+  @media only screen and (max-width: 600px) {
+    .main-page .planet-scene {
+      top: 22%;
+      left: 22%; } }
 
 .main-page .section-header {
   padding-top: 8rem; }

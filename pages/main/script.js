@@ -167,15 +167,23 @@ if (window.outerWidth < 850) {
 }
 
 if (window.outerWidth < 850 && window.outerHeight > 600) {
-    planetSceneScale = 1;
+    planetSceneScale = .9;
     planetSceneX = '-20%';
     planetSceneY = '-23%';
 }
 
 if (window.outerWidth < 600 && window.outerHeight > 600) {
-    planetSceneScale = 1;
-    planetSceneX = '-18%';
-    planetSceneY = '-21%';
+    planetSceneScale = .85;
+    planetSceneX = '-20%';
+    planetSceneY = '-27%';
+}
+
+if (window.outerWidth < 600 && window.outerHeight < 700) {
+    planetSceneY = '-29%';
+}
+
+if (window.outerWidth < 500) {
+    planetSceneScale = .95;
 }
 
 if (window.outerWidth < 680) {
@@ -336,7 +344,11 @@ camera.lookAt(scene.position);
 
 // RENDERER SETUP
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-renderer.setSize(window.innerWidth, window.innerHeight);
+if (window.outerWidth >= 850) {
+    renderer.setSize(window.innerWidth, window.innerHeight);
+} else {
+    renderer.setSize(window.innerWidth * 1.2, window.innerHeight * 1.2);
+}
 renderer.setPixelRatio(window.devicePixelRatio);
 renderer.outputEncoding = THREE.sRGBEncoding;
 
@@ -398,18 +410,26 @@ const modelScailing = () => {
     }
     
     if (window.outerWidth < 850 && window.outerHeight > 650) {
-        planetModel.scale.set(.7, .7, .7);
+        planetModel.scale.set(.65, .65, .65);
     }
     
     if (window.outerWidth < 850 && window.outerHeight > 800) {
-        planetModel.scale.set(.6, .6, .6);
-    }
-    
-    if (window.outerWidth < 850 && window.outerHeight > 1000) {
         planetModel.scale.set(.55, .55, .55);
     }
     
-    // if (window.outerWidth < 450) {
-    //     planetModel.scale.set(.4, .4, .4);
-    // }
+    if (window.outerWidth < 850 && window.outerHeight > 1000) {
+        planetModel.scale.set(.5, .5, .5);
+    }
+    
+    if (window.outerWidth < 850 && window.outerHeight < 650) {
+        planetModel.scale.set(.85, .85, .85);
+    }
+    
+    if (window.outerWidth < 600) {
+        planetModel.scale.set(.5, .5, .5);
+    }
+    
+    if (window.outerWidth < 500) {
+        planetModel.scale.set(.4, .4, .4);
+    }
 }
