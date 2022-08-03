@@ -35,7 +35,7 @@ html {
     background: $color-grey-dark-background;
     z-index: 1000000;
     width: 100%;
-    height: var(--app-height-static);
+    height: 100vh;
     transition: all .3s;
     
     // display: none !important;
@@ -78,7 +78,7 @@ html {
         left: 0;
         z-index: 1000;
         width: 120%;
-        height: calc(var(--app-height-static) * 1.5);
+        height: calc(100vh * 1.5);
     }
 
     .plane {
@@ -194,7 +194,7 @@ html {
     .section {
         display: flex;
         align-items: center;
-        height: var(--app-height-static);
+        height: 100vh;
 
         @media only screen and (max-width: 850px) {
             margin-bottom: 10rem;
@@ -206,7 +206,7 @@ html {
         top: 25%;
         left: 33%;
         width: 200%;
-        height: calc(var(--app-height-static) * 2);
+        height: calc(100vh * 2);
         z-index: 10000;
         filter: sepia(3) brightness(80%) hue-rotate(190deg) saturate(10%);
         transform: scale(1.05);
@@ -221,7 +221,7 @@ html {
 
         @media only screen and (max-width: 850px) {
             height: auto;
-            min-height: var(--app-height-static);
+            min-height: 100vh;
             padding-top: 14rem;
             margin-bottom: 0 !important;
             padding-bottom: 0 !important;
@@ -329,13 +329,13 @@ html {
         top: 0;
         left: 0;
         z-index: 10000;
-        height: var(--app-height-static);
+        height: 100vh;
         width: 101%;
         transform: translateX(-130%);
         background-color: #101010;
 
         @media only screen and (max-width: 850px) {
-            height: calc(var(--app-height-static) * 1.1);
+            height: calc(100vh * 1.1);
             right: -5%;
         }
 
@@ -493,7 +493,7 @@ html {
         @media only screen and (max-width: 850px) {
             margin-bottom: 0 !important;
             padding-bottom: 0 !important;
-            height: calc(var(--app-height-static) * 1.1);
+            height: calc(100vh * 1.1);
         }
 
         .background-white {
@@ -509,11 +509,11 @@ html {
                 
                 @media only screen and (max-width: 850px) and (min-height: 600px),
                 only screen and (max-width: 600px) {
-                    transform: translateY(var(--app-height-static) * -.15);
+                    transform: translateY(100vh * -.15);
                 }
                 
                 @media only screen and (max-width: 850px) and (min-height: 800px) {
-                    transform: translateY(var(--app-height-static) * -.1);
+                    transform: translateY(100vh * -.1);
                 }
 
                 .title {
@@ -615,7 +615,7 @@ html {
             .info-block {
 
                 @media only screen and (max-width: 850px) {
-                    margin-bottom: calc(15 * (var(--app-height-static) / 100));
+                    margin-bottom: calc(15 * (100vh / 100));
                 }
 
                 @media only screen and (max-width: 850px) and (max-height: 900px) {
@@ -688,7 +688,7 @@ html {
     .section-eternal {
         justify-content: center;
         text-align: center;
-        height: var(--app-height-static);
+        height: 100vh;
         width: 100vw;
         position: relative;
         margin-bottom: 5rem;
@@ -699,7 +699,7 @@ html {
         }
 
         @media only screen and (max-width: 850px) and (max-height: 600px) and (min-width: 600px) {
-            margin-top: calc(var(--app-height-static) * -.65);
+            margin-top: calc(100vh * -.65);
         }
 
         .content {
@@ -940,7 +940,7 @@ html {
 
     .section-buy {
         display: block;
-        height: var(--app-height-static);
+        height: 100vh;
         width: 100vw;
         padding-left: 15%;
 
@@ -957,7 +957,7 @@ html {
             align-items: center;
             padding-left: 0;
             height: auto;
-            min-height: var(--app-height-static);
+            min-height: 100vh;
             margin-bottom: 0;
         }
 
