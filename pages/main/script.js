@@ -161,25 +161,21 @@ let planetSceneX = '-33%';
 let planetSceneY = '-15%';
 
 if (window.outerWidth < 850) {
-    planetSceneScale = 1.4;
-    planetSceneX = '-9%';
-    planetSceneY = '-14%';
+    planetSceneScale = .85;
+    planetSceneX = '-33%';
+    planetSceneY = '-26%';
+}
 
-    if (window.outerWidth >= 850 && window.outerHeight > 600) {
-        planetSceneScale = 1.3;
-    }
+if (window.outerWidth < 850 && window.outerHeight > 600) {
+    planetSceneScale = 1;
+    planetSceneX = '-20%';
+    planetSceneY = '-23%';
+}
 
-    if (window.outerWidth < 850 && window.outerHeight > 600) {
-        planetSceneScale = 1;
-        planetSceneX = '-20%';
-        planetSceneY = '-23%';
-    }
-
-    if (window.outerWidth < 600 && window.outerHeight > 600) {
-        planetSceneScale = 1;
-        planetSceneX = '-18%';
-        planetSceneY = '-21%';
-    }
+if (window.outerWidth < 600 && window.outerHeight > 600) {
+    planetSceneScale = 1;
+    planetSceneX = '-18%';
+    planetSceneY = '-21%';
 }
 
 if (window.outerWidth < 680) {
@@ -388,6 +384,7 @@ const animate = () => {
 
 
 const modelScailing = () => {
+
     if (window.outerWidth < 1100 && window.outerHeight > 650) {
         planetModel.scale.set(.85, .85, .85);
     }
@@ -410,10 +407,6 @@ const modelScailing = () => {
     
     if (window.outerWidth < 850 && window.outerHeight > 1000) {
         planetModel.scale.set(.55, .55, .55);
-    }
-    
-    if (window.outerWidth < 650) {
-        planetModel.scale.set(.5, .5, .5);
     }
     
     // if (window.outerWidth < 450) {

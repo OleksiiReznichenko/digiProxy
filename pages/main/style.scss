@@ -52,6 +52,12 @@ html {
     }
 }
 
+.pin-spacer {
+    @media only screen and (max-width: 850px) and (max-height: 600px) {
+        height: 2200px !important;
+    }
+}
+
 
 .main-page {
 
@@ -78,7 +84,7 @@ html {
         left: 0;
         z-index: 1000;
         width: 120%;
-        height: calc(100vh * 1.5);
+        height: 150vh;
     }
 
     .plane {
@@ -206,7 +212,7 @@ html {
         top: 25%;
         left: 33%;
         width: 200%;
-        height: calc(100vh * 2);
+        height: 200vh;
         z-index: 10000;
         filter: sepia(3) brightness(80%) hue-rotate(190deg) saturate(10%);
         transform: scale(1.05);
@@ -298,10 +304,6 @@ html {
                     left: -9%;
                     z-index: 100;
                     width: 13rem;
-
-                    .coins {
-                        // animation: fromBottomToTop 2.75s ease-in-out infinite;
-                    }
                 }
 
                 .coins-right-container {
@@ -310,10 +312,6 @@ html {
                     right: -20%;
                     z-index: 1000;
                     width: 19rem;
-
-                    .coins {
-                        // animation: fromTopToBottom 2.75s ease-in-out infinite;
-                    }
                 }
 
                 .coins {
@@ -335,7 +333,7 @@ html {
         background-color: #101010;
 
         @media only screen and (max-width: 850px) {
-            height: calc(100vh * 1.1);
+            height: 100vh;
             right: -5%;
         }
 
@@ -493,7 +491,7 @@ html {
         @media only screen and (max-width: 850px) {
             margin-bottom: 0 !important;
             padding-bottom: 0 !important;
-            height: calc(100vh * 1.1);
+            height: 110vh;
         }
 
         .background-white {
@@ -615,7 +613,7 @@ html {
             .info-block {
 
                 @media only screen and (max-width: 850px) {
-                    margin-bottom: calc(15 * (100vh / 100));
+                    margin-bottom: 15vh;
                 }
 
                 @media only screen and (max-width: 850px) and (max-height: 900px) {
@@ -699,7 +697,7 @@ html {
         }
 
         @media only screen and (max-width: 850px) and (max-height: 600px) and (min-width: 600px) {
-            margin-top: calc(100vh * -.65);
+            margin-top: 65vh;
         }
 
         .content {
@@ -1309,33 +1307,5 @@ html {
                 width: 46rem;
             }
         }
-    }
-}
-
-@keyframes fromBottomToTop {
-    0% {
-        transform: translateY(0);
-    }
-    
-    50% {
-        transform: translateY(-10rem);
-    }
-    
-    100% {
-        transform: translateY(0);
-    }
-}
-
-@keyframes fromTopToBottom {
-    0% {
-        transform: translateY(0);
-    }
-    
-    50% {
-        transform: translateY(7rem);
-    }
-    
-    100% {
-        transform: translateY(0);
     }
 }
