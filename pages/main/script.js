@@ -186,6 +186,10 @@ if (window.outerWidth < 450 && window.outerHeight > 750) {
     planetSceneY = '-24%';
 }
 
+if (window.outerWidth < 450 && window.outerHeight <= 750) {
+    planetSceneY = '-26%';
+}
+
 if (window.outerWidth < 500) {
     planetSceneScale = .95;
 }
