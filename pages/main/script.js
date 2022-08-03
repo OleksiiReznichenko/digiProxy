@@ -187,7 +187,7 @@ if (window.outerWidth < 450 && window.outerHeight > 750) {
 }
 
 if (window.outerWidth < 450 && window.outerHeight <= 750) {
-    planetSceneY = '-26%';
+    planetSceneY = '-25%';
 }
 
 if (window.outerWidth < 500) {
