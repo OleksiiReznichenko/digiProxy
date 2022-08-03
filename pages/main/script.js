@@ -25,6 +25,11 @@ addToPercent();
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // REsIZE
+
+if (isTouchDevice()) {
+    doc.style.setProperty('--app-height-static', `${window.innerHeight * 1.05}px`);
+}
+
 const initialWindowWidth = window.outerWidth;
 
 window.addEventListener('resize', () => {
