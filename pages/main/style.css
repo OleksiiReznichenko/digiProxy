@@ -876,16 +876,12 @@ html {
         left: -9%;
         z-index: 100;
         width: 13rem; }
-        .main-page .section-header .content .image-composition .coins-left-container .coins {
-          animation: fromBottomToTop 2.75s ease-in-out infinite; }
       .main-page .section-header .content .image-composition .coins-right-container {
         position: absolute;
         top: 18%;
         right: -20%;
         z-index: 1000;
         width: 19rem; }
-        .main-page .section-header .content .image-composition .coins-right-container .coins {
-          animation: fromTopToBottom 2.75s ease-in-out infinite; }
       .main-page .section-header .content .image-composition .coins {
         display: block;
         width: 100%; }
