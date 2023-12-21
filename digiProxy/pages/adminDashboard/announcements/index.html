@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <title>Announcements | Admin Dashboard</title>
+
+    <link rel="icon" href="../../../assets/favicon.png" />
+
+    <link rel="preload" href="../../../assets/fonts/Gilroy-Regular.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="../../../assets/fonts/Gilroy-SemiBold.woff" as="font" type="font/woff" crossorigin>
+    
+    <link rel="stylesheet" href="../../../shared/css/adminPage.css">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="../../../shared/js/script.js"></script>
+    <script defer src="script.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/smoothscroll/1.4.10/SmoothScroll.min.js"></script>
+</head>
+<body>
+    <div class="admin-dashboard-page announcements-page">
+        
+        <div class="popup popup-add closed">
+            <div class="popup-content">
+                <h2 class="title">ADD announcement</h2>
+                <form action="#" class="form">
+                    <div class="inputs">
+                        <div class="flex-container">
+                            <div class="input-group input-group-title">
+                                <img src="../../../assets/svg/adminUser.svg" alt="Title icon" class="icon">
+                                <input type="text" id="addTitleInput"  class="input" placeholder="Title" required>
+                            </div>
+                            <div class="desktop input-group input-group-long input-group-description">
+                                <img src="../../../assets/svg/message.svg" alt="Description icon" class="icon">
+                                <input type="text" id="addDescriptionInput"  class="input" placeholder="Description" required>
+                            </div>
+                            <div class="mobile input-group input-group-long input-group-description textarea-group">
+                                <img src="../../../assets/svg/message.svg" alt="Description icon" class="icon">
+                                <textarea id="addDescriptionTextarea"  class="input textarea" placeholder="Description" cols="30" rows="1" wrap="soft" required></textarea>
+                            </div>
+                        </div>
+                        <div class="flex-container">
+                            <div class="input-group input-group-start-date">
+                                <img src="../../../assets/svg/date.svg" alt="Start date icon" class="icon">
+                                <input type="text" id="addStartDateInput"  class="input" placeholder="Start date" required>
+                            </div>
+                            <div class="input-group input-group-end-date">
+                                <img src="../../../assets/svg/date.svg" alt="End date icon" class="icon">
+                                <input type="text" id="addEndDateInput"  class="input" placeholder="End date" required>
+                            </div>
+                            <div class="input-group input-group-image">
+                                <input type="file" accept=".jpg, .jpeg, .png" id="addImageInput"  class="input">
+                                <button class="btn-transparent button-add-image">Add image</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="preview-container">
+                        <span class="subtitle">Preview</span>
+                        <div class="announcement">
+                            <div class="announcement-info">
+                                <h3 class="announcement-title">Flash Sale</h3>
+                                <p class="announcement-description">20% discount using code 20OFF</p>
+                            </div>
+                            <img src="../../../assets/img/coinsBanner.png" alt="Default coins" class="default-image">
+                        </div>
+                    </div>
+                    <div class="button-image-container hidden">
+                        <button class="button-image-to-default">Set image to default</button>
+                    </div>
+                    <div class="flex-container buttons">
+                        <button class="btn-primary button-add">Add</button>
+                        <button class="btn-transparent button-back">Back</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="popup popup-change closed">
+            <div class="popup-content">
+                <h2 class="title">Change announcement</h2>
+                <form action="#" class="form">
+                    <div class="inputs">
+                        <div class="flex-container">
+                            <div class="input-group input-group-title">
+                                <img src="../../../assets/svg/adminUser.svg" alt="Title icon" class="icon">
+                                <input type="text" id="changeTitleInput"  class="input" placeholder="Title" required>
+                            </div>
+                            <div class="desktop input-group input-group-long input-group-description">
+                                <img src="../../../assets/svg/message.svg" alt="Description icon" class="icon">
+                                <input type="text" id="changeDescriptionInput"  class="input" placeholder="Description" required>
+                            </div>
+                            <div class="mobile input-group input-group-long input-group-description textarea-group">
+                                <img src="../../../assets/svg/message.svg" alt="Description icon" class="icon">
+                                <textarea id="changeDescriptionTextarea"  class="input textarea" placeholder="Description" cols="30" rows="1" wrap="soft" required></textarea>
+                            </div>
+                        </div>
+                        <div class="flex-container">
+                            <div class="input-group input-group-start-date">
+                                <img src="../../../assets/svg/date.svg" alt="Start date icon" class="icon">
+                                <input type="text" id="changeStartDateInput"  class="input" placeholder="Start date" required>
+                            </div>
+                            <div class="input-group input-group-end-date">
+                                <img src="../../../assets/svg/date.svg" alt="End date icon" class="icon">
+                                <input type="text" id="changeEndDateInput"  class="input" placeholder="End date" required>
+                            </div>
+                            <div class="input-group input-group-image">
+                                <input type="file" accept=".jpg, .jpeg, .png" id="changeImageInput"  class="input">
+                                <button class="btn-transparent button-add-image">Add image</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="preview-container">
+                        <span class="subtitle">Preview</span>
+                        <div class="announcement">
+                            <div class="announcement-info">
+                                <h3 class="announcement-title">Flash Sale</h3>
+                                <p class="announcement-description">20% discount using code 20OFF</p>
+                            </div>
+                            <img src="../../../assets/img/coinsBanner.png" alt="Default coins" class="default-image">
+                        </div>
+                    </div>
+                    <div class="button-image-container hidden">
+                        <button class="button-image-to-default">Set image to default</button>
+                    </div>
+                    <div class="flex-container buttons">
+                        <button class="btn-primary button-change">Change</button>
+                        <button class="btn-transparent button-back">Back</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="mobile top-navigation">
+            <img src="../../../assets/svg/logo.svg" alt="Logo" class="logo">
+            <a href="../../navigationMenu/index.html" class="menu-button" id="menu-opener">
+                <img src="../../../assets/svg/navigationUser.svg" alt="User icon" class="icon not-active">
+                <img src="../../../assets/svg/crossWhite.svg" alt="Cross icon" class="icon active">
+            </a>
+        </div>
+        <div class="sidebar">
+            <img src="../../../assets/svg/adminPanel.svg" alt="Admin panel title" class="desktop admin-panel-title">
+            <div class="content">
+                <h1 class="desktop big-title title-settings">Settings</h1>
+                <div class="mobile title-container">
+                    <h1 class="big-title title-page">Announcements</h1>
+                    <button class="btn-primary button-add button-add-announcement">add</button>
+                </div>
+                <div class="navigation">
+                    <a href="../payments/index.html" class="navigation-item">
+                        <img src="../../../assets/svg/mail.svg" alt="Payments icon" class="icon">
+                        <span>Payments</span>
+                        <a href="../users/index.html" class="navigation-item">
+                            <img src="../../../assets/svg/adminUser.svg" alt="Users icon" class="icon">
+                            <span>Users</span>
+                        </a>
+                    </a>
+                    <a href="../coupons/index.html" class="navigation-item">
+                        <img src="../../../assets/svg/coupons.svg" alt="Coupons icon" class="icon">
+                        <span>Coupons</span>
+                    </a>
+                    <span class="navigation-item active">
+                        <img src="../../../assets/svg/announcements.svg" alt="Announcements icon" class="icon">
+                        <span>Announcements</span>
+                    </span>
+                    <a href="../../../index.html" class="navigation-item logout-item">
+                        <img src="../../../assets/svg/logout.svg" alt="Log out icon" class="icon">
+                        <span>Log out</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="header">
+                <div class="desktop title-container">
+                    <h1 class="big-title title-page">Announcements</h1>
+                    <button class="btn-primary button-add button-add-announcement">add</button>
+                </div>
+                <div class="search-container">
+                    <img src="../../../assets/svg/search.svg" alt="Search icon" class="search-icon">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search">
+                </div>
+            </div>
+            <div class="info-table">
+                <div class="desktop line title-line">
+                    <div class="left">
+                        <span class="column column-one">ID</span>
+                        <span class="column column-two">Title</span>
+                        <span class="column column-three">Description</span>
+                        <span class="column column-four">START DATE</span>
+                        <span class="column column-five">END DATE</span>
+                    </div>
+                    <span class="right column">Edit</span>
+                </div>
+
+                <div class="info-lines">
+                    <div class="line info-line three-mobile-inner-lines">
+                        <div class="desktop left">
+                            <span class="column column-one id">64</span>
+                            <span class="column column-two title">FLASH SALE</span>
+                            <span class="column column-three description">20% discount using code 20OFF 20% discount using code 20OFF 20% discount using code 20OFF</span>
+                            <span class="column column-four start-date">03.07.22</span>
+                            <span class="column column-five end-date">10.07.22</span>
+                        </div>
+
+                        <div class="mobile mobile-line first-line">
+                            <div class="mobile-column id">
+                                <span class="subtitle">ID:</span>
+                                <span class="text">604</span>
+                            </div>
+                        </div>
+                        <div class="mobile mobile-line second-line">
+                            <div class="mobile-column description">
+                                <span class="subtitle">Description</span>
+                                <span class="text">20% discount using code 20OFF 20% discount using code 20OFF 20% discount using code 20OFF</span>
+                            </div>
+                        </div>
+                        <div class="mobile mobile-line three-line">
+                            <div class="mobile-column start-date">
+                                <span class="subtitle">START DATE</span>
+                                <span class="text">03.07.22</span>
+                            </div>
+                            <div class="mobile-column end-date">
+                                <span class="subtitle">END DATE</span>
+                                <span class="text">10.07.22</span>
+                            </div>
+                            <div class="mobile-column title">
+                                <span class="subtitle">Title</span>
+                                <span class="text">FLASH SALE</span>
+                            </div>
+                        </div>
+                        <span class="right column column-seven edit-buttons">
+                            <button class="button-edit">
+                                <img src="../../../assets/svg/penBlue.svg" alt="Pen" class="icon">
+                            </button>
+                            <button class="button-delete">
+                                <img src="../../../assets/svg/crossBlue.svg" alt="Cross" class="icon">
+                            </button>
+                        </span>
+                    </div>
+                    
+                    <div class="line info-line three-mobile-inner-lines">
+                        <div class="desktop left">
+                            <span class="column column-one id">444</span>
+                            <span class="column column-two title">BIG SALE</span>
+                            <span class="column column-three description">50% discount</span>
+                            <span class="column column-four start-date">03.08.22</span>
+                            <span class="column column-five end-date">12.09.22</span>
+                        </div>
+
+                        <div class="mobile mobile-line first-line">
+                            <div class="mobile-column id">
+                                <span class="subtitle">ID:</span>
+                                <span class="text">444</span>
+                            </div>
+                        </div>
+                        <div class="mobile mobile-line second-line">
+                            <div class="mobile-column description">
+                                <span class="subtitle">Description</span>
+                                <span class="text">50% discount</span>
+                            </div>
+                        </div>
+                        <div class="mobile mobile-line three-line">
+                            <div class="mobile-column start-date">
+                                <span class="subtitle">END DATE</span>
+                                <span class="text">03.08.22</span>
+                            </div>
+                            <div class="mobile-column end-date">
+                                <span class="subtitle">END DATE</span>
+                                <span class="text">12.09.22</span>
+                            </div>
+                            <div class="mobile-column title">
+                                <span class="subtitle">Title</span>
+                                <span class="text">BIG SALE</span>
+                            </div>
+                        </div>
+                        <span class="right column column-seven edit-buttons">
+                            <button class="button-edit">
+                                <img src="../../../assets/svg/penBlue.svg" alt="Pen" class="icon">
+                            </button>
+                            <button class="button-delete">
+                                <img src="../../../assets/svg/crossBlue.svg" alt="Cross" class="icon">
+                            </button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

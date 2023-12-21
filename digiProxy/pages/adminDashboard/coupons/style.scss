@@ -1,0 +1,115 @@
+@import "../../../shared/scss/abstracts/variables";
+@import "../../../shared/scss/abstracts/mixins";
+
+.coupons-page {
+    .info-table {
+
+
+        .line {
+    
+            .left {
+                width: 65%;
+                
+                @media only screen and (max-width: 1200px) {
+                    width: 80%;
+                }
+            }
+    
+            .right {
+                width: 35%;
+                
+                @media only screen and (max-width: 1200px) {
+                    width: 20%;
+                }
+                
+                @media only screen and (max-width: 850px) {
+                    width: 100%;
+                }
+            }
+        }
+    
+        .info-line {
+            white-space: nowrap;
+    
+            .second-line {
+                margin-bottom: 0 !important;
+            }
+        }
+    
+        .column-one {
+            width: 12%;
+        }
+    
+        .column-two {
+            width: 30%;
+        }
+    
+        .column-three {
+            width: 32%;
+        }
+    
+        .column-four {
+            width: 28%;
+        }
+    }
+    
+    .popup {
+    
+        .input-group-title {
+
+            .input {
+                padding-left: 5.25rem;
+
+                @media only screen and (max-width: 850px) {
+                    padding-left: 6.5rem;
+                }
+            }
+            
+            .icon {
+                width: 1.35rem !important;
+
+                @media only screen and (max-width: 850px) {
+                    width: 1.85rem !important;
+                }
+            }
+        }
+        
+        .input-group-discount {
+
+            .input {
+                padding-left: 5.75rem;
+
+                @media only screen and (max-width: 850px) {
+                    padding-left: 7rem;
+                }
+            }
+            
+            .icon {
+                width: 1.75rem !important;
+
+                @media only screen and (max-width: 850px) {
+                    width: 2.25rem !important;
+                }
+            }
+        }
+        
+        .input-group-limit {
+
+            .input {
+                padding-left: 6.25rem;
+
+                @media only screen and (max-width: 850px) {
+                    padding-left: 7.5rem;
+                }
+            }
+            
+            .icon {
+                width: 2.25rem !important;
+
+                @media only screen and (max-width: 850px) {
+                    width: 2.75rem !important;
+                }
+            }
+        }
+    }
+}

@@ -30,10 +30,10 @@ if (isTouchDevice()) {
     document.documentElement.style.setProperty('--app-height-static', `${window.innerHeight * 1.05}px`);
 }
 
-const initialWindowWidth = window.outerWidth;
+const initialWindowWidth = window.innerWidth;
 
 window.addEventListener('resize', () => {
-    const newWindowWidth = Math.abs(initialWindowWidth - window.outerWidth);
+    const newWindowWidth = Math.abs(initialWindowWidth - window.innerWidth);
     if (newWindowWidth < 100) return;
     location.reload();
 })
@@ -121,7 +121,7 @@ let prevProgress = 0;
 // let scrollTimelineEnd = '420% 50%';
 let scrollTimelineEnd = '420% 50%';
 
-if (window.outerWidth < 850 && window.outerHeight > 600 || isTouchDevice()) {
+if (window.innerWidth < 850 && window.innerHeight > 600 || isTouchDevice()) {
     // scrollTimelineEnd = 'top -300%';
     // scrollTimelineEnd = '280% 50%';
     scrollTimelineEnd = 'top -2000px';
@@ -160,54 +160,54 @@ let planetSceneScale = .85;
 let planetSceneX = '-33%';
 let planetSceneY = '-15%';
 
-if (window.outerWidth < 850) {
+if (window.innerWidth < 850) {
     planetSceneScale = .85;
     planetSceneX = '-33%';
     planetSceneY = '-26%';
 }
 
-if (window.outerWidth < 850 && window.outerHeight > 600) {
+if (window.innerWidth < 850 && window.innerHeight > 600) {
     planetSceneScale = .9;
     planetSceneX = '-20%';
     planetSceneY = '-23%';
 }
 
-if (window.outerWidth < 600 && window.outerHeight > 600) {
+if (window.innerWidth < 600 && window.innerHeight > 600) {
     planetSceneScale = .85;
     planetSceneX = '-20%';
     planetSceneY = '-27%';
 }
 
-if (window.outerWidth < 600) {
+if (window.innerWidth < 600) {
     planetSceneX = '-20%';
 }
 
-if (window.outerWidth < 600 && window.outerHeight < 700) {
+if (window.innerWidth < 600 && window.innerHeight < 700) {
     planetSceneY = '-29%';
 }
 
-if (window.outerWidth < 450 && window.outerHeight > 750) {
+if (window.innerWidth < 450 && window.innerHeight > 750) {
     planetSceneY = '-24%';
 }
 
-if (window.outerWidth < 450 && window.outerHeight <= 750) {
+if (window.innerWidth < 450 && window.innerHeight <= 750) {
     planetSceneY = '-25%';
 }
 
-if (window.outerWidth < 500) {
+if (window.innerWidth < 500) {
     planetSceneScale = .95;
 }
 
-if (window.outerWidth < 680) {
+if (window.innerWidth < 680) {
     blackSphereY = '44rem';
 }
 
-if (window.outerWidth < 600) {
+if (window.innerWidth < 600) {
     sectionPlaneX = '-13%';
     sectionPlaneTitleX = '0';
 }
 
-if (window.outerWidth > 850) {
+if (window.innerWidth > 850) {
     scrollTimeline
     .to('.section-plane', { duration: 2, x: sectionPlaneX }, 0)
     .to('.section-header', { duration: 1.8, opacity: 0, x: '-50%' }, 0)
@@ -277,7 +277,7 @@ if (window.outerWidth > 850) {
 }
 
 
-if (window.outerWidth >= 850) {
+if (window.innerWidth >= 850) {
     const socialsPlaneTimeline = gsap.timeline({
         scrollTrigger: {
             trigger: '.section-socials',
@@ -356,7 +356,7 @@ camera.lookAt(scene.position);
 
 // RENDERER SETUP
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-if (window.outerWidth >= 850) {
+if (window.innerWidth >= 850) {
     renderer.setSize(window.innerWidth, window.innerHeight);
 } else {
     renderer.setSize(window.innerWidth * 1.2, window.innerHeight * 1.2);
@@ -409,43 +409,43 @@ const animate = () => {
 
 const modelScailing = () => {
 
-    if (window.outerWidth < 1100 && window.outerHeight > 650) {
+    if (window.innerWidth < 1100 && window.innerHeight > 650) {
         planetModel.scale.set(.85, .85, .85);
     }
     
-    if (window.outerWidth < 1100 && window.outerHeight > 800) {
+    if (window.innerWidth < 1100 && window.innerHeight > 800) {
         planetModel.scale.set(.7, .7, .7);
     }
     
-    if (window.outerWidth < 1100 && window.outerHeight > 1000) {
+    if (window.innerWidth < 1100 && window.innerHeight > 1000) {
         planetModel.scale.set(.55, .55, .55);
     }
     
-    if (window.outerWidth < 850 && window.outerHeight > 650) {
+    if (window.innerWidth < 850 && window.innerHeight > 650) {
         planetModel.scale.set(.65, .65, .65);
     }
     
-    if (window.outerWidth < 850 && window.outerHeight > 800) {
+    if (window.innerWidth < 850 && window.innerHeight > 800) {
         planetModel.scale.set(.55, .55, .55);
     }
     
-    if (window.outerWidth < 850 && window.outerHeight > 1000) {
+    if (window.innerWidth < 850 && window.innerHeight > 1000) {
         planetModel.scale.set(.5, .5, .5);
     }
     
-    if (window.outerWidth < 850 && window.outerHeight < 650) {
+    if (window.innerWidth < 850 && window.innerHeight < 650) {
         planetModel.scale.set(.85, .85, .85);
     }
     
-    if (window.outerWidth < 600) {
+    if (window.innerWidth < 600) {
         planetModel.scale.set(.5, .5, .5);
     }
     
-    if (window.outerWidth < 500) {
+    if (window.innerWidth < 500) {
         planetModel.scale.set(.4, .4, .4);
     }
     
-    if (window.outerWidth < 450) {
+    if (window.innerWidth < 450) {
         planetModel.scale.set(.45, .45, .45);
     }
 }
