@@ -1,10 +1,12 @@
 # Digi Proxy
 
-A residential proxy service website with a scroll-driven landing page, an animated 3D planet, a customer dashboard and an admin panel, built with HTML, JavaScript, SCSS, GSAP and Three.js.
+A residential proxy service website featuring a scroll-driven landing page, an animated 3D planet, a customer dashboard and an admin panel.
 
-I built the frontend of this commercial project in 2022. The most challenging part was the landing page: a long pinned GSAP timeline that moves between scenes while scrubbing the animation of a Three.js planet model, with separate animation values for desktop, laptop and mobile. I also built the customer dashboard with its custom controls and the admin pages.
+**Live demo:** https://digiproxy.oleksiireznichenko.com
 
-I've recently restored the project for my portfolio. The original pages, styles and animations are preserved, the unavailable backend is replaced with a local simulation, and broken links, resizing and keyboard access are fixed.
+I built the frontend of this commercial project in 2022. One of the most challenging parts was combining GSAP scroll-driven animations with an animated Three.js model, coordinating transitions between scenes across different screen sizes. I also developed the customer dashboard, custom interface controls and administration pages.
+
+I've recently restored the project for my portfolio, preserving the original design and animations while replacing unavailable backend functionality with an interactive local simulation.
 
 ## Tech stack
 
@@ -17,27 +19,30 @@ I've recently restored the project for my portfolio. The original pages, styles 
 
 ## Features
 
-- Pinned scroll scenes with mouse parallax and floating elements
-- Animated 3D planet whose model animation is controlled by scrolling
-- Customer dashboard with an animated traffic balance and coupons
-- Simulated checkout with success, decline and transaction history
-- Illustrative proxy list generator with copy and download
-- Admin panel for users, payments, coupons and announcements
-- Shared demo data between the customer and admin pages
-- Responsive layouts for desktop, laptop and mobile
-- Automated tests for the simulated business logic
+- Scroll-driven animations, pinned sections and mouse parallax
+- Animated 3D planet controlled by scroll position
+- Customer dashboard with traffic management and pricing controls
+- Simulated purchases, discounts and transaction history
+- Demo proxy configuration generator with copy and download
+- Admin panel for managing users, payments, coupons and announcements
+- Shared and persistent demo data between customer and admin pages
+- Responsive layouts across desktop, tablet and mobile
+- Automated tests for simulated business logic
 
 ## Explore the demo
 
-Open the **Log in** page and choose **Customer demo** or **Admin demo**. No sign-up is needed.
+Open the login page and select **Customer demo** or **Admin demo**. No registration is required.
 
-As a customer, apply the coupon `20OFF`, buy traffic and generate a proxy list. As an admin, add traffic, create a coupon or schedule an announcement, then switch to the customer demo to see the changes.
+- **Customer:** Buy traffic, apply the coupon `20OFF`, generate proxy configurations and explore the transaction history.
+- **Admin:** Manage users, adjust traffic balances, create coupons and publish announcements. Changes are reflected in the customer dashboard.
 
-**Note:** This is a frontend demonstration, not an active proxy service. Accounts, payments and proxy lists are simulated and saved only in your browser, and the generated entries use documentation IP addresses that don't connect anywhere. No passwords are stored, so logging in only checks that the account exists. Use **Reset demo** in the demo notice to restore the original data.
+All accounts, payments and proxy configurations are simulated. Demo data is stored locally in your browser and can be restored using the **Reset demo** option. Generated proxy configurations are nonfunctional examples.
 
 ## Running locally
 
-You'll need Node.js 22 or newer. The compiled CSS is included, so a basic preview runs without installing any dependencies:
+Requires Node.js 22 or newer.
+
+The compiled CSS is included, so the project can be previewed without installing dependencies:
 
 ```bash
 npm run dev
@@ -45,16 +50,25 @@ npm run dev
 
 Open http://localhost:5173 in your browser.
 
-For the steps below, install the dependencies first with `npm ci`.
+To install dependencies:
 
-To compile or watch the SCSS:
+```bash
+npm ci
+```
+
+To compile SCSS:
 
 ```bash
 npm run build:css
+```
+
+To watch for SCSS changes:
+
+```bash
 npm run watch:css
 ```
 
-To run the tests:
+To run automated tests:
 
 ```bash
 npm test
@@ -67,16 +81,8 @@ npm run build
 npm run preview
 ```
 
-The production files are generated in `dist/`, ready for static hosting such as Cloudflare Pages.
+The production output is generated in `dist/` and can be deployed to static hosting platforms such as Cloudflare Pages.
 
 ## Project status
 
-This is an older client project that I've restored with AI-assisted development. The original services are no longer available, so the restored version focuses on my frontend work: scroll animations, 3D graphics and custom interface controls. The 3D model is a 13 MB download on the first visit.
-
-## Credits
-
-- Design by Heavens.pro
-- [GSAP](https://gsap.com) 3.10.4 by GreenSock, under its standard license
-- [Three.js](https://threejs.org) r138, MIT license
-- [SmoothScroll](https://github.com/gblazex/smoothscroll-for-websites) 1.4.10 by Balazs Galambosi, MIT license
-- Gilroy typeface by Radomir Tinkov, from the original project files
+Originally developed as a commercial frontend project in 2022 and later restored with AI-assisted development. The original backend is no longer available, so the current version is a standalone frontend demonstration without real authentication, payment processing or proxy services.
