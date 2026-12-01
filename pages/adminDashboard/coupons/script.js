@@ -1,65 +1,93 @@
-const addCouponButtons = Array.from(document.querySelectorAll('.button-add-coupon'));
-const infoLines = Array.from(document.querySelectorAll('.info-line'));
-const searchInput = document.getElementById('searchInput');
-const infoLinesContainer = document.querySelector('.info-lines');
-const changeCouponInput = document.getElementById('changeCouponInput');
-const changeDiscountInput = document.getElementById('changeDiscountInput');
-const changeLimitInput = document.getElementById('changeLimitInput');
+const store = DigiProxyDemo.store;
 const popupAdd = document.querySelector('.popup-add');
 const popupChange = document.querySelector('.popup-change');
+const addCouponForm = document.getElementById('addCouponForm');
+const changeCouponForm = document.getElementById('changeCouponForm');
 
-searchInput.addEventListener('input', () => {
-    const search = searchInput.value.toLowerCase();
+const formFields = (prefix) => ({
+    code: document.getElementById(`${prefix}CouponInput`),
+    discount: document.getElementById(`${prefix}DiscountInput`),
+    limit: document.getElementById(`${prefix}LimitInput`),
+});
+const addFields = formFields('add');
+const changeFields = formFields('change');
 
-    infoLines.forEach(el => {
-        const id = el.querySelector('.column.id').textContent.toLowerCase();
-        const coupon = el.querySelector('.column.coupon').textContent.toLowerCase();
-        const percentFlat = el.querySelector('.column.percent-flat').textContent.toLowerCase();
-        const limit = el.querySelector('.column.limit').textContent.toLowerCase();
+const coupons = () => store.load().coupons.sort((a, b) => b.id - a.id);
 
-        if (!id.includes(search) && !coupon.includes(search) && !percentFlat.includes(search) && 
-         !limit.includes(search)) {
-            el.classList.add('hidden');
-        } else {
-            if (!el.classList.contains('hidden')) return;
-            el.classList.remove('hidden');
-        }
-    })
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// COUPONS TABLE
+const couponsTable = DigiProxyAdmin.table({
+    rowClass: 'three-mobile-inner-lines',
+    emptyText: 'No coupons match your search.',
+    records: coupons,
+    columns: [
+        { key: 'id', className: 'column-one', label: 'ID', value: (coupon) => coupon.id },
+        { key: 'coupon', className: 'column-two', label: 'Coupon', value: (coupon) => coupon.code },
+        { key: 'percent-flat', className: 'column-three', label: 'Discount', value: (coupon) => DigiProxyDemo.formatDiscount(coupon) },
+        { key: 'limit', className: 'column-four', label: 'Used / limit', value: (coupon) => `${coupon.used} / ${coupon.limit}` },
+    ],
+    mobileLines: [['percent-flat', 'limit', 'coupon']],
+    buttons: [
+        { className: 'button-edit', icon: 'penBlue.svg', label: (coupon) => `Edit coupon ${coupon.code}` },
+        { className: 'button-delete', icon: 'crossBlue.svg', label: (coupon) => `Remove coupon ${coupon.code}` },
+    ],
 });
 
-const togglePopup = (popup) => {
-    popup.classList.toggle('closed');
-    popup.classList.toggle('opened');
+const resetForm = (form) => () => {
+    form.reset();
+    DigiProxyUI.clearErrors(form);
 };
+const addDialog = DigiProxyAdmin.popup(popupAdd, { onClose: resetForm(addCouponForm) });
+const changeDialog = DigiProxyAdmin.popup(popupChange, { onClose: resetForm(changeCouponForm) });
+let selectedCouponId = null;
 
-addCouponButtons.forEach(button => {
-    button.addEventListener('click', () => {
-        togglePopup(popupAdd);
-    });
+document.querySelectorAll('.button-add-coupon').forEach((button) => {
+    button.addEventListener('click', () => addDialog.open(button));
 });
 
-infoLinesContainer.addEventListener('click', (event) => {
-    const target = event.target;
-    if (target.classList.contains('button-edit')) {
-        togglePopup(popupChange);
+couponsTable.container.addEventListener('click', async (event) => {
+    const button = event.target.closest('button[data-id]');
+    if (!button) return;
+    const coupon = coupons().find((item) => item.id === +button.dataset.id);
+    if (!coupon) {
+        DigiProxyUI.notify('This coupon no longer exists.', 'error');
+        couponsTable.render();
+        return;
+    }
 
-        const infoLine = target.closest('.info-line');
-        changeCouponInput.value = infoLine.querySelector('.column.coupon').textContent;
-        changeDiscountInput.value = +infoLine.querySelector('.column.percent-flat').textContent.slice(0, -1);
-        changeLimitInput.value = infoLine.querySelector('.column.limit').textContent;
+    if (button.classList.contains('button-edit')) {
+        selectedCouponId = coupon.id;
+        changeFields.code.value = coupon.code;
+        changeFields.discount.value = DigiProxyDemo.formatDiscount(coupon);
+        changeFields.limit.value = coupon.limit;
+        changeDialog.open(button);
+    } else if (button.classList.contains('button-delete')) {
+        const confirmed = await DigiProxyUI.confirm({
+            title: 'Remove coupon',
+            text: `Remove ${coupon.code}? Customers won’t be able to use it anymore. Past payments keep their discount.`,
+        });
+        if (!confirmed) return;
+        const result = store.deleteCoupon(coupon.id);
+        couponsTable.render();
+        DigiProxyUI.notify(result.ok ? 'Coupon removed.' : result.error, result.ok ? 'success' : 'error');
     }
 });
 
-popupAdd.addEventListener('click', (event) => {
-    const target = event.target.classList;
-    if (!target.contains('button-back') && !target.contains('popup-add')) return;
-    event.preventDefault();
-    togglePopup(popupAdd);
-});
+const submitCoupon = (form, fields, save, dialog, message) => {
+    DigiProxyUI.clearOnInput(form);
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        DigiProxyUI.clearErrors(form);
+        const result = save({ code: fields.code.value, discount: fields.discount.value, limit: fields.limit.value });
+        if (!result.ok) {
+            DigiProxyAdmin.showError(form, fields, result);
+            return;
+        }
+        dialog.close();
+        couponsTable.render();
+        DigiProxyUI.notify(message(result.coupon));
+    });
+};
 
-popupChange.addEventListener('click', (event) => {
-    const target = event.target.classList;
-    if (!target.contains('button-back') && !target.contains('popup-change')) return;
-    event.preventDefault();
-    togglePopup(popupChange);
-});
+submitCoupon(addCouponForm, addFields, (input) => store.addCoupon(input), addDialog, (coupon) => `Coupon ${coupon.code} added.`);
+submitCoupon(changeCouponForm, changeFields, (input) => store.updateCoupon(selectedCouponId, input), changeDialog, (coupon) => `Coupon ${coupon.code} saved.`);

@@ -3,6 +3,7 @@
 @import "../../../shared/scss/abstracts/mixins";
 @import "../../../shared/scss/base/baseSetup";
 @import "../../../shared/scss/base/typography";
+@import "../../../shared/scss/components/demo";
 
 .proxies-page {
     @include width-restriction;
@@ -96,6 +97,34 @@
             .button-back {
                 color: $color-blue;
             }
+        }
+    }
+}
+
+
+
+/* PORTFOLIO DEMO ADDITIONS */
+.proxies-container .inner-container {
+
+    .title {
+        margin-bottom: 1.25rem;
+    }
+
+    .proxies-summary {
+        color: $color-grey-light-6;
+        font-size: 1.9rem;
+        margin-bottom: 2rem;
+    }
+
+    .proxies {
+
+        .proxy {
+            overflow-wrap: anywhere;
+        }
+
+        .proxy-empty {
+            color: $color-grey-light-6;
+            font-weight: 400;
         }
     }
 }

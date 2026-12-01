@@ -615,3 +615,93 @@
         }
     }
 }
+
+/* PORTFOLIO DEMO ADDITIONS
+   Empty search results, popup notes, date pickers and announcement status. */
+.admin-dashboard-page {
+
+    .main-content .info-table {
+
+        .info-empty {
+            color: $color-grey-light-6;
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        .info-line .right button {
+            line-height: 0;
+        }
+
+        .status {
+            display: block;
+            margin-top: .35rem;
+            font-size: 1.2rem;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            color: $color-grey-light-6;
+
+            @media only screen and (max-width: 850px) {
+                font-size: 1.4rem;
+            }
+        }
+
+        .status-active {
+            color: $color-blue;
+        }
+
+        .status-scheduled {
+            color: $color-grey-light-8;
+        }
+    }
+
+    .popup {
+
+        .popup-content {
+            max-width: calc(100% - 32px);
+            max-height: calc(100vh - 32px);
+            overflow-y: auto;
+        }
+
+        .popup-note {
+            font-size: 1.5rem;
+            max-width: 72rem;
+            margin: -1rem 0 2.5rem;
+
+            @media only screen and (max-width: 850px) {
+                font-size: 1.9rem;
+                max-width: 50rem;
+                margin-top: -2rem;
+            }
+        }
+
+        .field-error {
+            margin: -1.5rem 0 2.5rem;
+        }
+
+        .popup-text:not(.popup-note) {
+            max-width: 52rem;
+        }
+
+        input[type="date"] {
+            color-scheme: dark;
+            font-weight: 400;
+            min-height: 5.3rem;
+
+            &::-webkit-calendar-picker-indicator {
+                opacity: .6;
+                cursor: pointer;
+            }
+        }
+    }
+
+    .popup-confirm .popup-content .buttons {
+
+        button {
+            padding: .75rem 4rem;
+        }
+
+        .button-back {
+            color: $color-blue;
+        }
+    }
+}

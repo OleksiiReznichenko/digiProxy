@@ -3,8 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-    <title>Digi Proxy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digi Proxy | Residential proxies</title>
+    <meta name="description" content="Digi Proxy is a restored residential proxy service frontend with scroll-driven GSAP animations, a Three.js planet and a simulated customer dashboard.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Digi Proxy | Residential proxies">
+    <meta property="og:description" content="A restored frontend portfolio project with scroll-driven animations, a 3D planet scene and a simulated dashboard.">
+    <meta name="theme-color" content="#101010">
 
     <link rel="icon" href="assets/favicon.png" />
 
@@ -13,87 +18,90 @@
 
     <link rel="preload" href="assets/fonts/Gilroy-Medium.woff" as="font" type="font/woff" crossorigin>
     <link rel="preload" href="assets/fonts/Gilroy-Bold.woff" as="font" type="font/woff" crossorigin>
-    
+
     <link rel="stylesheet" href="pages/main/style.css">
+    <script src="shared/js/vendor/SmoothScroll.js"></script>
+    <script src="shared/js/demo/data.js"></script>
+    <script src="shared/js/demo/service.js"></script>
+    <script defer src="shared/js/demo/ui.js"></script>
     <script defer src="shared/js/script.js"></script>
     <script defer src="pages/main/script.js"></script>
 
-    <script src="./shared/js/three.min.js"></script>
-    <script src="./shared/js/GLTFLoader.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.10.4/gsap.min.js" integrity="sha512-VEBjfxWUOyzl0bAwh4gdLEaQyDYPvLrZql3pw1ifgb6fhEvZl9iDDehwHZ+dsMzA0Jfww8Xt7COSZuJ/slxc4Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.10.4/ScrollTrigger.min.js" integrity="sha512-v8B8T8l8JiiJRGomPd2k+bPS98RWBLGChFMJbK1hmHiDHYq0EjdQl20LyWeIs+MGRLTWBycJGEGAjKkEtd7w5Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/smoothscroll/1.4.10/SmoothScroll.min.js"></script>
+    <script src="shared/js/vendor/three.min.js"></script>
+    <script src="shared/js/vendor/GLTFLoader.js"></script>
+    <script src="shared/js/vendor/gsap.min.js"></script>
+    <script src="shared/js/vendor/ScrollTrigger.min.js"></script>
 </head>
-<body>
-    <div class="preloader">
+<body data-demo-notice="manual">
+    <div class="preloader" role="status" aria-label="Loading">
         <div class="content">
-            <img src="./assets/img/preloaderPresent.png" alt="Present" class="image">
+            <img src="./assets/img/preloaderPresent.png" alt="" class="image">
             <strong class="percent">0%</strong>
         </div>
     </div>
     <div class="main-page">
-        
+
         <div class="header-container">
-            <nav class="top-navigation">
-                <a href="/" class="logo-link">
-                    <img src="../../assets/svg/logo.svg" alt="Logo" class="logo">
+            <nav class="top-navigation" aria-label="Main">
+                <a href="index.html" class="logo-link" aria-label="Digi Proxy home">
+                    <img src="./assets/svg/logo.svg" alt="Digi Proxy" class="logo">
                 </a>
                 <div class="right">
-                    <a href="./pages/adminDashboard/users/index.html" class="gigabytes-container">
-                        <span class="blue">Buy tariff</span>
+                    <a href="./pages/dashboard/index.html" class="gigabytes-container">
+                        <span class="blue">Buy traffic</span>
                     </a>
                 </div>
             </nav>
-            
+
             <header class="section section-header">
                 <div class="content">
                     <div class="info-block">
                         <div class="tags">
-                            <span class="tag">#Fastest</span>
+                            <span class="tag">#Fast</span>
                             <span class="tag">#Boost</span>
                             <span class="tag">#Easy</span>
                         </div>
-                        <h1 class="title">Fastest <br>and cheapest residential proxies</h1>
-                        <p class="paragraph">Experience the pinnacle of proxy services with Digi Proxy – your source for the fastest and most affordable residential proxies.</p>
+                        <h1 class="title">Fast <br>and affordable residential proxies</h1>
+                        <p class="paragraph">Rotating residential IPs, unlimited concurrent sessions and traffic that never expires.</p>
                         <div class="buttons">
                             <a href="./pages/login/index.html" class="btn-primary-saturated btn">Get started</a>
                             <a href="#priceSection" class="btn-transparent-red-saturated btn">Pricing</a>
                         </div>
                     </div>
-                    <div class="image-composition">
+                    <div class="image-composition" aria-hidden="true">
                         <div class="coins-left-container">
-                            <img src="./assets/img/laptopLeftCoins.png" alt="Coins left" class="coins coins-left">
+                            <img src="./assets/img/laptopLeftCoins.png" alt="" class="coins coins-left">
                         </div>
-                        <img src="./assets/img/laptop.png" alt="Laptop" class="laptop">
+                        <img src="./assets/img/laptop.png" alt="" class="laptop">
                         <div class="coins-right-container">
-                            <img src="./assets/img/laptopRightCoins.png" alt="Coins right" class="coins coins-right">
+                            <img src="./assets/img/laptopRightCoins.png" alt="" class="coins coins-right">
                         </div>
                     </div>
                 </div>
             </header>
-    
-            <section class="section-plane">
+
+            <section class="section-plane" aria-label="Rotating IPs">
                 <div class="background-white"></div>
-                <img src="./assets/svg/bigTriangle.svg" alt="Big triangle" class="big-triangle">
+                <img src="./assets/svg/bigTriangle.svg" alt="" class="big-triangle">
                 <div class="title-container">
-                    <h1 class="title">
+                    <h2 class="title">
                         <span class="rotating">Rotating</span>
                         <span class="ips">IPs</span>
-                    </h1>
+                    </h2>
                 </div>
             </section>
-    
+
             <section class="section section-black-sphere">
                 <div class="content">
                     <div class="info-block">
-                        <h1 class="title">
-                            Infinite 
+                        <h2 class="title">
+                            Unlimited
                             <span class="red">concurrent</span>
-                            sessions 
-                        </h1>
-                        <p class="paragraph">Pay once and forget. <br>Unlimited access for everyone</p>
+                            sessions
+                        </h2>
+                        <p class="paragraph">Pay only for traffic. <br>No limits on connections.</p>
                         <div class="buttons">
-                            <a href="#priceSection" class="btn-primary-saturated btn">Check price</a>
+                            <a href="#priceSection" class="btn-primary-saturated btn">See pricing</a>
                         </div>
                     </div>
                 </div>
@@ -101,101 +109,101 @@
                     <img src="./assets/img/sphereBlack.png" alt="Black sphere" class="black-sphere">
                 </div> -->
             </section>
-            
+
             <section class="section section-red-sphere">
                 <div class="width-restriction content">
                     <div class="info-block">
                         <div class="tags">
-                            <span class="tag">#Fastest</span>
+                            <span class="tag">#Fast</span>
                             <span class="tag">#Boost</span>
                             <span class="tag">#Easy</span>
                         </div>
-                        <h1 class="title">Stability</h1>
-                        <p class="paragraph">Our proxies will satisfy your needs 99.99% uptime. Guaranteed reliability.</p>
+                        <h2 class="title">Stability</h2>
+                        <p class="paragraph">Sticky sessions keep the same IP for up to 24 hours.</p>
                         <div class="buttons">
-                            <a href="#priceSection" class="btn-primary-saturated btn">Check price</a>
+                            <a href="#priceSection" class="btn-primary-saturated btn">See pricing</a>
                         </div>
                     </div>
                 </div>
-                <img src="./assets/img/straightPlane.png" alt="Paper plane" class="desktop plane">
+                <img src="./assets/img/straightPlane.png" alt="" class="desktop plane">
                 <!-- <div class="red-sphere-container">
                     <img src="./assets/img/sphereRed.png" alt="Red sphere" class="red-sphere">
                 </div> -->
             </section>
 
-            <div class="planet-scene"></div>
+            <div class="planet-scene" aria-hidden="true"></div>
         </div>
 
         <main class="main-content">
             <section class="section section-eternal">
                 <div class="content">
                     <div class="info">
-                        <h1 class="title">
+                        <h2 class="title">
                             <strong class="white">
                                 <span>Eternal</span>
-                                <img src="./assets/img/bag.png" alt="Bag" class="bag-medium">
+                                <img src="./assets/img/bag.png" alt="" class="bag-medium">
                             </strong>
                             <strong class="transparent">
                                 <span>traffic</span>
-                                <img src="./assets/img/bag.png" alt="Bag" class="bag-small">
-                                <img src="./assets/img/magnitola.png" alt="Magnitola" class="magnitola-small">
+                                <img src="./assets/img/bag.png" alt="" class="bag-small">
+                                <img src="./assets/img/magnitola.png" alt="" class="magnitola-small">
                             </strong>
-                        </h1>
-                        <p class="paragraph">Once bought your GBs will never expire. Use them whenever you need.</p>
+                        </h2>
+                        <p class="paragraph">Traffic you buy never expires. Use it whenever you need it.</p>
                     </div>
                 </div>
-                <img src="./assets/img/bag.png" alt="Bag" class="bag-big">
-                <img src="./assets/img/magnitola.png" alt="Magnitola" class="magnitola-big">
+                <img src="./assets/img/bag.png" alt="" class="bag-big">
+                <img src="./assets/img/magnitola.png" alt="" class="magnitola-big">
             </section>
             <section id="priceSection" class="section section-buy">
                 <div class="content">
                     <div class="info">
-                        <h1 class="title">Buy a plan, and start a proxy right now</h1>
-                        <ul class="benefits-list">
-                            <div class="flex-container">
+                        <h2 class="title">Buy traffic and set up your proxies</h2>
+                        <div class="benefits-list">
+                            <ul class="flex-container">
                                 <li class="benefit">
-                                    <img src="./assets/img/star.png" alt="Icon" class="icon">
+                                    <img src="./assets/img/star.png" alt="" class="icon">
                                     <span>Unlimited concurrent sessions</span>
                                 </li>
                                 <li class="benefit">
-                                    <img src="./assets/img/star.png" alt="Icon" class="icon">
-                                    <span>User:Pass authentication</span>
+                                    <img src="./assets/img/star.png" alt="" class="icon">
+                                    <span>Username and password access</span>
                                 </li>
-                            </div>
-                            <div class="flex-container">
+                            </ul>
+                            <ul class="flex-container">
                                 <li class="benefit">
-                                    <img src="./assets/img/star.png" alt="Icon" class="icon">
-                                    <span>For more than 1000Gb contact support</span>
-                                </li>
-                                <li class="benefit">
-                                    <img src="./assets/img/star.png" alt="Icon" class="icon">
-                                    <span>No expiration</span>
-                                </li>
-                            </div>
-                            <div class="flex-container">
-                                <li class="benefit">
-                                    <img src="./assets/img/star.png" alt="Icon" class="icon">
-                                    <span>Rotating and Sticky sessions</span>
+                                    <img src="./assets/img/star.png" alt="" class="icon">
+                                    <span>Plans from 1 GB to 500 GB</span>
                                 </li>
                                 <li class="benefit">
-                                    <img src="./assets/img/star.png" alt="Icon" class="icon">
-                                    <span>Over 15 Millions ips in our pool</span>
+                                    <img src="./assets/img/star.png" alt="" class="icon">
+                                    <span>Traffic never expires</span>
                                 </li>
-                            </div>
-                            <div class="flex-container">
+                            </ul>
+                            <ul class="flex-container">
                                 <li class="benefit">
-                                    <img src="./assets/img/star.png" alt="Icon" class="icon">
-                                    <span>HTTP and SOCKS5 protocols support</span>
+                                    <img src="./assets/img/star.png" alt="" class="icon">
+                                    <span>Rotating and sticky sessions</span>
                                 </li>
-                            </div>
-                        </ul>
+                                <li class="benefit">
+                                    <img src="./assets/img/star.png" alt="" class="icon">
+                                    <span>Up to 1,000 endpoints per list</span>
+                                </li>
+                            </ul>
+                            <ul class="flex-container">
+                                <li class="benefit">
+                                    <img src="./assets/img/star.png" alt="" class="icon">
+                                    <span>HTTP(S) and SOCKS5 support</span>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
                     <div class="buy-block">
                         <div class="block-content">
                             <div class="select" id="gigabytesSelect">
                                 <div id="gigabytesDropdownOpener" class="input-group">
                                     <input type="text" class="input" id="gigabytesInput" value="100 GB" placeholder="Gigabytes" readonly>
-                                    <img src="../../assets/svg/arrow.svg" alt="Arrow" class="arrow">
+                                    <img src="./assets/svg/arrow.svg" alt="" class="arrow">
                                 </div>
                                 <div id="gigabytesDropdown" class="options closed">
                                     <div class="option" data-value="1">1 GB</div>
@@ -213,56 +221,57 @@
                                 <span>for</span>
                                 <div class="line"></div>
                             </div>
-                            <h1 class="price">
+                            <p class="price" aria-live="polite">
                                 <strong class="transparent">$ </strong>
-                                <strong class="white">62.25</strong>
-                            </h1>
-                            <a href="pages/login/index.html" class="btn-primary-saturated button-buy">Buy</a>
+                                <strong class="white">425.00</strong>
+                            </p>
+                            <a href="pages/dashboard/index.html" class="btn-primary-saturated button-buy">Buy</a>
                         </div>
                     </div>
                 </div>
             </section>
-            <section class="section section-socials">
+            <section class="section section-socials" aria-label="Links">
                 <div class="width-restriction content">
                     <div class="info">
                         <div class="socials">
-                            <a href="#" target="_blank" class="link">Discord</a>
-                            <a href="#" target="_blank" class="link">Telegram</a>
+                            <button type="button" class="link" data-action="community">Discord</button>
+                            <button type="button" class="link" data-action="community">Telegram</button>
                         </div>
                         <div class="website-links">
-                            <a href="pages/login/index.html" class="link">Dashboard</a>
-                            <a href="pages/login/index.html" class="link">Login</a>
-                            <a href="pages/login/index.html" class="link">Buy Tariff</a>
-                            <a href="pages/login/index.html" class="link">Preview</a>
+                            <a href="pages/dashboard/index.html" class="link">Dashboard</a>
+                            <a href="pages/login/index.html" class="link">Log in</a>
+                            <a href="pages/createAccount/index.html" class="link">Create account</a>
+                            <a href="#priceSection" class="link">Pricing</a>
                         </div>
                     </div>
-                    <img src="./assets/img/laptop.png" alt="Laptop" class="desktop laptop">
+                    <img src="./assets/img/laptop.png" alt="" class="desktop laptop">
                 </div>
-                <img src="./assets/img/straightPlane.png" alt="Paper plane" class="desktop plane">
+                <img src="./assets/img/straightPlane.png" alt="" class="desktop plane">
             </section>
         </main>
 
         <footer class="footer">
             <div class="width-restriction content">
-                <a href="/" class="logo-link">
-                    <img src="../../assets/svg/logo.svg" alt="Logo" class="logo">
+                <a href="index.html" class="logo-link" aria-label="Digi Proxy home">
+                    <img src="./assets/svg/logo.svg" alt="Digi Proxy" class="logo">
                 </a>
-                <div class="navigation">
+                <nav class="navigation" aria-label="Footer">
                     <div class="flex-container">
-                        <a href="#" target="_blank" class="link">Discord</a>
-                        <a href="#" target="_blank" class="link">Telegram</a>
-                        <a href="pages/login/index.html" class="link">Buy tariff</a>
+                        <button type="button" class="link" data-action="community">Discord</button>
+                        <button type="button" class="link" data-action="community">Telegram</button>
+                        <a href="pages/dashboard/index.html" class="link">Buy traffic</a>
                     </div>
-                </div>
-                <a href="https://heavens.pro" target="_blank" class="heavens-logo-container">
+                </nav>
+                <div class="heavens-logo-container">
                     <div class="flex-container">
-                        <img src="./assets/img/heavensLogo.png" alt="Heavens logo" class="heavens-logo">
+                        <img src="./assets/img/heavensLogo.png" alt="" class="heavens-logo">
                         <span class="designed-text">Designed by</span>
                     </div>
                     <strong class="heavens-name">Heavens.pro</strong>
-                </a>
+                </div>
             </div>
         </footer>
+        <p class="portfolio-note">Digi Proxy is a restored frontend portfolio project. The service is no longer active, and accounts, payments and proxies in this demo are simulated.</p>
     </div>
 </body>
 </html>

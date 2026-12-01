@@ -277,3 +277,84 @@
         }
     }
 }
+
+/* DEMO ACCESS (added in the portfolio restoration) */
+.form-page {
+
+    .demo-access {
+        width: 50rem;
+        max-width: 100%;
+        margin-top: 3.5rem;
+        padding-top: 2.75rem;
+        border-top: 2px solid rgba(255, 255, 255, 0.07);
+
+        @media only screen and (max-width: 850px) {
+            margin-top: 4rem;
+        }
+
+        .demo-access-title {
+            font-weight: 600;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+
+            @media only screen and (max-width: 850px) {
+                font-size: 2.6rem;
+            }
+        }
+
+        .demo-hint {
+            margin-bottom: 2rem;
+        }
+
+        .demo-access-buttons {
+            display: flex;
+            gap: 1.5rem;
+
+            @media only screen and (max-width: 450px) {
+                flex-direction: column;
+            }
+
+            .btn-transparent {
+                color: $color-blue;
+            }
+
+            .btn-transparent-red {
+                color: $color-red;
+            }
+
+            button {
+                padding: .65rem 3rem;
+                white-space: nowrap;
+
+                @media only screen and (max-width: 850px) {
+                    flex-grow: 1;
+                    padding: 1rem 3rem;
+                }
+            }
+        }
+    }
+
+    .form .demo-hint {
+        margin-top: -.5rem;
+    }
+}
+
+.error-page,
+.payment-error-page {
+
+    .demo-hint {
+        @media only screen and (max-width: 850px) {
+            text-align: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    }
+
+    .button-container .forgot-password {
+        color: $color-blue;
+
+        &:hover {
+            color: darken($color-blue, 15%);
+        }
+    }
+}

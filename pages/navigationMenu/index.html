@@ -3,47 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-    <title>Navigation Menu | Digi Proxy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Digi Proxy</title>
+    <meta name="description" content="Account menu for the Digi Proxy demo.">
 
     <link rel="icon" href="../../assets/favicon.png" />
 
     <link rel="preload" href="../../assets/fonts/Gilroy-Regular.woff" as="font" type="font/woff" crossorigin>
     <link rel="preload" href="../../assets/fonts/Gilroy-SemiBold.woff" as="font" type="font/woff" crossorigin>
-    
+
     <link rel="stylesheet" href="../../shared/css/base.css">
     <link rel="stylesheet" href="style.css">
+    <script src="../../shared/js/vendor/SmoothScroll.js"></script>
+    <script src="../../shared/js/demo/data.js"></script>
+    <script src="../../shared/js/demo/service.js" data-guard="any" data-page="menu"></script>
+    <script defer src="../../shared/js/demo/ui.js"></script>
     <script defer src="../../shared/js/script.js"></script>
     <script defer src="script.js"></script>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/smoothscroll/1.4.10/SmoothScroll.min.js"></script>
 </head>
 <body>
     <div class="navigation-menu-page">
         <div class="top-navigation">
-            <img src="../../assets/svg/logo.svg" alt="Logo" class="logo">
-            <button class="menu-button" id="menu-closer">
-                <img src="../../assets/svg/crossWhite.svg" alt="Cross icon" class="icon">
+            <a href="../../index.html" aria-label="Digi Proxy home"><img src="../../assets/svg/logo.svg" alt="Digi Proxy" class="logo"></a>
+            <button type="button" class="menu-button" id="menu-closer" aria-label="Close menu">
+                <img src="../../assets/svg/crossWhite.svg" alt="" class="icon">
             </button>
         </div>
-        <div class="content">
-            <span class="email">mif131213@gmail.com</span>
-            <div class="gigabytes-container">
-                <span class="blue">12 GB </span>
-                <span class="grey">/ 100 GB</span>
+        <nav class="content" aria-label="Account menu">
+            <span class="email" data-account="email"></span>
+            <div class="gigabytes-container" data-role="customer">
+                <span class="blue" data-account="traffic"></span>
+                <span class="grey" data-account="total"></span>
             </div>
-            <div class="line"></div>
-            <a href="../dashboard/index.html" class="add-gigabyte">
-                <span class="icon">+</span>
-                <span class="text">Add gigabyte</span>
+            <div class="line" data-role="customer"></div>
+            <a href="../dashboard/index.html#buyTraffic" class="add-gigabyte" data-role="customer">
+                <span class="icon" aria-hidden="true">+</span>
+                <span class="text">Buy traffic</span>
             </a>
             <div class="line"></div>
             <div class="links">
-                <a href="../dashboard/index.html" class="link">Your transactions</a>
+                <a href="../dashboard/index.html#transactions" class="link" data-role="customer">Transaction history</a>
+                <a href="../adminDashboard/users/index.html" class="link" data-role="admin">Admin panel</a>
                 <a href="../restorePassword/index.html" class="link">Reset password</a>
-                <a href="../../index.html" class="link">Leave account</a>
+                <a href="../../index.html" class="link" data-action="logout">Log out</a>
             </div>
-        </div>
+        </nav>
     </div>
 </body>
 </html>

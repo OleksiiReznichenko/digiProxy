@@ -1,213 +1,265 @@
-const addAnnouncementButtons = Array.from(document.querySelectorAll('.button-add-announcement'));
-const addCouponButtons = Array.from(document.querySelectorAll('.button-add-coupon'));
-const infoLines = Array.from(document.querySelectorAll('.info-line'));
-const infoLinesContainer = document.querySelector('.info-lines');
-
-const addImageButton = document.querySelector('.popup-add .button-add-image');
-const changeImageButton = document.querySelector('.popup-change .button-add-image');
-
-const addSetImageToDefaultButton = document.querySelector('.popup-add .button-image-to-default');
-const addSetImageToDefaultButtonContainer = document.querySelector('.popup-add .button-image-container');
-
-const changeSetImageToDefaultButton = document.querySelector('.popup-change .button-image-to-default');
-const changeSetImageToDefaultButtonContainer = document.querySelector('.popup-change .button-image-container');
-
-const addTitleInput = document.getElementById('addTitleInput');
-const addDescriptionInput = document.getElementById('addDescriptionInput');
-const addDescriptionTextarea = document.getElementById('addDescriptionTextarea');
-const addImageInput = document.getElementById('addImageInput');
-
-const changeTitleInput = document.getElementById('changeTitleInput');
-const changeDescriptionInput = document.getElementById('changeDescriptionInput');
-const changeDescriptionTextarea = document.getElementById('changeDescriptionTextarea');
-const changeImageInput = document.getElementById('changeImageInput');
-
-const addAnnouncement = document.querySelector('.popup-add .announcement');
-const addAnnouncementTitle = document.querySelector('.popup-add .announcement-title');
-const addAnnouncementDescription = document.querySelector('.popup-add .announcement-description');
-
-const changeAnnouncement = document.querySelector('.popup-change .announcement');
-const changeAnnouncementTitle = document.querySelector('.popup-change .announcement-title');
-const changeAnnouncementDescription = document.querySelector('.popup-change .announcement-description');
-
+const store = DigiProxyDemo.store;
 const popupAdd = document.querySelector('.popup-add');
 const popupChange = document.querySelector('.popup-change');
 
-searchInput.addEventListener('input', () => {
-    const search = searchInput.value.toLowerCase();
+const statusLabels = { active: 'Active', scheduled: 'Scheduled', ended: 'Ended' };
+const announcements = () => store.load().announcements.sort((a, b) => (a.start < b.start ? 1 : a.start > b.start ? -1 : b.id - a.id));
 
-    infoLines.forEach(el => {
-        const id = el.querySelector('.column.id').textContent.toLowerCase();
-        const title = el.querySelector('.column.title').textContent.toLowerCase();
-        const description = el.querySelector('.column.description').textContent.toLowerCase();
-        const startDate = el.querySelector('.column.start-date').textContent.toLowerCase();
-        const endDate = el.querySelector('.column.end-date').textContent.toLowerCase();
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// ANNOUNCEMENTS TABLE
+const titleCell = (item) => {
+    const wrapper = document.createElement('span');
+    const status = store.announcementStatus(item);
+    wrapper.append(DigiProxyUI.el('span', 'title-text', item.title), DigiProxyUI.el('span', `status status-${status}`, statusLabels[status]));
+    return wrapper;
+};
 
-        if (!id.includes(search) && !title.includes(search) && !description.includes(search) && 
-         !startDate.includes(search) && !endDate.includes(search)) {
-            el.classList.add('hidden');
-        } else {
-            if (!el.classList.contains('hidden')) return;
-            el.classList.remove('hidden');
-        }
-    })
+const announcementsTable = DigiProxyAdmin.table({
+    rowClass: 'three-mobile-inner-lines',
+    emptyText: 'No announcements match your search.',
+    records: announcements,
+    columns: [
+        { key: 'id', className: 'column-one', label: 'ID', value: (item) => item.id },
+        { key: 'title', className: 'column-two', label: 'Title', value: titleCell },
+        { key: 'description', className: 'column-three', label: 'Description', value: (item) => item.description },
+        { key: 'start-date', className: 'column-four', label: 'Start date', value: (item) => DigiProxyDemo.formatDateKey(item.start) },
+        { key: 'end-date', className: 'column-five', label: 'End date', value: (item) => DigiProxyDemo.formatDateKey(item.end) },
+    ],
+    mobileLines: [['description'], ['start-date', 'end-date', 'title']],
+    buttons: [
+        { className: 'button-edit', icon: 'penBlue.svg', label: (item) => `Edit announcement ${item.title}` },
+        { className: 'button-delete', icon: 'crossBlue.svg', label: (item) => `Remove announcement ${item.title}` },
+    ],
 });
 
-// GROW TEXTAREA ON TEXT WRAP
-const autoGrow = (event) => {
-    const target = event.target;
-    target.style.height = "5px";
-    target.style.height = (target.scrollHeight) + "px";
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// ANNOUNCEMENT FORMS WITH LIVE PREVIEW
+const MAX_FILE_BYTES = 2 * 1024 * 1024;
+
+const setupForm = (prefix, popup) => {
+    const form = document.getElementById(`${prefix}AnnouncementForm`);
+    const fields = {
+        title: document.getElementById(`${prefix}TitleInput`),
+        description: document.getElementById(`${prefix}DescriptionInput`),
+        textarea: document.getElementById(`${prefix}DescriptionTextarea`),
+        start: document.getElementById(`${prefix}StartDateInput`),
+        end: document.getElementById(`${prefix}EndDateInput`),
+        image: document.getElementById(`${prefix}ImageInput`),
+    };
+    const preview = popup.querySelector('.announcement');
+    const previewTitle = popup.querySelector('.announcement-title');
+    const previewDescription = popup.querySelector('.announcement-description');
+    const imageButton = popup.querySelector('.button-add-image');
+    const defaultImageContainer = popup.querySelector('.button-image-container');
+    const defaultImageButton = popup.querySelector('.button-image-to-default');
+    let image = null;
+    let imageChanged = false;
+    let reading = 0;
+
+    const isMobile = () => window.innerWidth < 850;
+    const description = () => (isMobile() ? fields.textarea : fields.description);
+
+    // GROW TEXTAREA ON TEXT WRAP
+    const autoGrow = () => {
+        fields.textarea.style.height = '5px';
+        fields.textarea.style.height = `${fields.textarea.scrollHeight}px`;
+    };
+
+    const setPreviewImage = (source) => {
+        image = source;
+        preview.classList.toggle('announcement-with-background', Boolean(source));
+        preview.style.backgroundImage = source ? `url("${source}")` : '';
+        defaultImageContainer.classList.toggle('hidden', !source);
+        imageButton.textContent = source ? 'Change image' : 'Add image';
+    };
+
+    const updatePreview = () => {
+        previewTitle.textContent = fields.title.value.trim() || 'Title';
+        previewDescription.textContent = description().value.trim() || 'Description';
+    };
+
+    // The desktop input and the mobile textarea hold the same description.
+    fields.description.addEventListener('input', () => {
+        fields.textarea.value = fields.description.value;
+        updatePreview();
+    });
+    fields.textarea.addEventListener('input', () => {
+        fields.description.value = fields.textarea.value;
+        autoGrow();
+        updatePreview();
+    });
+    fields.title.addEventListener('input', updatePreview);
+
+    // FILE HANDLING
+    // Images are checked, then scaled down to a small JPEG so they fit in
+    // browser storage. Only the resized copy is kept.
+    const resizeImage = (file) => new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const picture = new Image();
+        picture.onload = () => {
+            URL.revokeObjectURL(url);
+            const attempt = (width, quality) => {
+                const scale = Math.min(1, width / picture.naturalWidth);
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.max(1, Math.round(picture.naturalWidth * scale));
+                canvas.height = Math.max(1, Math.round(picture.naturalHeight * scale));
+                const context = canvas.getContext('2d');
+                context.fillStyle = '#151515';
+                context.fillRect(0, 0, canvas.width, canvas.height);
+                context.drawImage(picture, 0, 0, canvas.width, canvas.height);
+                return canvas.toDataURL('image/jpeg', quality);
+            };
+            let result = attempt(960, .82);
+            if (result.length > DigiProxyDemo.LIMITS.imageChars) result = attempt(640, .7);
+            if (result.length > DigiProxyDemo.LIMITS.imageChars) reject(new Error('too large'));
+            else resolve(result);
+        };
+        picture.onerror = () => {
+            URL.revokeObjectURL(url);
+            reject(new Error('unreadable'));
+        };
+        picture.src = url;
+    });
+
+    imageButton.addEventListener('click', (event) => {
+        event.preventDefault();
+        fields.image.click();
+    });
+
+    fields.image.addEventListener('change', async () => {
+        const file = fields.image.files && fields.image.files[0];
+        fields.image.value = '';
+        if (!file) return;
+        if (!['image/jpeg', 'image/png'].includes(file.type)) {
+            DigiProxyUI.notify('Choose a JPG or PNG image.', 'error');
+            return;
+        }
+        if (file.size > MAX_FILE_BYTES) {
+            DigiProxyUI.notify('Choose an image under 2 MB.', 'error');
+            return;
+        }
+        const request = ++reading;
+        imageButton.textContent = 'Loading...';
+        try {
+            const source = await resizeImage(file);
+            if (request !== reading) return;
+            setPreviewImage(source);
+            imageChanged = true;
+        } catch {
+            if (request !== reading) return;
+            setPreviewImage(image);
+            DigiProxyUI.notify('This image can’t be used. Try another JPG or PNG.', 'error');
+        }
+    });
+
+    defaultImageButton.addEventListener('click', (event) => {
+        event.preventDefault();
+        reading += 1;
+        setPreviewImage(null);
+        imageChanged = true;
+        imageButton.focus();
+    });
+
+    const fill = (item) => {
+        reading += 1;
+        DigiProxyUI.clearErrors(form);
+        const today = DigiProxyDemo.toDateKey(Date.now());
+        const week = DigiProxyDemo.toDateKey(Date.now() + 7 * DigiProxyDemo.DAY);
+        fields.title.value = item ? item.title : '';
+        fields.description.value = item ? item.description : '';
+        fields.textarea.value = fields.description.value;
+        fields.start.value = item ? item.start : today;
+        fields.end.value = item ? item.end : week;
+        setPreviewImage(item ? item.image : null);
+        imageChanged = false;
+        updatePreview();
+        requestAnimationFrame(autoGrow);
+    };
+
+    DigiProxyUI.clearOnInput(form);
+
+    const values = () => ({
+        title: fields.title.value,
+        description: description().value,
+        start: fields.start.value,
+        end: fields.end.value,
+        image: imageChanged ? image : undefined,
+    });
+
+    const errorFields = () => ({ title: fields.title, description: description(), start: fields.start, end: fields.end, image: imageButton });
+
+    return { form, fill, values, errorFields, cancelReading: () => { reading += 1; } };
 };
 
-addDescriptionTextarea.addEventListener('input', autoGrow);
-changeDescriptionTextarea.addEventListener('input', autoGrow);
+const addForm = setupForm('add', popupAdd);
+const changeForm = setupForm('change', popupChange);
+const addDialog = DigiProxyAdmin.popup(popupAdd, { onClose: addForm.cancelReading });
+const changeDialog = DigiProxyAdmin.popup(popupChange, { onClose: changeForm.cancelReading });
+let selectedAnnouncementId = null;
 
-const togglePopup = (popup) => {
-    popup.classList.toggle('closed');
-    popup.classList.toggle('opened');
-};
-
-addAnnouncementButtons.forEach(button => {
+document.querySelectorAll('.button-add-announcement').forEach((button) => {
     button.addEventListener('click', () => {
-        togglePopup(popupAdd);
+        addForm.fill(null);
+        addDialog.open(button);
     });
 });
 
-infoLinesContainer.addEventListener('click', (event) => {
-    const target = event.target;
-    if (target.classList.contains('button-edit')) {
-        togglePopup(popupChange);
+announcementsTable.container.addEventListener('click', async (event) => {
+    const button = event.target.closest('button[data-id]');
+    if (!button) return;
+    const item = announcements().find((announcement) => announcement.id === +button.dataset.id);
+    if (!item) {
+        DigiProxyUI.notify('This announcement no longer exists.', 'error');
+        announcementsTable.render();
+        return;
+    }
 
-        const infoLine = target.closest('.info-line');
-        changeTitleInput.value = infoLine.querySelector('.column.title').textContent;
-        changeDescriptionInput.value = infoLine.querySelector('.column.description').textContent;
-        changeDescriptionTextarea.value = infoLine.querySelector('.column.description').textContent;
-        changeAnnouncementTitle.textContent = changeTitleInput.value;
-        changeAnnouncementDescription.textContent = changeDescriptionInput.value;
+    if (button.classList.contains('button-edit')) {
+        selectedAnnouncementId = item.id;
+        changeForm.fill(item);
+        changeDialog.open(button);
+    } else if (button.classList.contains('button-delete')) {
+        const confirmed = await DigiProxyUI.confirm({
+            title: 'Remove announcement',
+            text: `Remove “${item.title}”? It will disappear from customer dashboards.`,
+        });
+        if (!confirmed) return;
+        const result = store.deleteAnnouncement(item.id);
+        announcementsTable.render();
+        DigiProxyUI.notify(result.ok ? 'Announcement removed.' : result.error, result.ok ? 'success' : 'error');
     }
 });
 
-addTitleInput.addEventListener('input', () => {
-    addAnnouncementTitle.textContent = addTitleInput.value;
-});
+const saveMessage = (announcement, action) => {
+    const status = store.announcementStatus(announcement);
+    if (status === 'active') return `Announcement ${action}. It’s now showing on customer dashboards.`;
+    if (status === 'scheduled') return `Announcement ${action}. It will show from ${DigiProxyDemo.formatDateKey(announcement.start)}.`;
+    return `Announcement ${action}. Its end date has passed, so customers won’t see it.`;
+};
 
-addDescriptionInput.addEventListener('input', () => {
-    addAnnouncementDescription.textContent = addDescriptionInput.value;
-});
-
-addDescriptionTextarea.addEventListener('input', () => {
-    addAnnouncementDescription.textContent = addDescriptionTextarea.value;
-});
-
-changeTitleInput.addEventListener('input', () => {
-    changeAnnouncementTitle.textContent = changeTitleInput.value;
-});
-
-changeDescriptionInput.addEventListener('input', () => {
-    changeAnnouncementDescription.textContent = changeDescriptionInput.value;
-});
-
-changeDescriptionTextarea.addEventListener('input', () => {
-    changeAnnouncementDescription.textContent = changeDescriptionTextarea.value;
-});
-
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// FILE HANDLING
-let selctedFile = null;
-let bannerSrc = null;
-
-// FILE READER
-const fileReader = new FileReader();
-
-fileReader.onload = (event) => {
-    // GET NEW AVATAR SOURCE
-    bannerSrc = event.target.result;
-
-    if (popupAdd.classList.contains('opened')) {
-        addAnnouncement.classList.add('announcement-with-background');
-        addAnnouncement.style.backgroundImage = `url(${bannerSrc})`;
-        addSetImageToDefaultButtonContainer.classList.remove('hidden');
-    } else if (popupChange.classList.contains('opened')) {
-        changeAnnouncement.classList.add('announcement-with-background');
-        changeAnnouncement.style.backgroundImage = `url(${bannerSrc})`;
-        changeSetImageToDefaultButtonContainer.classList.remove('hidden');
+addForm.form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    DigiProxyUI.clearErrors(addForm.form);
+    const result = store.addAnnouncement(addForm.values());
+    if (!result.ok) {
+        DigiProxyAdmin.showError(addForm.form, addForm.errorFields(), result);
+        return;
     }
-};
+    addDialog.close();
+    announcementsTable.render();
+    DigiProxyUI.notify(saveMessage(result.announcement, 'added'));
+});
 
-// TRIGGER FILE SELECTION
-const triggerAddFileSelection = (event) => {
+changeForm.form.addEventListener('submit', (event) => {
     event.preventDefault();
-    addImageInput.click();
-};
-
-const triggerChangeFileSelection = (event) => {
-    event.preventDefault();
-    changeImageInput.click();
-};
-
-// // EVENT IF FILE IS SELECTED
-const fileChanged = (event) => {
-    const files = event.target.files || event.dataTransfer.files;
-    if (files.length) {
-        selctedFile = files[0];
-    } else {
-        selctedFile = files;
+    DigiProxyUI.clearErrors(changeForm.form);
+    const result = store.updateAnnouncement(selectedAnnouncementId, changeForm.values());
+    if (!result.ok) {
+        DigiProxyAdmin.showError(changeForm.form, changeForm.errorFields(), result);
+        return;
     }
-
-    if (selctedFile?.name) {
-        fileReader.readAsDataURL(selctedFile);
-    }
-};
-
-// EVENT IF FILE IS CLEARED
-const fileCleared = (popup, delay) => {
-    changeImageInput.value = null;
-    changeImageInput.values = [];
-    selctedFile = null;
-    bannerSrc = null;
-
-    setTimeout(() => {
-        if (popup === 'add') {
-            addAnnouncement.classList.remove('announcement-with-background');
-            addAnnouncement.style.backgroundImage = '';
-            addSetImageToDefaultButtonContainer.classList.add('hidden');
-        } else if (popup === 'change') {
-            changeAnnouncement.classList.remove('announcement-with-background');
-            changeAnnouncement.style.backgroundImage = '';
-            changeSetImageToDefaultButtonContainer.classList.add('hidden');
-        }
-    }, delay);
-};
-
-addImageButton.addEventListener('click', triggerAddFileSelection);
-changeImageButton.addEventListener('click', triggerChangeFileSelection);
-
-addImageInput.addEventListener('input', fileChanged);
-changeImageInput.addEventListener('input', fileChanged);
-
-addSetImageToDefaultButton.addEventListener('click', (event) => {
-    event.preventDefault();
-    fileCleared('add', 0);
-});
-
-changeSetImageToDefaultButton.addEventListener('click', (event) => {
-    event.preventDefault();
-    fileCleared('change', 0);
-});
-
-popupChange.addEventListener('click', (event) => {
-    const target = event.target.classList;
-    if (!target.contains('button-back') && !target.contains('popup-change')) return;
-    event.preventDefault();
-    togglePopup(popupChange);
-    fileCleared('change', 250);
-});
-
-popupAdd.addEventListener('click', (event) => {
-    const target = event.target.classList;
-    if (!target.contains('button-back') && !target.contains('popup-add')) return;
-    event.preventDefault();
-    togglePopup(popupAdd);
-    fileCleared('add', 250);
+    changeDialog.close();
+    announcementsTable.render();
+    DigiProxyUI.notify(saveMessage(result.announcement, 'saved'));
 });

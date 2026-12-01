@@ -683,7 +683,7 @@
 
                         .value {
                             display: inline-block;
-                            width: 1.1rem;
+                            min-width: 1.1rem;
                         }
                     }
 
@@ -1006,6 +1006,10 @@
         }
     }
 
+}
+
+.no-transactions {
+
     .section-transactions {
         display: none !important;
     }
@@ -1138,5 +1142,260 @@
 
     .section-transactions {
         display: none !important;
+    }
+}
+
+
+/* PORTFOLIO DEMO ADDITIONS
+   Checkout dialog, proxy list states, transaction list spacing and smooth
+   balance changes. */
+.dashboard-page {
+
+    .wave-container {
+        transition: transform 1.2s ease;
+    }
+
+    .progress-ring .circle-filling {
+        transition: stroke-dashoffset 1.2s ease;
+    }
+
+    .top-navigation .gigabytes-container:hover {
+        border-color: $color-blue;
+    }
+
+    .button-pay:disabled,
+    .button-confirm:disabled {
+        opacity: .6;
+        cursor: default;
+        box-shadow: none;
+    }
+
+    .content .section-gigabytes .extend-gigabytes-container {
+        scroll-margin-top: 4rem;
+
+        .left .discount-line .red {
+            display: inline-block;
+            margin-left: .5rem;
+        }
+    }
+
+    .content .section-parameters {
+
+        .input-range-group.lifetime-group.is-disabled {
+            opacity: .4;
+
+            .button-period:hover {
+                border: 1px solid rgba(255, 255, 255, 0.07);
+            }
+
+            .button-period.active {
+                border: 1px solid $color-white;
+            }
+
+            .input-range {
+                cursor: default;
+            }
+        }
+
+        .proxies-container .inner-container {
+
+            .title {
+                margin-bottom: .75rem;
+            }
+
+            .proxies-summary {
+                color: $color-grey-light-6;
+                font-size: 1.4rem;
+                margin-bottom: 1.25rem;
+
+                @media only screen and (max-width: 850px) {
+                    font-size: 1.8rem;
+                    margin-bottom: 1.75rem;
+                }
+            }
+
+            .proxies {
+
+                &:focus-visible {
+                    outline: 1px solid rgba($color-blue, .6);
+                    outline-offset: .5rem;
+                }
+
+                .proxy {
+                    overflow-wrap: anywhere;
+                }
+
+                .proxy-empty {
+                    color: $color-grey-light-6;
+                    font-weight: 400;
+                }
+            }
+        }
+    }
+
+    .content .section-transactions {
+        scroll-margin-top: 4rem;
+
+        .transactions .transaction-line {
+
+            &:not(:last-of-type) {
+                margin-bottom: 1.5rem;
+
+                @media only screen and (max-width: 850px) {
+                    margin-bottom: 2.5rem;
+                }
+            }
+
+            .coming-soon .icon-container .icon {
+                color: $color-blue;
+                font-size: 1.4rem;
+            }
+        }
+    }
+
+    .popup {
+        @include flex-center;
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 50000;
+        width: 100%;
+        height: 100vh;
+        min-height: var(--app-height);
+        background: rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(6px);
+        transition: all .3s;
+
+        .popup-content {
+            @include gradient-border;
+            background-color: $color-grey-dark;
+            padding: 4rem;
+            width: 56rem;
+            max-width: calc(100% - 32px);
+
+            @media only screen and (max-width: 850px) {
+                width: 60rem;
+                padding: 6rem;
+            }
+
+            @media only screen and (max-width: 500px) {
+                padding: 5rem 4rem;
+            }
+
+            .title {
+                font-size: 3.5rem;
+                margin-bottom: 2.5rem;
+
+                @media only screen and (max-width: 850px) {
+                    font-size: 4rem;
+                }
+            }
+
+            .flex-container {
+                display: flex;
+                align-items: center;
+
+                @media only screen and (max-width: 850px) {
+                    flex-direction: column;
+                    align-items: stretch;
+                }
+            }
+
+            .buttons {
+
+                button {
+                    padding: .75rem 4rem;
+
+                    @media only screen and (max-width: 850px) {
+                        width: 100%;
+                        padding: 1rem 4rem;
+                    }
+
+                    &:not(:last-of-type) {
+                        margin-right: 2rem;
+
+                        @media only screen and (max-width: 850px) {
+                            margin-right: 0;
+                            margin-bottom: 1.5rem;
+                        }
+                    }
+                }
+
+                .button-back {
+                    color: $color-blue;
+                }
+            }
+        }
+    }
+
+    .checkout-summary {
+        margin-bottom: 2.5rem;
+        border-top: 2px solid rgba(255, 255, 255, 0.07);
+
+        .checkout-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            font-size: 1.8rem;
+
+            @media only screen and (max-width: 850px) {
+                font-size: 2.2rem;
+            }
+
+            dt {
+                color: $color-grey-light-8;
+            }
+
+            dd {
+                font-weight: 600;
+            }
+
+            .red {
+                color: $color-red;
+                font-weight: 600;
+            }
+        }
+
+        .checkout-total {
+            font-size: 2.4rem;
+
+            @media only screen and (max-width: 850px) {
+                font-size: 2.8rem;
+            }
+
+            dt {
+                color: $color-white;
+                font-weight: 600;
+            }
+
+            dd {
+                color: $color-blue;
+            }
+        }
+    }
+
+    .checkbox-line {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        margin-bottom: 3rem;
+        font-size: 1.6rem;
+        color: $color-grey-light-8;
+        cursor: pointer;
+
+        @media only screen and (max-width: 850px) {
+            font-size: 2rem;
+        }
+
+        input {
+            width: 1.8rem;
+            height: 1.8rem;
+            min-width: 16px;
+            min-height: 16px;
+            accent-color: $color-red;
+            cursor: pointer;
+        }
     }
 }

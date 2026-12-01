@@ -1,20 +1,23 @@
 {
   "name": "digiproxy",
   "version": "1.0.0",
-  "description": "",
+  "private": true,
+  "description": "Digi Proxy, a restored residential proxy service frontend with a simulated customer dashboard and admin panel.",
   "main": "index.html",
   "scripts": {
-    "watch:sass:dashboard": "node-sass pages/dashboard/style.scss pages/dashboard/style.css -w",
-    "watch:sass:main": "node-sass pages/main/style.scss pages/main/style.css -w",
-    "watch:sass:proxiesPage": "node-sass pages/dashboard/proxies/style.scss pages/dashboard/proxies/style.css -w",
-    "watch:sass:adminPage": "node-sass shared/scss/adminPage.scss shared/css/adminPage.css",
-    "compress:css": "node-sass pages/main/style.css pages/main/style.css --output-style compressed"
+    "dev": "node tools/dev-server.mjs",
+    "build:css": "sass --no-source-map --no-error-css pages/main/style.scss:pages/main/style.css pages/dashboard/style.scss:pages/dashboard/style.css pages/dashboard/proxies/style.scss:pages/dashboard/proxies/style.css pages/navigationMenu/style.scss:pages/navigationMenu/style.css pages/adminDashboard/users/style.scss:pages/adminDashboard/users/style.css pages/adminDashboard/payments/style.scss:pages/adminDashboard/payments/style.css pages/adminDashboard/coupons/style.scss:pages/adminDashboard/coupons/style.css pages/adminDashboard/announcements/style.scss:pages/adminDashboard/announcements/style.css shared/scss/base.scss:shared/css/base.css shared/scss/base/_fonts.scss:shared/css/fonts.css shared/scss/formPage.scss:shared/css/formPage.css shared/scss/adminPage.scss:shared/css/adminPage.css",
+    "watch:css": "npm run build:css -- --watch",
+    "build": "npm run build:css && node tools/build.mjs",
+    "preview": "node tools/dev-server.mjs dist",
+    "test": "node --test tests/*.test.js"
   },
-  "author": "",
-  "license": "ISC",
+  "author": "Oleksii Reznichenko",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
   "devDependencies": {
-    "node-sass": "^7.0.1",
-    "postcss": "^8.4.14",
-    "sass": "^1.53.0"
+    "sass": "~1.53.0"
   }
 }

@@ -1,0 +1,225 @@
+/* PORTFOLIO DEMO ADDITIONS
+   Styles for elements added during the restoration: focus indicators, form
+   feedback, notifications, dialogs and the portfolio demo notice. */
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+html.is-redirecting body {
+    visibility: hidden;
+}
+
+/* Links that became buttons (unavailable community links) keep the link typography. */
+button.link {
+    line-height: inherit;
+    text-align: inherit;
+}
+
+/* FOCUS INDICATORS */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid $color-blue;
+    outline-offset: 3px;
+}
+
+input[type="checkbox"]:focus-visible {
+    outline: 2px solid $color-blue;
+    outline-offset: 2px;
+}
+
+.input-group:focus-within,
+.search-container:focus-within .search-input {
+    outline: 1px solid rgba($color-blue, .6);
+    outline-offset: 0;
+}
+
+.input-range:focus-visible {
+    outline: none;
+
+    &::-webkit-slider-thumb {
+        box-shadow: 0 0 0 5px rgba($color-blue, .45);
+    }
+
+    &::-moz-range-thumb {
+        box-shadow: 0 0 0 5px rgba($color-blue, .45);
+    }
+}
+
+.select .options .option.is-active {
+    background-color: lighten($color-grey-light-2, 5%);
+}
+
+/* FORM FEEDBACK */
+.field-error,
+.form-message {
+    color: $color-red;
+    font-size: 1.4rem;
+    line-height: 1.35;
+    margin: -1.25rem 0 2rem;
+    max-width: 50rem;
+
+    @media only screen and (max-width: 850px) {
+        font-size: 1.8rem;
+    }
+}
+
+.form-message {
+    margin: 0 0 2rem;
+}
+
+.form-message.success {
+    color: $color-blue;
+}
+
+.demo-hint {
+    font-size: 1.4rem;
+    line-height: 1.45;
+    color: $color-grey-light-8;
+    max-width: 50rem;
+    margin-bottom: 2.5rem;
+
+    @media only screen and (max-width: 850px) {
+        font-size: 1.8rem;
+    }
+
+    strong {
+        color: $color-white;
+        font-weight: 600;
+        letter-spacing: .05em;
+    }
+}
+
+/* NOTIFICATIONS */
+#notification.notification-error {
+    background-color: darken($color-red, 12%);
+}
+
+#notification span {
+    text-align: center;
+}
+
+/* CONFIRMATION DIALOG */
+.popup .popup-text {
+    color: $color-grey-light-8;
+    font-size: 1.8rem;
+    line-height: 1.45;
+    max-width: 52rem;
+    margin-bottom: 3rem;
+
+    @media only screen and (max-width: 850px) {
+        font-size: 2.2rem;
+    }
+}
+
+/* PORTFOLIO DEMO NOTICE */
+body.has-demo-notice {
+    @media only screen and (max-width: 850px) {
+        padding-bottom: calc(var(--demo-notice-space, 0px) + 24px);
+    }
+}
+
+.demo-notice {
+    position: fixed;
+    left: 2.5rem;
+    bottom: 2.5rem;
+    z-index: 900000;
+    width: max(300px, 38rem);
+    padding: 1.4rem 4.6rem 1.5rem 1.6rem;
+    font-size: max(12px, 1.3rem);
+    line-height: 1.45;
+    color: $color-grey-light-8;
+    background-color: rgba(16, 16, 16, .96);
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-left: .35rem solid $color-blue;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, .6);
+    transition: opacity .4s, transform .4s;
+
+    @media only screen and (max-width: 850px) {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: auto;
+        padding: 10px 44px 11px 12px;
+        font-size: 12.5px;
+        border-left-width: 3px;
+    }
+
+    &.is-hidden {
+        opacity: 0;
+        transform: translateY(1.5rem);
+    }
+
+    .demo-notice-label {
+        font-size: max(10px, 1rem);
+        font-weight: 600;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: $color-blue;
+        margin-bottom: .4rem;
+    }
+
+    .demo-notice-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .4rem 1.6rem;
+        margin-top: .8rem;
+    }
+
+    .demo-notice-link {
+        font-size: inherit;
+        font-weight: 600;
+        color: $color-white;
+        text-decoration: underline;
+        text-decoration-color: $color-blue;
+        text-underline-offset: 3px;
+
+        &:hover {
+            color: $color-blue;
+        }
+    }
+
+    .demo-notice-close {
+        position: absolute;
+        top: .8rem;
+        right: .8rem;
+        @include flex-center;
+        width: max(30px, 3.2rem);
+        height: max(30px, 3.2rem);
+        color: #9a9a9a;
+        border-radius: 50%;
+
+        &:hover {
+            color: $color-white;
+            background-color: rgba(255, 255, 255, .08);
+        }
+
+        @media only screen and (max-width: 850px) {
+            top: 6px;
+            right: 6px;
+            width: 34px;
+            height: 34px;
+        }
+    }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

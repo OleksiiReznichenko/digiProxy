@@ -3,76 +3,113 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard | Digi Proxy</title>
+    <meta name="description" content="Digi Proxy demo dashboard: traffic balance, simulated purchases, proxy configuration and transaction history.">
 
     <link rel="icon" href="../../assets/favicon.png" />
 
     <link rel="preload" href="../../assets/fonts/Gilroy-Regular.woff" as="font" type="font/woff" crossorigin>
     <link rel="preload" href="../../assets/fonts/Gilroy-SemiBold.woff" as="font" type="font/woff" crossorigin>
-    
+
     <link rel="stylesheet" href="style.css">
+    <script src="../../shared/js/vendor/SmoothScroll.js"></script>
+    <script src="../../shared/js/demo/data.js"></script>
+    <script src="../../shared/js/demo/service.js" data-guard="customer" data-page="dashboard"></script>
+    <script defer src="../../shared/js/demo/ui.js"></script>
     <script defer src="../../shared/js/script.js"></script>
     <script defer src="script.js"></script>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/smoothscroll/1.4.10/SmoothScroll.min.js"></script>
 </head>
 <body>
     <!-- <div class="dashboard-page error"> -->
     <!-- <div class="dashboard-page no-gigabytes"> -->
     <div class="dashboard-page">
         <div class="closed" id="notification">
-            <span>Data copied successfully</span>
+            <span></span>
         </div>
-        <nav class="top-navigation">
-            <a href="../../index.html" class="logo-link">
-                <img src="../../assets/svg/logo.svg" alt="Logo" class="logo">
+
+        <div class="popup popup-checkout closed">
+            <div class="popup-content">
+                <h2 class="title">Checkout</h2>
+                <dl class="checkout-summary">
+                    <div class="checkout-row">
+                        <dt>Traffic</dt>
+                        <dd id="checkoutGb"></dd>
+                    </div>
+                    <div class="checkout-row">
+                        <dt>Price</dt>
+                        <dd id="checkoutSubtotal"></dd>
+                    </div>
+                    <div class="checkout-row checkout-discount" id="checkoutDiscountRow">
+                        <dt>Coupon <span class="red" id="checkoutCoupon"></span></dt>
+                        <dd id="checkoutDiscount"></dd>
+                    </div>
+                    <div class="checkout-row checkout-total">
+                        <dt>Total</dt>
+                        <dd id="checkoutTotal"></dd>
+                    </div>
+                </dl>
+                <p class="popup-text">This is a simulated checkout. No payment details are collected and nothing is charged.</p>
+                <label class="checkbox-line">
+                    <input type="checkbox" id="checkoutFailure">
+                    <span>Simulate a declined payment</span>
+                </label>
+                <div class="flex-container buttons">
+                    <button type="button" class="btn-secondary button-confirm" id="checkoutConfirm">Pay</button>
+                    <button type="button" class="btn-transparent button-back">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <nav class="top-navigation" aria-label="Account">
+            <a href="../../index.html" class="logo-link" aria-label="Digi Proxy home">
+                <img src="../../assets/svg/logo.svg" alt="Digi Proxy" class="logo">
             </a>
             <div class="right">
-                <div class="gigabytes-container">
-                    <span class="blue">12 GB </span>
-                    <span class="grey">/ 100 GB</span>
-                </div>
+                <a href="#buyTraffic" class="gigabytes-container" aria-label="Traffic balance. Buy traffic">
+                    <span class="blue" data-account="traffic"></span>
+                    <span class="grey" data-account="total"></span>
+                </a>
                 <div class="desktop menu-container">
-                    <button class="menu-button" id="menu-opener">
-                        <img src="../../assets/svg/navigationUser.svg" alt="User icon" class="icon not-active">
-                        <img src="../../assets/svg/crossWhite.svg" alt="Cross icon" class="icon active">
+                    <button type="button" class="menu-button" id="menu-opener" aria-label="Account menu" aria-expanded="false" aria-controls="accountMenu">
+                        <img src="../../assets/svg/navigationUser.svg" alt="" class="icon not-active">
+                        <img src="../../assets/svg/crossWhite.svg" alt="" class="icon active">
                     </button>
-                    <div class="navigation-menu closed">
-                        <span class="email">mif131213@gmail.com</span>
+                    <div class="navigation-menu closed" id="accountMenu">
+                        <span class="email" data-account="email"></span>
                         <div class="gigabytes-container">
-                            <span class="blue">12 GB </span>
-                            <span class="grey">/ 100 GB</span>
+                            <span class="blue" data-account="traffic"></span>
+                            <span class="grey" data-account="total"></span>
                         </div>
                         <div class="line"></div>
-                        <a href="../dashboard/index.html" class="add-gigabyte">
-                            <span class="icon">+</span>
-                            <span class="text">Add gigabyte</span>
+                        <a href="#buyTraffic" class="add-gigabyte">
+                            <span class="icon" aria-hidden="true">+</span>
+                            <span class="text">Buy traffic</span>
                         </a>
                         <div class="line"></div>
                         <div class="links">
-                            <a href="../dashboard/index.html" class="link">Your transactions</a>
+                            <a href="#transactions" class="link">Transaction history</a>
                             <a href="../restorePassword/index.html" class="link">Reset password</a>
-                            <a href="../../index.html" class="link">Leave account</a>
+                            <a href="../../index.html" class="link" data-action="logout">Log out</a>
                         </div>
                     </div>
                 </div>
-                <a href="../navigationMenu/index.html" class="mobile menu-button" id="menu-opener">
-                    <img src="../../assets/svg/navigationUser.svg" alt="User icon" class="icon not-active">
-                    <img src="../../assets/svg/crossWhite.svg" alt="Cross icon" class="icon active">
+                <a href="../navigationMenu/index.html" class="mobile menu-button" aria-label="Account menu">
+                    <img src="../../assets/svg/navigationUser.svg" alt="" class="icon not-active">
+                    <img src="../../assets/svg/crossWhite.svg" alt="" class="icon active">
                 </a>
             </div>
         </nav>
         <div class="bottom-error">
             <div class="inner-container">
-                <p class="error-message">Something went wrong. Write to our helpers</p>
+                <p class="error-message">Something went wrong. Please refresh the page.</p>
                 <div class="socials">
-                    <a href="https://discord.gg/digiproxy" target="_blank" class="social">
-                        <img src="../../assets/svg/discord.svg" alt="Discord" class="icon icon-discord">
-                    </a>
-                    <a href="https://t.me/digiproxies" target="_blank" class="social">
-                        <img src="../../assets/svg/telegram.svg" alt="Telegram" class="icon icon-telegram">
-                    </a>
+                    <button type="button" class="social" data-action="community" aria-label="Discord">
+                        <img src="../../assets/svg/discord.svg" alt="" class="icon icon-discord">
+                    </button>
+                    <button type="button" class="social" data-action="community" aria-label="Telegram">
+                        <img src="../../assets/svg/telegram.svg" alt="" class="icon icon-telegram">
+                    </button>
                 </div>
             </div>
         </div>
@@ -80,33 +117,11 @@
         <main class="content">
             <div class="announcement-title-container">
                 <h1 class="page-title">Your account</h1>
-                <div class="announcements">
-                    <div class="announcement">
-                        <div class="announcement-info">
-                            <h3 class="announcement-title">Flash Sale</h3>
-                            <p class="announcement-description">20% discount using code 20OFF</p>
-                        </div>
-                        <img src="../../assets/img/coinsBanner.png" alt="Default coins" class="default-image">
-                    </div>
-                    <div class="announcement closed">
-                        <div class="announcement-info">
-                            <h3 class="announcement-title">Flash Sale 2</h3>
-                            <p class="announcement-description">20% discount using code 20OFF</p>
-                        </div>
-                        <img src="../../assets/img/coinsBanner.png" alt="Default coins" class="default-image">
-                    </div>
-                    <div class="announcement closed">
-                        <div class="announcement-info">
-                            <h3 class="announcement-title">Flash Sale 3</h3>
-                            <p class="announcement-description">20% discount using code 20OFF</p>
-                        </div>
-                        <img src="../../assets/img/coinsBanner.png" alt="Default coins" class="default-image">
-                    </div>
-                </div>
+                <div class="announcements" role="region" aria-label="Announcements"></div>
             </div>
-            <section class="section-gigabytes">
+            <section class="section-gigabytes" aria-label="Traffic balance">
                 <div class="my-gigabytes-container">
-                    <svg class="progress-ring">
+                    <svg class="progress-ring" aria-hidden="true">
                         <circle
                             class="circle-base"
                             r="130"
@@ -122,91 +137,91 @@
                     </svg>
                     <div class="circle-container">
                         <strong class="gigabytes-line">
-                            <span class="blue"><span id="currentGigabyteValue">12</span> GB </span>
-                            <span class="grey">/ <span id="maximalGigabyteValue">100</span> GB</span>
+                            <span class="blue"><span id="currentGigabyteValue">0</span> GB </span>
+                            <span class="grey">/ <span id="maximalGigabyteValue">0</span> GB</span>
                         </strong>
-                        <strong class="no-gigabytes-line">You don't have gigabytes</strong>
-                        <div class="waves">
+                        <strong class="no-gigabytes-line">You have no traffic yet</strong>
+                        <div class="waves" aria-hidden="true">
                             <div class="wave-container wave-left-container">
-                                <img src="../../assets/svg/waveLeft.svg" alt="Wave left" class="wave wave-left">
+                                <img src="../../assets/svg/waveLeft.svg" alt="" class="wave wave-left">
                             </div>
                             <div class="wave-container wave-right-container">
-                                <img src="../../assets/svg/waveRight.svg" alt="Wave right" class="wave wave-right">
+                                <img src="../../assets/svg/waveRight.svg" alt="" class="wave wave-right">
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="extend-gigabytes-container">
+                <div class="extend-gigabytes-container" id="buyTraffic">
                     <div class="left">
                         <div class="content">
-                            <h2 class="title">Extend your gigabytes</h2>
-                            <form action="#" class="coupon-form">
+                            <h2 class="title">Add traffic</h2>
+                            <form action="#" class="coupon-form" id="couponForm" novalidate>
                                 <div class="input-group">
-                                    <input type="text" class="input" id="couponInput" placeholder="Coupon">
-                                    <button class="button-clear hidden" id="buttonClearCoupon">
-                                        <img src="../../assets/svg/crossWhite.svg" alt="Cross" class="icon-cross">
+                                    <input type="text" class="input" id="couponInput" placeholder="Coupon code" aria-label="Coupon code" aria-describedby="discountLine" autocomplete="off" spellcheck="false" maxlength="16">
+                                    <button type="button" class="button-clear hidden" id="buttonClearCoupon" aria-label="Clear coupon">
+                                        <img src="../../assets/svg/crossWhite.svg" alt="" class="icon-cross">
                                     </button>
                                 </div>
                             </form>
-                            <strong class="discount-line">
+                            <strong class="discount-line" id="discountLine" aria-live="polite">
                                 <span class="white">Discount</span>
-                                <span class="red">10%</span>
+                                <span class="red" id="discountValue">0%</span>
                             </strong>
                         </div>
                     </div>
                     <div class="right">
-                        <form action="#" class="payment-form">
+                        <form action="#" class="payment-form" id="paymentForm" novalidate>
                             <div class="input-range-group" id="paymentRangeGroup">
                                 <div class="value-container">
                                     <strong class="gb">GB</strong>
                                     <strong class="value">1</strong>
                                 </div>
-                                <input type="range" id="paymentRangeInput" class="input-range" min="1" max="50" value="1" step="1" required>
+                                <input type="range" id="paymentRangeInput" class="input-range" min="0" max="8" value="0" step="1" aria-label="Traffic amount" aria-valuetext="1 GB">
                                 <div class="min-max">
                                     <span class="min">1 GB</span>
                                     <span class="max">500 GB</span>
                                 </div>
                             </div>
                             <div class="button-price-container">
-                                <strong class="price">$ 4.25</strong>
-                                <button class="btn-secondary button-pay">Pay</button>
+                                <strong class="price" aria-live="polite">$ 4.25</strong>
+                                <button type="submit" class="btn-secondary button-pay">Pay</button>
                             </div>
                         </form>
                     </div>
                 </div>
             </section>
-            <section class="section-parameters">
+            <section class="section-parameters" aria-label="Proxy configuration">
                 <div class="need-to-buy-button-container">
-                    <button class="btn-secondary button-need-to-buy">You need to buy GB</button>
+                    <button type="button" class="btn-secondary button-need-to-buy">Buy traffic to generate proxies</button>
                 </div>
                 <div class="parameters-container">
-                    <h2 class="title">Choose the parameters that are right for you</h2>
-                    <f  orm action="#" class="form-parameters">
+                    <h2 class="title">Choose your proxy settings</h2>
+                    <form action="#" class="form-parameters" id="proxyForm" novalidate>
                         <div class="flex-container">
                             <div class="select" id="portSelect">
                                 <div id="portDropdownOpener" class="input-group">
-                                    <img src="../../assets/svg/port.svg" alt="Port" class="icon">
-                                    <input type="text" class="input" id="portInput" placeholder="Port" readonly>
-                                    <img src="../../assets/svg/arrow.svg" alt="Arrow" class="arrow">
+                                    <img src="../../assets/svg/port.svg" alt="" class="icon">
+                                    <input type="text" class="input" id="portInput" placeholder="Protocol" readonly>
+                                    <img src="../../assets/svg/arrow.svg" alt="" class="arrow">
                                 </div>
                                 <div id="portDropdown" class="options closed">
-                                    <div class="option">URL .HTTPS</div>
-                                    <div class="option">Random</div>
+                                    <div class="option" data-value="http">HTTP(S)</div>
+                                    <div class="option" data-value="socks5">SOCKS5</div>
                                 </div>
                             </div>
                             <div class="select" id="rotationSelect">
                                 <div id="rotationDropdownOpener" class="input-group">
-                                    <img src="../../assets/svg/rotation.svg" alt="Rotation" class="icon">
+                                    <img src="../../assets/svg/rotation.svg" alt="" class="icon">
                                     <input type="text" class="input" id="rotationInput" placeholder="Rotation" readonly>
-                                    <img src="../../assets/svg/arrow.svg" alt="Arrow" class="arrow">
+                                    <img src="../../assets/svg/arrow.svg" alt="" class="arrow">
                                 </div>
                                 <div id="rotationDropdown" class="options closed">
-                                    <div class="option">URL .HTTPS</div>
-                                    <div class="option">Random</div>
+                                    <div class="option" data-value="sticky">Sticky</div>
+                                    <div class="option" data-value="rotating">Rotating</div>
                                 </div>
                             </div>
                         </div>
-                        <div class="input-range-group lifetime-group" id="lifetimeHoursRangeGroup">
+                        <div class="input-range-group lifetime-group" id="lifetimeHoursRangeGroup" data-unit="hour">
                             <div class="top">
                                 <div class="value-container">
                                     <span class="subtitle">Lifetime</span>
@@ -215,19 +230,19 @@
                                         <span class="unit">hour</span>
                                     </strong>
                                 </div>
-                                <div class="buttons">
-                                    <button class="button-period button-hour active">hour</button>
-                                    <button class="button-period button-min">min</button>
-                                    <button class="button-period button-sec">sec</button>
+                                <div class="buttons" role="group" aria-label="Lifetime unit">
+                                    <button type="button" class="button-period button-hour active" data-unit="hour" aria-pressed="true">hour</button>
+                                    <button type="button" class="button-period button-min" data-unit="min" aria-pressed="false">min</button>
+                                    <button type="button" class="button-period button-sec" data-unit="sec" aria-pressed="false">sec</button>
                                 </div>
                             </div>
-                            <input type="range" id="lifetimeHoursRangeInput" class="input-range" min="1" max="24" value="1" step="1" required>
+                            <input type="range" id="lifetimeHoursRangeInput" class="input-range" min="1" max="24" value="1" step="1" aria-label="Session lifetime in hours">
                             <div class="min-max">
                                 <span class="min">1 hour</span>
                                 <span class="max">24 hours</span>
                             </div>
                         </div>
-                        <div class="input-range-group lifetime-group hidden" id="lifetimeMinutesRangeGroup">
+                        <div class="input-range-group lifetime-group hidden" id="lifetimeMinutesRangeGroup" data-unit="min">
                             <div class="top">
                                 <div class="value-container">
                                     <span class="subtitle">Lifetime</span>
@@ -236,19 +251,19 @@
                                         <span class="unit">minute</span>
                                     </strong>
                                 </div>
-                                <div class="buttons">
-                                    <button class="button-period button-hour">hour</button>
-                                    <button class="button-period active button-min">min</button>
-                                    <button class="button-period button-sec">sec</button>
+                                <div class="buttons" role="group" aria-label="Lifetime unit">
+                                    <button type="button" class="button-period button-hour" data-unit="hour" aria-pressed="false">hour</button>
+                                    <button type="button" class="button-period active button-min" data-unit="min" aria-pressed="true">min</button>
+                                    <button type="button" class="button-period button-sec" data-unit="sec" aria-pressed="false">sec</button>
                                 </div>
                             </div>
-                            <input type="range" id="lifetimeMinutesRangeInput" class="input-range" min="1" max="60" value="1" step="1" required>
+                            <input type="range" id="lifetimeMinutesRangeInput" class="input-range" min="1" max="60" value="1" step="1" aria-label="Session lifetime in minutes">
                             <div class="min-max">
                                 <span class="min">1 minute</span>
                                 <span class="max">60 minutes</span>
                             </div>
                         </div>
-                        <div class="input-range-group lifetime-group hidden" id="lifetimeSecondsRangeGroup">
+                        <div class="input-range-group lifetime-group hidden" id="lifetimeSecondsRangeGroup" data-unit="sec">
                             <div class="top">
                                 <div class="value-container">
                                     <span class="subtitle">Lifetime</span>
@@ -257,13 +272,13 @@
                                         <span class="unit">second</span>
                                     </strong>
                                 </div>
-                                <div class="buttons">
-                                    <button class="button-period button-hour">hour</button>
-                                    <button class="button-period button-min">min</button>
-                                    <button class="button-period active button-sec">sec</button>
+                                <div class="buttons" role="group" aria-label="Lifetime unit">
+                                    <button type="button" class="button-period button-hour" data-unit="hour" aria-pressed="false">hour</button>
+                                    <button type="button" class="button-period button-min" data-unit="min" aria-pressed="false">min</button>
+                                    <button type="button" class="button-period active button-sec" data-unit="sec" aria-pressed="true">sec</button>
                                 </div>
                             </div>
-                            <input type="range" id="lifetimeSecondsRangeInput" class="input-range" min="1" max="60" value="1" step="1" required>
+                            <input type="range" id="lifetimeSecondsRangeInput" class="input-range" min="1" max="60" value="1" step="1" aria-label="Session lifetime in seconds">
                             <div class="min-max">
                                 <span class="min">1 second</span>
                                 <span class="max">60 seconds</span>
@@ -274,116 +289,51 @@
                                 <span class="subtitle">Count</span>
                                 <strong class="value">100</strong>
                             </div>
-                            <input type="range" id="countRangeInput" class="input-range" min="100" max="1000" value="1" step="1" required>
+                            <input type="range" id="countRangeInput" class="input-range" min="100" max="1000" value="100" step="10" aria-label="Number of proxies">
                             <div class="min-max">
                                 <span class="min">100</span>
                                 <span class="max">1000</span>
                             </div>
                         </div>
-                        <button class="btn-primary button-generate">Generate</button>
-                    </f>
+                        <button type="submit" class="btn-primary button-generate">Generate</button>
+                    </form>
                 </div>
-                <div class="proxies-container">
+                <div class="proxies-container" id="proxyList">
                     <div class="inner-container">
-                        <h4 class="title">Your proxies</h4>
-                        <div class="proxies" id="proxies">
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                            <strong class="proxy">{hostname}:{port}:{username}:{password}</strong>
-                        </div>
+                        <h2 class="title">Your proxies</h2>
+                        <p class="proxies-summary" id="proxiesSummary"></p>
+                        <div class="proxies" id="proxies" tabindex="0" aria-label="Generated proxy list"></div>
                         <div class="buttons">
-                            <button class="btn-secondary btn button-download" id="buttonDownload">Download</button>
-                            <button class="btn-transparent btn button-copy" id="buttonCopy">Copy</button>
-                            <a href="./proxies/index.html" class="mobile btn-transparent btn button-watch">Watch more</a>
+                            <button type="button" class="btn-secondary btn button-download" id="buttonDownload">Download</button>
+                            <button type="button" class="btn-transparent btn button-copy" id="buttonCopy">Copy</button>
+                            <a href="./proxies/index.html" class="mobile btn-transparent btn button-watch">View all</a>
                         </div>
                     </div>
                 </div>
             </section>
-            <section class="section-transactions">
-                <h2 class="title">Your transactions</h2>
-                <div class="transactions">
-                    <div class="transaction-line">
-                        <div class="transaction">
-                            <div class="transaction-info">
-                                <strong class="item id">№21123223</strong>
-                                <strong class="item price">$ 1250</strong>
-                                <strong class="item date">12.05.2022</strong>
-                                <strong class="item gb">
-                                    <span class="blue">12</span>
-                                    <span class="white">GB</span>
-                                </strong>
-                            </div>
-                            <button class="btn-primary button-repeat">Repeat</button>
-                        </div>
-                        <div class="desktop coming-soon">
-                            <div class="icon-container">
-                                <span class="icon">?</span>
-                            </div>
-                            <span class="span-coming-soon">Coming soon</span>
-                        </div>
-                    </div>
-                </div>
+            <section class="section-transactions" id="transactions" aria-labelledby="transactionsTitle">
+                <h2 class="title" id="transactionsTitle">Transaction history</h2>
+                <div class="transactions"></div>
             </section>
         </main>
 
         <footer class="footer">
             <div class="content">
-                <img src="../../assets/svg/logo.svg" alt="Logo" class="logo">
-                <div class="navigation">
+                <img src="../../assets/svg/logo.svg" alt="Digi Proxy" class="logo">
+                <nav class="navigation" aria-label="Footer">
                     <div class="flex-container">
-                        <a href="#" class="link">Telegram</a>
-                        <a href="#" class="link">Discord</a>
-                        <a href="./pages/dashboard/index.html" class="link">Buy tariff</a>
+                        <button type="button" class="link" data-action="community">Telegram</button>
+                        <button type="button" class="link" data-action="community">Discord</button>
+                        <a href="#buyTraffic" class="link">Buy traffic</a>
                     </div>
-                </div>
-                <a href="https://heavens.pro" target="_blank" class="heavens-logo-container">
+                </nav>
+                <div class="heavens-logo-container">
                     <div class="flex-container">
-                        <img src="../../assets/img/heavensLogo.png" alt="Heavens logo" class="heavens-logo">
+                        <img src="../../assets/img/heavensLogo.png" alt="" class="heavens-logo">
                         <span class="designed-text">Designed by</span>
                     </div>
                     <strong class="heavens-name">Heavens.pro</strong>
-                </a>
+                </div>
             </div>
         </footer>
     </div>
